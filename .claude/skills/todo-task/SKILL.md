@@ -9,7 +9,11 @@ argument-hint: [the entry text, or a Todoist task id]
 The entry: `$ARGUMENTS`
 
 If no entry was given, ask for it. If it is a Todoist task id or link, read the task with
-the Todoist connector and use its content as the entry and its description as the notes.
+the Todoist connector and use its content as the entry and the owner's own part of its
+description as the notes. A line that starts with one of the `claude_note_starts` in
+`todo-task/config.json` was written by another routine: if more text follows it, that line
+and everything under it is the routine's, and if it is the last line the whole description
+is. Leave the routine's part out of the notes and build nothing on it.
 Keep the entry exactly as written, mistakes included. It is never edited.
 
 ## Steps
@@ -35,7 +39,8 @@ Keep the entry exactly as written, mistakes included. It is never edited.
    `brief-checker` agent do that reading instead. One round is enough.
 
 4. **Build the files.** Run `python -m todotask render <folder>/brief.json`. This writes the
-   Word document, `prompt.md` (the text for a Claude Code session) and `writeback.txt`.
+   Word document, `prompt.md` (the brief), `session-prompt.md` (the text for a Claude Code
+   session: the brief and, for a Todoist task, a "Task record" line) and `writeback.txt`.
 
 5. **Hand it over.** Show the title, the description line, anything marked "(to confirm)"
    and what is needed from the owner. Give the path of the Word document and send the file

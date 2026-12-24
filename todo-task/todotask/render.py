@@ -90,22 +90,34 @@ def brief_lines(task: TaskBrief) -> list[tuple[str, str]]:
 def brief_prompt(task: TaskBrief) -> str:
     """The yellow section as plain text: what gets pasted into a Claude Code session."""
     out: list[str] = []
+    previous = ""
     for kind, text in brief_lines(task):
+        if previous == "item" and kind != "item":
+            out.append("")  # a blank line ends a numbered list
         if kind in ("title", "heading"):
             out.extend(["", text, ""])
         elif kind == "item":
             out.append(text)
         else:
             out.extend([text, ""])
+        previous = kind
     prompt = "\n".join(out)
     while "\n\n\n" in prompt:
         prompt = prompt.replace("\n\n\n", "\n\n")
     return prompt.strip() + "\n"
 
 
+def session_prompt(task: TaskBrief) -> str:
+    """The prompt that starts the work: the brief and, for a Todoist task, where to post the results."""
+    prompt = brief_prompt(task)
+    if task.entry.source == "Todoist" and task.entry.task_id:
+        prompt = prompt.rstrip("\n") + f"\n\nTask record: Todoist task {task.entry.task_id}. Post the results there as a comment.\n"
+    return prompt
+
+
 def session_link(task: TaskBrief, repo: str = "") -> str:
-    """A link that opens a new Claude Code session with the brief already typed in."""
-    link = "https://claude.ai/code/new?q=" + quote(brief_prompt(task), safe="-_.!~*'()")
+    """A link that opens a new Claude Code session with the session prompt already typed in."""
+    link = "https://claude.ai/code/new?q=" + quote(session_prompt(task), safe="-_.!~*'()")
     return link + (f"&repo={quote(repo, safe='')}" if repo else "")
 
 

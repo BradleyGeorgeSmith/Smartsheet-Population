@@ -40,7 +40,7 @@ def main(argv: list[str] | None = None) -> int:
     p = commands.add_parser("new", help="Start a document for one To Do entry.")
     p.add_argument("entry", nargs="?", default="", help="The To Do entry, exactly as captured. Use '-' to read it from standard input.")
     p.add_argument("--from-json", type=Path, default=None, metavar="FILE",
-                   help="Read the entry from a JSON file with text, notes, source, list, task_id and captured_on. "
+                   help="Read the entry from a JSON file with text, notes, source, list, task_id, captured_on and labels (a list). "
                         "Safest when the entry holds quotes or line breaks.")
     p.add_argument("--notes", default="", help="Anything already in the task's notes.")
     p.add_argument("--source", default="Manual", help="Microsoft To Do, Todoist or Manual.")
@@ -129,10 +129,25 @@ def cmd_new(args) -> int:
         captured_on=str(given.get("captured_on") or args.date or dt.date.today().isoformat())[:10],
         labels=[str(label).strip() for label in (given.get("labels") or args.labels.split(",")) if str(label).strip()],
     ))
-    folder = task_folder(args.out, task)
-    task.save(folder / "brief.json")
+    folder = entry_folder(args.out, task)
+    path = folder / "brief.json"
+    if path.exists():
+        old = TaskBrief.load(path)
+        same_words = (old.entry.text.split(), old.entry.notes.split()) == (task.entry.text.split(), task.entry.notes.split())
+        if old.is_expanded and same_words:
+            # The same entry, and its brief is already written: starting again must not blank it.
+            print(f"todotask: {path} already holds a written brief for this entry. It was left as it is.", file=sys.stderr)
+            print(folder / f"{folder.name}.docx")
+            print(path)
+            return 0
+        if old.is_expanded:
+            # The task's words have changed, so the brief starts again. The earlier one is kept beside it.
+            kept = path.with_name("brief.previous.json")
+            kept.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
+            print(f"todotask: the words of this entry have changed, so its brief starts again. The earlier brief is in {kept}.", file=sys.stderr)
+    task.save(path)
     print(rendering.render(task, folder / f"{folder.name}.docx"))
-    print(folder / "brief.json")
+    print(path)
     return 0
 
 
@@ -151,7 +166,7 @@ def cmd_render(args) -> int:
 
 
 def cmd_prompt(args) -> int:
-    sys.stdout.write(rendering.brief_prompt(TaskBrief.load(args.brief)))
+    sys.stdout.write(rendering.session_prompt(TaskBrief.load(args.brief)))
     return 0
 
 
@@ -199,6 +214,37 @@ def task_folder(root: Path, task: TaskBrief) -> Path:
     return Path(root) / f"{date}-{slugify(name_source)}"
 
 
+def entry_folder(root: Path, task: TaskBrief) -> Path:
+    """The folder to start a new entry in.
+
+    Two entries with the same first words on the same day would share a name, so a folder
+    that already holds a different entry is left alone and this one gets ``-2``, ``-3`` ...
+    Starting the same entry again reuses its folder.
+    """
+    base = task_folder(root, task)
+    folder, number = base, 1
+    while _holds_another_entry(folder, task):
+        number += 1
+        folder = base.with_name(f"{base.name}-{number}")
+    return folder
+
+
+def _holds_another_entry(folder: Path, task: TaskBrief) -> bool:
+    path = folder / "brief.json"
+    if not path.exists():
+        return False
+    try:
+        held = TaskBrief.load(path)
+        other = held.entry
+        if not all(isinstance(value, str) for value in (other.text, other.notes, other.task_id, held.brief.title)):
+            return True  # not the shape this program writes: do not write over it
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return True  # unreadable: do not write over it
+    if task.entry.task_id or other.task_id:
+        return other.task_id != task.entry.task_id
+    return (other.text.split(), other.notes.split()) != (task.entry.text.split(), task.entry.notes.split())
+
+
 def write_outputs(task: TaskBrief, folder: Path) -> list[Path]:
     """Write the Word document, the session prompt and the write-back text."""
     folder = Path(folder)
@@ -211,11 +257,13 @@ def write_outputs(task: TaskBrief, folder: Path) -> list[Path]:
     writeback.write_text(
         f"TITLE\n{task.writeback.title}\n\nDESCRIPTION\n{rendering.writeback_note(task)}\n", encoding="utf-8"
     )
+    session = folder / "session-prompt.md"
+    session.write_text(rendering.session_prompt(task), encoding="utf-8")
     link = folder / "session-link.txt"
     link.write_text(rendering.session_link(task) + "\n", encoding="utf-8")
     row = folder / "app-row.json"
     row.write_text(json.dumps(app_row(task), indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    return written + [prompt, writeback, link, row]
+    return written + [prompt, writeback, session, link, row]
 
 
 def app_row(task: TaskBrief, stage: str = "Briefed") -> dict:

@@ -90,12 +90,73 @@ const Core = (() => {
   /** The yellow section as plain text: what is pasted into a Claude Code session. */
   function briefPrompt(task, rules) {
     const out = [];
+    let previous = "";
     for (const [kind, text] of briefLines(task, rules)) {
+      if (previous === "item" && kind !== "item") out.push(""); // a blank line ends a numbered list
       if (kind === "title" || kind === "heading") out.push("", text, "");
       else if (kind === "item") out.push(text);
       else out.push(text, "");
+      previous = kind;
     }
     return out.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+  }
+
+  /** The prompt that starts the work: the brief and, for a Todoist task, where to post the results. */
+  function sessionPrompt(task, rules) {
+    const prompt = briefPrompt(task, rules);
+    if (task.entry.source !== "Todoist" || !task.entry.task_id) return prompt;
+    return prompt.replace(/\n+$/, "") + `\n\nTask record: Todoist task ${task.entry.task_id}. Post the results there as a comment.\n`;
+  }
+
+  /**
+   * [the owner's own notes, what another routine wrote on the task or ""].
+   * A line that starts with one of `starts`, once any Markdown marks in front of it are taken
+   * off, was written by another routine. When more text follows it, that line and everything
+   * under it is the routine's. When it is the last line, it signs what is above it.
+   */
+  // The spaces Python's str.strip(), str.split() and \s take off. JavaScript's own \s and
+  // trim() leave \x1c-\x1f and \x85 and take off \ufeff, so they are not used for this.
+  const SPACE = "\\t\\n\\v\\f\\r\\x1c-\\x1f \\x85\\xa0\\u1680\\u2000-\\u200a\\u2028\\u2029\\u202f\\u205f\\u3000";
+  const MARKS = new RegExp("^[" + SPACE + "_*>#`]+");
+  const EDGES = new RegExp("^[" + SPACE + "]+|[" + SPACE + "]+$", "g");
+  const SPACES = new RegExp("[" + SPACE + "]+", "g");
+  const LINE_END = /\r\n|[\n\r\v\f\x1c-\x1e\x85\u2028\u2029]/; // where Python's splitlines() breaks
+  const strip = (t) => t.replace(EDGES, "");
+  const spaced = (t) => strip(t).replace(SPACES, " "); // equal when two texts hold the same words
+
+  function splitNotes(description, starts) {
+    const text = String(description || "");
+    const list = typeof starts === "string" ? [starts] : (starts || []);
+    const lines = text.split(LINE_END);
+    const at = lines.findIndex((line) => {
+      const bare = line.replace(MARKS, "");
+      // As whole words: "Added by Claude", not "Added by Claudette".
+      return list.some((start) => start && bare.startsWith(start)
+        && !(/[\p{L}\p{N}]$/u.test(start) && /^[\p{L}\p{N}]/u.test(bare.slice(start.length))));
+    });
+    if (at < 0) return [strip(text), ""];
+    if (lines.slice(at + 1).some((line) => strip(line))) return [strip(lines.slice(0, at).join("\n")), strip(lines.slice(at).join("\n"))];
+    return ["", strip(text)];
+  }
+
+  /**
+   * The description to put on a task whose description is now `current`, or null when it has
+   * to stay as it is because it holds words of the owner's that this brief does not.
+   * The same rule as write_back() in todotask/connected.py.
+   */
+  function writebackDescription(task, current, starts) {
+    const flat = (t) => String(t || "").split(LINE_END).join("\n"); // every kind of line break as one "\n"
+    const written = writebackNote(task);
+    const whole = flat(written), origin = flat("Original entry: " + task.entry.text);
+    const entryPart = whole.slice(whole.indexOf(origin)); // the entry and its notes: how every write-back of this brief ends
+    let [own, added] = splitNotes(flat(current), starts);
+    // A routine's last line signs everything above it, an earlier write-back included.
+    if (added.includes(entryPart)) added = strip(added.slice(added.indexOf(entryPart) + entryPart.length));
+    const note = added && whole.includes(added) ? written : [written, added].filter(Boolean).join("\n\n");
+    const carried = !own
+      || spaced(own) === spaced(splitNotes(task.entry.notes, starts)[0])
+      || (own.includes(origin) && spaced(own.slice(own.indexOf(origin))) === spaced(splitNotes(entryPart, starts)[0]));
+    return carried ? note : null;
   }
 
   /** The text for the task's note or description: the new description, then the original. */
@@ -284,7 +345,7 @@ const Core = (() => {
     return out;
   }
 
-  return { STAGES, TASK_TYPES, LIMITS, ACTIONS_HEADING, PLAN_HEADING, normalise, problems, briefLines, briefPrompt, writebackNote, expandPrompt, slug, repoName, sessionLink, buildDocx, stripZipFolders };
+  return { STAGES, TASK_TYPES, LIMITS, ACTIONS_HEADING, PLAN_HEADING, normalise, problems, briefLines, briefPrompt, sessionPrompt, splitNotes, writebackNote, writebackDescription, expandPrompt, slug, repoName, sessionLink, buildDocx, stripZipFolders };
 })();
 
 if (typeof module !== "undefined") module.exports = Core;

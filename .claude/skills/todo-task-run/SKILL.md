@@ -42,10 +42,16 @@ over anything here if the two ever disagree.
    nothing was invented, and that the health rule was kept.
 
 7. **Deliver.** Send the files to the owner. If the brief has a "Task record" line naming a
-   Todoist task, add one comment to that task with a short summary and the main output in
-   full (`add-comments`, `notifyUsers` set to `["none"]`), then set its labels: the existing
-   labels plus `waiting-on-me` if anything still depends on the owner, or `content-done` if
-   everything in "Done when" is met. Remove `in-session` in the same update.
+   Todoist task, first read that task with the Todoist connector (`fetch-object`) to get the
+   labels it has now. If the task now carries `skip-ai`, or is completed or gone, change
+   nothing on it: say so and leave the results here. Otherwise add one comment to it with a short summary and the main output in full
+   (`add-comments`, `taskId`, `notifyUsers` set to `["none"]`); if that is more than 14,000
+   characters, put the rest in further comments, in order. Then set its labels with
+   `update-tasks`, sending only `id` and `labels`: every label it has now except
+   `in-session` and `waiting-on-me`, plus `waiting-on-me` if anything still depends on the owner, or
+   `content-done` if everything in "Done when" is met. The labels field replaces the whole
+   list, so a label left out is removed. If there are no Todoist tools in this session, say
+   so and leave the results here.
 
 8. **Keep the brief current.** Add the decisions made and lessons learned to the brief's
    folder as `decisions.md`, so the next session builds on them.

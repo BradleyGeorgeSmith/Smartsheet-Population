@@ -95,3 +95,82 @@ test("stripZipFolders leaves anything that is not a ZIP with folders alone", () 
   const junk = new Uint8Array([1, 2, 3, 4]);
   assert.strictEqual(Core.stripZipFolders(junk), junk);
 });
+
+test("the session prompt names the Todoist task, as Python's does", () => {
+  const t = Core.normalise(example);
+  assert.strictEqual(Core.sessionPrompt(t, rules), Core.briefPrompt(t, rules));
+  t.entry.source = "Todoist";
+  t.entry.task_id = "T9";
+  const text = Core.sessionPrompt(t, rules);
+  assert.ok(text.startsWith("Working rules for Claude:"));
+  assert.ok(text.endsWith("\n\nTask record: Todoist task T9. Post the results there as a comment.\n"));
+  const code = "import json,sys; from todotask import render; from todotask.models import TaskBrief; " +
+    "t = TaskBrief.from_dict(json.load(sys.stdin)); sys.stdout.write(render.session_prompt(t))";
+  const fromPython = execFileSync("python3", ["-c", code], { cwd: root, input: JSON.stringify(t), encoding: "utf8" });
+  assert.strictEqual(text, fromPython);
+});
+
+test("what another routine wrote on a task is split from the owner's notes, as in Python", () => {
+  const starts = ["Added by Claude", "Created by Claude"];
+  const cases = [
+    "my own line\nAdded by Claude, 1 Jan 2026\nA line the other routine wrote.",
+    "just mine",
+    "I was added by Claude last week",
+    "mine\r\n> **Added by Claude**, 1 Jan\r\nmore",
+    "Reply to the supplier.\n\n_Created by Claude from email, 1 Jan 2026_",
+    "Added by Claude, 1 Jan 2026\nonly the routine wrote here",
+    "",
+  ];
+  assert.deepStrictEqual(Core.splitNotes(cases[0], starts), ["my own line", "Added by Claude, 1 Jan 2026\nA line the other routine wrote."]);
+  assert.deepStrictEqual(Core.splitNotes(cases[4], starts), ["", cases[4]]);
+  assert.deepStrictEqual(Core.splitNotes(cases[3], "Added by Claude"), ["mine", "> **Added by Claude**, 1 Jan\nmore"]);
+  const code = "import json,sys; from todotask.connected import split_notes; " +
+    "d = json.load(sys.stdin); print(json.dumps([list(split_notes(c, d['starts'])) for c in d['cases']]))";
+  const fromPython = JSON.parse(execFileSync("python3", ["-c", code], { cwd: root, input: JSON.stringify({ cases, starts }), encoding: "utf8" }));
+  assert.deepStrictEqual(cases.map((c) => Core.splitNotes(c, starts)), fromPython);
+});
+
+test("the page keeps or replaces a task's description exactly as Python's write-back does", () => {
+  const starts = ["Added by Claude", "Created by Claude"];
+  const t = Core.normalise(example);
+  t.entry.source = "Todoist";
+  t.entry.task_id = "T1";
+  t.entry.notes = "my own line";
+  const first = Core.writebackDescription(t, "my own line", starts);
+  assert.ok(first.includes("Original entry: " + t.entry.text) && first.endsWith("Original notes: my own line"));
+  const cases = [
+    "",
+    "my own line",
+    "  my   own line \r\n",
+    "words the brief does not have",
+    first,
+    first + "\n\n_Created by Claude from email, 1 Jan 2026_",
+    first + "\nring them on Friday",
+    "my own line\nAdded by Claude, 1 Jan 2026\nA line the other routine wrote.",
+    "Added by Claudette at the shop",
+    "\ufeffAdded by Claude, 1 Jan 2026\nmore",
+  ];
+  const fromPage = cases.map((c) => Core.writebackDescription(t, c, starts));
+  assert.strictEqual(fromPage[3], null); // the owner's words: the description stays
+  assert.strictEqual(fromPage[4], first); // a second write-back changes nothing
+  assert.strictEqual(fromPage[5], cases[5]); // and does not grow under a routine's signing line
+  assert.strictEqual(fromPage[6], null); // a line the owner added under a write-back is kept
+  assert.ok(fromPage[7].endsWith("Added by Claude, 1 Jan 2026\nA line the other routine wrote."));
+  const code = [
+    "import json, sys",
+    "from todotask import connected",
+    "from todotask.models import TaskBrief",
+    "d = json.load(sys.stdin)",
+    "brief = TaskBrief.from_dict(d['task'])",
+    "config = dict(connected.DEFAULTS, keep_description_over=10**6)",
+    "out = []",
+    "for text in d['cases']:",
+    "    task = {'id': 'T1', 'content': brief.entry.text, 'description': text, 'labels': []}",
+    "    class Fake:",
+    "        def get_task(self, task_id): return task",
+    "    out.append(connected.write_back(Fake(), brief, config, dry_run=True)['change'].get('description'))",
+    "print(json.dumps(out))",
+  ].join("\n");
+  const fromPython = JSON.parse(execFileSync("python3", ["-c", code], { cwd: root, input: JSON.stringify({ task: t, cases }), encoding: "utf8" }));
+  assert.deepStrictEqual(fromPage, fromPython);
+});

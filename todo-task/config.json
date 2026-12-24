@@ -2,9 +2,17 @@
   "filter": "#Inbox & created after: -{days} days & !recurring",
   "skip_labels": [
     "briefed",
+    "in-session",
+    "waiting-on-me",
+    "content-done",
     "skip-ai",
     "from-email"
   ],
+  "claude_note_starts": [
+    "Added by Claude",
+    "Created by Claude"
+  ],
+  "described_tasks": "skip",
   "window_days": 3,
   "max_briefs_per_run": 10,
   "review": "self",

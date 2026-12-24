@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from . import render, spec
+from . import connected, render, spec
 from .models import model_example
 
 APP_DIR = Path(__file__).resolve().parent.parent / "app"
@@ -28,6 +28,8 @@ def page_spec() -> dict:
         "how": list(render.HOW_IT_WORKS),
         "model": DEFAULT_MODEL,
         "project": spec.PROJECT_NAME,
+        "skip_labels": list(connected.DEFAULTS["skip_labels"]),
+        "note_starts": list(connected.DEFAULTS["claude_note_starts"]),
     }
 
 

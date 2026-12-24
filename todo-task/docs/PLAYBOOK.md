@@ -83,8 +83,15 @@ A scheduled task in Claude Code runs once a day. It:
 5. reports what it changed, with the task and session ids as evidence.
 
 It leaves alone: tasks labelled `skip-ai`, tasks labelled `from-email` (another automation
-writes those and they already have their own detail), recurring tasks, and anything outside
-the Inbox. Add the label `skip-ai` to any entry you want kept exactly as it is.
+writes those and they already have their own detail), tasks it has already handled
+(`briefed`, `in-session`, `waiting-on-me`, `content-done`), recurring tasks, and anything
+outside the Inbox. Add the label `skip-ai` to any entry you want kept exactly as it is.
+
+It also leaves alone any task whose description already holds a note starting "Added by
+Claude" or "Created by Claude", because another of your scheduled tasks has described it.
+A note like that is never treated as your own words. If you would rather the sweep briefed
+those tasks too, set `described_tasks` to `brief`: the new description goes on top and the
+other note is kept underneath, unchanged.
 
 "Switching on the daily sweep", further down, has the set-up and the controls.
 
@@ -290,11 +297,18 @@ limits are in `todo-task/config.json`:
 
 | Setting | Starts at | What it changes |
 |---------|-----------|-----------------|
-| `max_briefs_per_run` | 10 | Most entries expanded in one run. The rest wait for the next run. |
+| `max_briefs_per_run` | 10 | Most entries expanded in one run. The rest are taken by a later run while they are still inside `window_days`. |
 | `start_sessions` | true | `false` gives briefs only. You start each session yourself from the task or the phone page. |
 | `max_sessions_per_run` | 2 | Most sessions started in one run. |
 | `review` | `self` | `agents` gives every brief its own writer and checker agent. It is the most careful setting and uses several times more of your plan. |
 | `window_days` | 3 | How far back each run looks. |
+| `described_tasks` | `skip` | `skip` leaves alone a task another routine has already described. `brief` briefs it anyway and keeps that routine's note under the new description. |
+
+**If another scheduled task also describes your tasks.** Whichever of the two reaches a new
+entry first keeps it: the sweep skips what the other has described, and a routine that skips
+the label `briefed` leaves the sweep's tasks alone. Give the sweep the earlier time of day
+if you want every new entry to get a full brief. A routine that sets undated tasks to repeat
+every day also hides them from the sweep, because the sweep does not touch recurring tasks.
 
 # Privacy
 
@@ -315,8 +329,9 @@ limits are in `todo-task/config.json`:
 | The brief says things you did not write | Delete them, or press Try again on the phone page. Tell Claude what was invented. |
 | The phone page says Claude cannot be reached | Use **Copy the request**, paste it into any Claude chat, and paste the reply back into the page. |
 | The phone page says Todoist is not allowed | Allow it when Claude asks. If it does not ask, reconnect Todoist in Claude under Settings, Connectors. |
-| The sweep ran and an entry was not expanded | It must be in the Todoist Inbox, added in the last three days, not recurring, and without the labels `briefed`, `skip-ai` or `from-email`. Ten are taken per run; the rest wait for the next one. |
-| The sweep changed a task you wanted left alone | Your original entry is in the task's description under "Original entry:". Put it back and add `skip-ai`. |
+| The sweep ran and an entry was not expanded | It must be in the Todoist Inbox, added in the last three days, not recurring, without the labels `briefed`, `in-session`, `waiting-on-me`, `content-done`, `skip-ai` or `from-email`, and without a note starting "Added by Claude" or "Created by Claude". Ten are taken per run, newest first. The rest are taken by a later run only while they are still inside its three days; for older ones say "Run the ToDo Task sweep with days=N". |
+| Every run says the Todoist connector is not available | Open the task at claude.ai/code/routines and add the Todoist connector to it. A task created from a session is saved without connectors. |
+| The sweep changed a task you wanted left alone | Your original entry is in the task's description under "Original entry:". If the task had a long description of your own, the description was not changed and the entry is at the end of the brief comment, after "Original entry (word for word):". Put it back and add `skip-ai`. |
 | A session reports something as done with no evidence | Reply: "Show the completion evidence." The working rules require it. |
 
 # One-page reference

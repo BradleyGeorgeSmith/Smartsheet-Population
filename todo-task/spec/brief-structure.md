@@ -11,8 +11,8 @@ to work on its own, with nothing else attached.
 | 1 | **Working rules for Claude** | One fixed paragraph (`working-rules.txt`). | Never reworded. It is what makes the brief a usable prompt. |
 | 2 | **Title** | `Verb the thing: scope`. | Starts with an action word. 120 characters at most. |
 | 3 | **Description / Status / Calendar date** | One line holding all three. | Description names the outcome. Status usually starts "Waiting for". Calendar date is a real date or "Not supplied". |
-| 4 | **[Topic] Context** | Two to four short paragraphs in the first person. | What I noticed or meant; why it matters to me; what is not yet known. |
-| 5 | **Information Needed and Next Actions** | Numbered list, three to six items. | Item 1 starts "Next action:". The last item says what to produce from the information. |
+| 4 | **[Topic] Context** | One to four short paragraphs in the first person (one in a short brief). | What I noticed or meant; why it matters to me; what is not yet known. |
+| 5 | **Information Needed and Next Actions** | Numbered list, two to six items (two or three in a short brief). | Item 1 starts "Next action:". The last item says what to produce from the information; in a short brief it is the last thing I do. |
 | 6 | **Execution Plan for Claude** | Output; Steps; Tools, skills and apps; Rhythm; Done when. | Only tools that help. "No Claude session needed" is a valid plan. |
 
 ## Rules that never bend
@@ -32,9 +32,10 @@ to work on its own, with nothing else attached.
 | Entry type | Examples | Brief | Claude session? |
 |------------|----------|-------|-----------------|
 | content, idea, learning, plan | a video idea, a question, a goal | Full brief | Yes |
-| health, appointment | a symptom to raise, a booking | Full brief, clinician rule applies | Yes, to organise only |
+| health, appointment | a symptom to raise, questions for a visit | Full brief, clinician rule applies | Yes, to organise only |
+| health that is only something I will do, book or buy | change a prescription, book a check-up | Short brief, as for an errand. Nothing about a clinician is added | No |
 | errand, purchase, person | buy, pay, call, reply | Short brief: one Context paragraph, two or three actions | Usually no |
-| reflection | a feeling, a thought, a note to self that asks for nothing | Short brief that keeps the thought, tidied but not softened or answered | No |
+| reflection | a feeling, a thought, a note to self that asks for nothing | Short brief that keeps the thought, tidied but not softened or answered. The title is "Decide on:" and the thought | No |
 | unclear | cannot be read with confidence | Short brief, first action is "Confirm what I meant by ..." | No, until clarified |
 
 ## To Do write-back

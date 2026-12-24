@@ -94,10 +94,52 @@ def test_new_entries_skips_briefed_recurring_and_done_and_keeps_the_newest():
     assert "-3+days" in fake.calls[0][1] and "briefed" not in fake.calls[0][1]  # labels are checked here, not in the filter
 
 
+def test_a_task_another_routine_described_is_left_alone_unless_asked():
+    note = "my own line\nAdded by Claude, 1 Jan 2026\nA line the other routine wrote."
+    tasks = [
+        {"id": "1", "content": "plain idea", "labels": [], "added_at": "2026-11-18T01:00:00Z"},
+        {"id": "2", "content": "described idea", "labels": [], "description": note, "added_at": "2026-11-19T01:00:00Z"},
+        {"id": "3", "content": "in a session", "labels": ["in-session"], "added_at": "2026-11-19T02:00:00Z"},
+    ]
+    fake = FakeTodoist(lambda *_: {"results": tasks, "next_cursor": None})
+    kept, _ = connected.new_entries(connected.Todoist("tok", send=fake), CONFIG)
+    assert [t["id"] for t in kept] == ["1"]
+    kept, _ = connected.new_entries(connected.Todoist("tok", send=fake), CONFIG | {"described_tasks": "brief"})
+    assert [t["id"] for t in kept] == ["2", "1"]
+
+    # only the owner's own line counts as notes, and the other routine's note is kept on write-back
+    starts = CONFIG["claude_note_starts"]
+    assert connected.split_notes(note, starts) == ("my own line", "Added by Claude, 1 Jan 2026\nA line the other routine wrote.")
+    assert connected.split_notes("just mine", starts) == ("just mine", "")
+    assert connected.split_notes("I was added by Claude last week", starts) == ("I was added by Claude last week", "")
+    # Markdown marks in front of the line do not hide it, and a start given as plain text still works
+    assert connected.split_notes("mine\r\n> **Added by Claude**, 1 Jan\r\nmore", "Added by Claude") == ("mine", "> **Added by Claude**, 1 Jan\nmore")
+    # as the last line it signs what is above it: the whole description is the routine's
+    signed = "Reply to the supplier about the invoice.\n\n_Created by Claude from email, 1 Jan 2026_"
+    assert connected.split_notes(signed, starts) == ("", signed)
+    entry = connected.entry_from_task(tasks[1], CONFIG["claude_note_starts"])
+    assert entry.notes == "my own line"
+
+    def routes(method, url, body):
+        if method == "GET" and url.endswith("/tasks/T1"):
+            return {"id": "T1", "content": todoist_brief().entry.text, "description": note, "labels": []}
+        return {"results": [], "next_cursor": None} if method == "GET" else {}
+    fake = FakeTodoist(routes)
+    result = connected.write_back(connected.Todoist("tok", send=fake), todoist_brief(notes="my own line"), CONFIG, dry_run=True)
+    assert result["change"]["description"].endswith("Original notes: my own line\n\nAdded by Claude, 1 Jan 2026\nA line the other routine wrote.")
+    assert "Original entry: " in result["change"]["description"]
+    # a brief whose notes already hold the routine's note does not write it twice
+    result = connected.write_back(connected.Todoist("tok", send=fake), todoist_brief(notes=note), CONFIG, dry_run=True)
+    assert result["change"]["description"].count("Added by Claude, 1 Jan 2026") == 1
+    # a brief that does not hold the owner's line leaves the description alone and keeps the entry in a comment
+    result = connected.write_back(connected.Todoist("tok", send=fake), todoist_brief(), CONFIG | {"comment_brief": False}, dry_run=True)
+    assert "description" not in result["change"] and result["comment"] is True
+
+
 def test_long_notes_are_cut_with_a_note_saying_so():
-    entry = connected.entry_from_task({"id": "9", "content": " Dan - Sales Advice ", "description": "x" * 5000,
-                                       "project_id": "P", "added_at": "2026-11-18T04:59:03Z"})
-    assert entry.text == "Dan - Sales Advice" and entry.captured_on == "2026-11-18" and entry.task_id == "9"
+    entry = connected.entry_from_task({"id": "9", "content": " Sam - Garden Advice ", "description": "x" * 5000,
+                                       "project_id": "P", "added_at": "2026-11-05T04:59:03Z"})
+    assert entry.text == "Sam - Garden Advice" and entry.captured_on == "2026-11-05" and entry.task_id == "9"
     assert entry.notes.startswith("x" * 2000) and "about 3000 more characters" in entry.notes
 
 
@@ -110,7 +152,7 @@ def todoist_brief(**entry):
 def test_write_back_keeps_existing_labels_and_the_original_entry():
     def routes(method, url, body):
         if method == "GET" and url.endswith("/tasks/T1"):
-            return {"id": "T1", "content": "garden timelapse vid??", "description": "", "labels": ["read"]}
+            return {"id": "T1", "content": todoist_brief().entry.text, "description": "", "labels": ["read"]}
         if method == "GET" and "/labels" in url:
             return {"results": [{"name": "read"}], "next_cursor": None}
         return {}
@@ -128,7 +170,7 @@ def test_write_back_keeps_existing_labels_and_the_original_entry():
 
 
 def test_write_back_leaves_a_long_description_alone_and_dry_run_sends_nothing():
-    fake = FakeTodoist(lambda method, url, body: {"id": "T1", "content": "x", "description": "y" * 900, "labels": []})
+    fake = FakeTodoist(lambda method, url, body: {"id": "T1", "content": todoist_brief().entry.text, "description": "y" * 900, "labels": []})
     result = connected.write_back(connected.Todoist("tok", send=fake), todoist_brief(), CONFIG, dry_run=True)
     assert "description" not in result["change"] and result["sent"] is False
     assert all(method == "GET" for method, *_ in fake.calls)
@@ -211,4 +253,58 @@ def test_config_local_overrides_config(tmp_path):
     (tmp_path / "config.local.json").write_text(json.dumps({"window_days": 9}))
     config = connected.load_config(tmp_path)
     assert config["window_days"] == 9 and config["max_briefs_per_run"] == 4
-    assert config["skip_labels"] == [spec.LABEL_BRIEFED, spec.LABEL_SKIP, "from-email"]
+    assert config["skip_labels"] == ["briefed", "in-session", "waiting-on-me", "content-done", "skip-ai", "from-email"]
+    assert config["described_tasks"] == "skip" and "Added by Claude" in config["claude_note_starts"]
+
+
+def _task_holding(description, content=None, labels=()):
+    brief = todoist_brief(notes="my own line")
+    task = {"id": "T1", "content": content or brief.entry.text, "description": description, "labels": list(labels)}
+    return brief, connected.Todoist("tok", send=FakeTodoist(lambda method, url, body: task if method == "GET" else {}))
+
+
+def test_writing_back_twice_gives_the_same_description_and_never_drops_a_line_the_owner_added():
+    brief, todoist = _task_holding("my own line")
+    first = connected.write_back(todoist, brief, CONFIG, dry_run=True)["change"]["description"]
+
+    # a second run over its own write-back changes nothing
+    brief, todoist = _task_holding(first, labels=["briefed"])
+    assert connected.write_back(todoist, brief, CONFIG, dry_run=True)["change"]["description"] == first
+
+    # a routine's signing last line under an earlier write-back does not make the description grow
+    signed = first + "\n\n_Created by Claude from email, 1 Jan 2026_"
+    brief, todoist = _task_holding(signed, labels=["briefed"])
+    again = connected.write_back(todoist, brief, CONFIG, dry_run=True)["change"]["description"]
+    assert again == signed and again.count("Original entry: ") == 1
+
+    # a line the owner typed under an earlier write-back is theirs: the description is left alone
+    brief, todoist = _task_holding(first + "\nring them on Friday", labels=["briefed"])
+    result = connected.write_back(todoist, brief, CONFIG | {"comment_brief": False}, dry_run=True)
+    assert "description" not in result["change"] and result["comment"] is True
+
+
+def test_a_task_the_owner_reworded_is_left_as_it_is():
+    brief, todoist = _task_holding("my own line", content="something else entirely")
+    with pytest.raises(ValueError, match="no longer the entry"):
+        connected.write_back(todoist, brief, CONFIG, dry_run=True)
+    # the same words with other spacing are still the entry
+    brief, todoist = _task_holding("my own line", content="  " + todoist_brief().entry.text.replace(" ", "  ", 1))
+    assert "description" in connected.write_back(todoist, brief, CONFIG, dry_run=True)["change"]
+
+
+def test_the_comment_goes_first_when_the_description_is_kept():
+    calls = []
+    def routes(method, url, body):
+        calls.append((method, url.rsplit("/", 1)[-1] if "comments" not in url else "comments"))
+        if method == "GET" and "/tasks/" in url:
+            return {"id": "T1", "content": todoist_brief().entry.text, "description": "y" * 900, "labels": []}
+        return {"results": [{"name": "briefed"}], "next_cursor": None} if method == "GET" else {}
+    connected.write_back(connected.Todoist("tok", send=FakeTodoist(routes)), todoist_brief(), CONFIG)
+    writes = [where for method, where in calls if method == "POST"]
+    assert writes.index("comments") < writes.index("T1")
+
+
+def test_a_start_is_matched_as_whole_words():
+    starts = CONFIG["claude_note_starts"]
+    assert connected.split_notes("Added by Claudette at the shop\nmore", starts) == ("Added by Claudette at the shop\nmore", "")
+    assert connected.split_notes("mine\nAdded by Claude: a note\nmore", starts)[0] == "mine"

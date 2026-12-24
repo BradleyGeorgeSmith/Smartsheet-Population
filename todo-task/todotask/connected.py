@@ -41,10 +41,16 @@ CONFIG_DIR = Path(__file__).resolve().parent.parent
 # Limits Todoist publishes for a task name, a description and a comment.
 TITLE_LIMIT, DESCRIPTION_LIMIT, COMMENT_LIMIT = 500, 16383, 15000
 NOTES_CUT = 2000
+_MARKS = re.compile(r"^[\s_*>#`]+")  # Markdown marks and spaces in front of a line
 
 DEFAULTS: dict[str, Any] = {
     "filter": "#Inbox & created after: -{days} days & !recurring",
-    "skip_labels": [spec.LABEL_BRIEFED, spec.LABEL_SKIP, "from-email"],
+    "skip_labels": [spec.LABEL_BRIEFED, spec.LABEL_IN_SESSION, spec.LABEL_WAITING, spec.LABEL_DONE, spec.LABEL_SKIP, "from-email"],
+    # A line in a task's description that starts with one of these was written by another
+    # routine, not by the owner. That line and everything under it is not the owner's notes.
+    "claude_note_starts": ["Added by Claude", "Created by Claude"],
+    # "skip": leave a task that carries such a note alone. "brief": brief it anyway.
+    "described_tasks": "skip",
     "window_days": 3,
     "max_briefs_per_run": 10,
     "write_back": True,
@@ -183,20 +189,53 @@ def new_entries(todoist: Todoist, config: dict, *, days: int | None = None, limi
     window = days or int(config["window_days"])
     found = todoist.filter_tasks(str(config["filter"]).replace("{days}", str(window)))
     skip = set(config["skip_labels"])
+    starts = config.get("claude_note_starts") or []
+    leave_described = str(config.get("described_tasks", "skip")) != "brief"
     keep = [
         task for task in found
         if not task.get("checked")
         and not skip.intersection(task.get("labels") or [])
         and not (task.get("due") or {}).get("is_recurring")
         and str(task.get("content") or "").strip()
+        and not (leave_described and split_notes(str(task.get("description") or ""), starts)[1])
     ]
     keep.sort(key=lambda task: str(task.get("added_at") or ""), reverse=True)
     most = limit or int(config["max_briefs_per_run"])
     return keep[:most], max(0, len(keep) - most)
 
 
-def entry_from_task(task: dict) -> Entry:
-    notes = str(task.get("description") or "").strip()
+def split_notes(description: str, starts: list[str] | tuple[str, ...] | str) -> tuple[str, str]:
+    """The owner's own notes, and what another routine wrote on the task (or "").
+
+    A line that starts with one of ``starts``, once any Markdown marks in front of it are
+    taken off, was written by another routine. When more text follows it, that line and
+    everything under it is the routine's. When it is the last line, it signs what is above
+    it, so the whole description is the routine's.
+    """
+    if isinstance(starts, str):
+        starts = [starts]  # one start written as plain text in config.local.json, not as a list
+    lines = description.splitlines()
+    for number, line in enumerate(lines):
+        bare = _MARKS.sub("", line)
+        if any(_starts_with(bare, start) for start in starts if start):
+            if any(later.strip() for later in lines[number + 1:]):
+                return "\n".join(lines[:number]).strip(), "\n".join(lines[number:]).strip()
+            return "", description.strip()
+    return description.strip(), ""
+
+
+def _starts_with(line: str, start: str) -> bool:
+    """True when ``line`` starts with ``start`` as whole words ("Added by Claude", not "Added by Claudette")."""
+    return line.startswith(start) and not (start[-1:].isalnum() and line[len(start):len(start) + 1].isalnum())
+
+
+def _lines(text: str) -> str:
+    """The text with every kind of line break written as one "\\n", as split_notes() leaves it."""
+    return "\n".join(text.splitlines())
+
+
+def entry_from_task(task: dict, starts: list[str] | tuple[str, ...] = ()) -> Entry:
+    notes, _ = split_notes(str(task.get("description") or ""), starts)
     if len(notes) > NOTES_CUT:
         notes = notes[:NOTES_CUT].rstrip() + f"\n\n[The note was cut here. It continues for about {len(notes) - NOTES_CUT} more characters.]"
     return Entry(
@@ -213,7 +252,7 @@ def existing_brief(root: Path, task_id: str) -> Path | None:
         try:
             if json.loads(path.read_text(encoding="utf-8")).get("entry", {}).get("task_id") == task_id:
                 return path
-        except (OSError, ValueError):
+        except (OSError, ValueError, AttributeError):
             continue
     return None
 
@@ -230,16 +269,46 @@ def write_back(todoist: Todoist, task: TaskBrief, config: dict, *, dry_run: bool
     labels = list(dict.fromkeys([*(current.get("labels") or []), spec.LABEL_BRIEFED]))  # the field replaces the whole list
     change: dict[str, Any] = {"content": task.writeback.title[:TITLE_LIMIT], "labels": labels}
 
-    note = rendering.writeback_note(task)
-    own_description = str(current.get("description") or "")
-    if len(own_description) <= int(config["keep_description_over"]) and len(note) <= DESCRIPTION_LIMIT:
+    starts = config.get("claude_note_starts") or []
+    description = _lines(str(current.get("description") or ""))
+    written = rendering.writeback_note(task)
+    whole, origin = _lines(written), _lines("Original entry: " + task.entry.text.strip())
+    entry_part = whole[whole.index(origin):]  # the entry and its notes: how every write-back of this brief ends
+
+    # The owner may have reworded the task since the brief was started. Those words are theirs.
+    words = str(current.get("content") or "").split()
+    if (words not in (task.entry.text.split(), change["content"].split()) and origin not in description
+            and spec.LABEL_BRIEFED not in (current.get("labels") or [])):
+        raise ValueError("The task's words in Todoist are no longer the entry this brief was written from. The task was left as it is.")
+
+    own_description, added = split_notes(description, starts)
+    if entry_part in added:
+        # A routine's last line signs everything above it, an earlier write-back included.
+        # Only what is under that write-back is the routine's.
+        added = added.split(entry_part, 1)[1].strip()
+    # What another routine added is kept, unchanged, under the new description (once).
+    note = written if added and added in whole else "\n\n".join(part for part in (written, added) if part)
+    # Replace the description only when nothing of the owner's is lost: it is empty, it is the
+    # notes this brief holds, or it is an earlier write-back of this same entry with nothing
+    # added under it.
+    carried = (
+        not own_description
+        or own_description.split() == split_notes(task.entry.notes, starts)[0].split()
+        or (origin in own_description
+            and own_description[own_description.index(origin):].split() == split_notes(entry_part, starts)[0].split())
+    )
+    if carried and len(own_description) <= int(config["keep_description_over"]) and len(note) <= DESCRIPTION_LIMIT:
         change["description"] = note
-    comment = rendering.brief_prompt(task)[:COMMENT_LIMIT] if config.get("comment_brief") else ""
+    # When the description is left alone, the comment is the only place the original entry is kept.
+    comment = rendering.brief_prompt(task)[:COMMENT_LIMIT] if config.get("comment_brief") or "description" not in change else ""
 
     if not dry_run:
         todoist.ensure_labels([spec.LABEL_BRIEFED])
+        if comment and "description" not in change:
+            # The comment goes first: if it is refused, the task still has its own words.
+            todoist.add_comment(task.entry.task_id, comment)
         todoist.update_task(task.entry.task_id, **change)
-        if comment:
+        if comment and "description" in change:
             todoist.add_comment(task.entry.task_id, comment)
     return {"task_id": task.entry.task_id, "was": current.get("content", ""), "change": change, "comment": bool(comment), "sent": not dry_run}
 
@@ -375,15 +444,15 @@ def _guard(run: Callable) -> Callable:
 
 
 def _pull(args, todoist: Todoist, config: dict) -> list[Path]:
-    from .cli import task_folder
+    from .cli import entry_folder
 
     tasks, left = new_entries(todoist, config, days=args.days, limit=args.limit)
     paths: list[Path] = []
     for item in tasks:
         path = existing_brief(args.out, str(item["id"]))
         if path is None:
-            task = TaskBrief(entry=entry_from_task(item))
-            folder = task_folder(args.out, task)
+            task = TaskBrief(entry=entry_from_task(item, config.get("claude_note_starts") or []))
+            folder = entry_folder(args.out, task)
             path = task.save(folder / "brief.json")
             rendering.render(task, folder / f"{folder.name}.docx")
         paths.append(path)

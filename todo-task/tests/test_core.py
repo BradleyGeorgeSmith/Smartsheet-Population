@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import zipfile
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 from docx import Document
@@ -179,6 +180,55 @@ def test_dotx_is_declared_as_a_template(tmp_path):
 
 # ---- the commands ----------------------------------------------------------
 
+def test_two_entries_with_the_same_words_get_their_own_folders(tmp_path):
+    start = ["new", "water the seedlings", "--source", "Todoist", "--date", "2026-12-01", "--out", str(tmp_path)]
+    assert cli.main([*start, "--task-id", "A1"]) == 0
+    assert cli.main([*start, "--task-id", "B2"]) == 0
+    assert cli.main([*start, "--task-id", "A1"]) == 0  # starting the same entry again reuses its folder
+    folders = sorted(path.name for path in tmp_path.iterdir())
+    assert folders == ["2026-12-01-water-the-seedlings", "2026-12-01-water-the-seedlings-2"]
+    ids = [json.loads((tmp_path / name / "brief.json").read_text())["entry"]["task_id"] for name in folders]
+    assert ids == ["A1", "B2"]
+
+    # with no task id, the same words with different notes are still two entries
+    plain = ["new", "call the bank", "--date", "2026-12-02", "--out", str(tmp_path)]
+    assert cli.main([*plain, "--notes", "about the card"]) == 0 and cli.main([*plain, "--notes", "about the loan"]) == 0
+    assert (tmp_path / "2026-12-02-call-the-bank-2" / "brief.json").exists()
+
+    # a brief.json of the wrong shape is never written over
+    odd = tmp_path / "2026-12-03-odd-file"
+    odd.mkdir()
+    (odd / "brief.json").write_text("[1, 2]")
+    assert cli.main(["new", "odd file", "--date", "2026-12-03", "--out", str(tmp_path)]) == 0
+    assert (odd / "brief.json").read_text() == "[1, 2]" and (tmp_path / "2026-12-03-odd-file-2" / "brief.json").exists()
+
+
+def test_starting_an_entry_again_keeps_a_brief_that_is_already_written(tmp_path, capsys):
+    start = ["new", ENTRY, "--source", "Todoist", "--task-id", "T7", "--date", "2026-11-19", "--out", str(tmp_path)]
+    assert cli.main(start) == 0
+    path = tmp_path / "2026-11-19-garden-timelapse-vid-30-days-tomatoes" / "brief.json"
+    filled = model_example().to_dict()
+    filled["entry"] = json.loads(path.read_text())["entry"]
+    path.write_text(json.dumps(filled))
+    assert cli.main(start) == 0
+    assert "left as it is" in capsys.readouterr().err
+    assert json.loads(path.read_text())["brief"]["title"] == filled["brief"]["title"]
+    # the same words with different spacing are still the same entry
+    assert cli.main([*start[:1], ENTRY.replace(" ", "  ", 1) + " ", *start[2:]]) == 0
+    assert json.loads(path.read_text())["brief"]["title"] == filled["brief"]["title"]
+    # new words on the same task start the brief afresh, and the earlier brief is kept beside it
+    assert cli.main([*start[:1], ENTRY + " and peppers", *start[2:]]) == 0
+    assert json.loads(path.read_text())["brief"]["title"] == ""
+    assert json.loads((path.parent / "brief.previous.json").read_text())["brief"]["title"] == filled["brief"]["title"]
+    assert "have changed" in capsys.readouterr().err
+
+    # a brief.json with a value of the wrong kind is not this program's: it is never written over, and nothing crashes
+    odd = tmp_path / "2026-12-04-odd-kinds"
+    odd.mkdir()
+    (odd / "brief.json").write_text(json.dumps({"entry": {"text": "odd kinds", "notes": ["a list"]}, "brief": {"title": 7}}))
+    assert cli.main(["new", "odd kinds", "--date", "2026-12-04", "--out", str(tmp_path)]) == 0
+    assert (tmp_path / "2026-12-04-odd-kinds-2" / "brief.json").exists()
+
 def test_new_then_render_end_to_end(tmp_path, capsys):
     assert cli.main(["new", ENTRY, "--source", "Todoist", "--date", "2026-11-19", "--out", str(tmp_path)]) == 0
     folder = tmp_path / "2026-11-19-garden-timelapse-vid-30-days-tomatoes"
@@ -200,6 +250,12 @@ def test_new_then_render_end_to_end(tmp_path, capsys):
     assert row["stage"] == "Briefed" and row["title"] == row["brief"]["title"] and row["entry"]["text"] == ENTRY
     assert cli.app_row_id(TaskBrief.from_dict(row | {"entry": row["entry"] | {"task_id": "ab 12/x", "source": "Todoist"}}), folder) == "todoist-ab-12-x"
     assert (folder / "session-link.txt").read_text().startswith("https://claude.ai/code/new?q=")
+    # a Todoist task's session prompt and one-tap link both say where the results go
+    todoist = TaskBrief.from_dict(row | {"entry": row["entry"] | {"task_id": "T9", "source": "Todoist"}})
+    record = "Task record: Todoist task T9. Post the results there as a comment."
+    assert render.session_prompt(todoist).startswith("Working rules for Claude:") and render.session_prompt(todoist).rstrip().endswith(record)
+    assert unquote(render.session_link(todoist).split("?q=", 1)[1]).rstrip().endswith(record)
+    assert record not in (folder / "session-prompt.md").read_text()  # this entry did not come from a Todoist task
     doc = Document(str(folder / f"{folder.name}.docx"))
     assert model_example().brief.title in highlighted(doc, WD_COLOR_INDEX.YELLOW)
 

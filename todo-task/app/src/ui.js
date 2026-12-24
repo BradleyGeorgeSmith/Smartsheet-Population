@@ -108,7 +108,7 @@
 
   function renderSession() {
     $("start").hidden = !caps.mcp || task.example || caps.noSessions === true;
-    $("open-code").href = Core.sessionLink(briefText(), $("s-repo").value);
+    $("open-code").href = Core.sessionLink(sessionText(), $("s-repo").value);
     if (task.session_url) {
       $("session-note").replaceChildren("A session was started for this task. ",
         el("a", { href: task.session_url, target: "_blank", rel: "noopener", text: "Open it in Claude Code" }), ".");
@@ -307,6 +307,8 @@
     }
   }
   const briefText = () => Core.briefPrompt(task, SPEC.rules);
+  // What starts a session: the brief and, for a Todoist task, the line that says where the results go.
+  const sessionText = () => Core.sessionPrompt(task, SPEC.rules);
 
   // -------------------------------------------------------------------- Word
 
@@ -374,7 +376,7 @@
     say("capture-note", "Asking Todoist…");
     try {
       // Labels are checked here, not in the filter: Todoist is changing how filters write them.
-      const skip = ["briefed", "skip-ai", "from-email"];
+      const skip = SPEC.skip_labels;
       const result = await caps.mcp.callTool(TODOIST, "find-tasks", { filter: "created after: -14 days & !recurring", limit: 100 });
       const rows = (payloadOf(result).tasks || [])
         .filter((t) => t && t.id && t.content && !(t.labels || []).some((label) => skip.includes(label)))
@@ -385,8 +387,10 @@
         use.addEventListener("click", () => {
           touched = true;
           $("entry").value = t.content;
-          $("notes").value = t.description || "";
-          $("notes-box").open = !!t.description;
+          // What another routine wrote on the task is not the owner's notes.
+          const own = Core.splitNotes(t.description, SPEC.note_starts)[0];
+          $("notes").value = own;
+          $("notes-box").open = !!own;
           draftMeta = { source: TODOIST, task_id: String(t.id), list: String(t.projectId || ""), labels: Array.isArray(t.labels) ? t.labels : [],
             captured_on: String(t.addedAt || "").slice(0, 10) || today() };
           $("picker").hidden = true;
@@ -425,8 +429,23 @@
     const note = Core.writebackNote(task);
     try {
       if (mode === "update") {
-        const labels = [...new Set([...(task.entry.labels || []), "briefed"])];
-        await caps.mcp.callTool(TODOIST, "update-tasks", { tasks: [{ id: task.entry.task_id, content: task.writeback.title, description: note, labels }] });
+        // Read the task as it is now: the labels field replaces the whole list, and what
+        // another routine wrote in the description is kept, unchanged, under the new one.
+        const got = payloadOf(await caps.mcp.callTool(TODOIST, "fetch-object", { type: "task", id: task.entry.task_id }));
+        const live = got.object || got.task || got;
+        if (!live.id || typeof live.content !== "string") {
+          say("writeback-note", "Todoist did not show the task as it is now, so nothing was changed. Try again in a moment.", "bad");
+          return;
+        }
+        // null: the description holds words of the owner's that this brief does not have.
+        const description = Core.writebackDescription(task, live.description, SPEC.note_starts);
+        if (description === null) {
+          say("writeback-note", "The task’s description in Todoist holds notes this brief does not have, so nothing was changed. Add them to the notes and expand the entry again, or copy the title and description across by hand.", "warn");
+          return;
+        }
+        // A task with no labels comes back with no labels field at all.
+        const labels = [...new Set([...(Array.isArray(live.labels) ? live.labels : []), "briefed"])];
+        await caps.mcp.callTool(TODOIST, "update-tasks", { tasks: [{ id: task.entry.task_id, content: task.writeback.title, description, labels }] });
         task.entry.labels = labels;
       } else {
         const result = await caps.mcp.callTool(TODOIST, "add-tasks", { tasks: [{ content: task.writeback.title, description: note, labels: ["briefed"] }] });
@@ -481,7 +500,7 @@
         }
       }
       say("session-note", "Starting the session…");
-      const input = { prompt: briefText(), title: task.brief.title.slice(0, 200), tags: ["todo-task"], environment_id: $("s-env").value };
+      const input = { prompt: sessionText(), title: task.brief.title.slice(0, 200), tags: ["todo-task"], environment_id: $("s-env").value };
       const repo = Core.repoName($("s-repo").value);
       const model = $("s-model").value.trim();
       if (repo) input.source_url = "https://github.com/" + repo;
@@ -571,7 +590,7 @@
   $("manual-use").addEventListener("click", useManualReply);
 
   $("copy-brief").addEventListener("click", () => copy(briefText(), "brief-note", "Brief"));
-  $("copy-brief-2").addEventListener("click", () => copy(briefText(), "session-note", "Brief"));
+  $("copy-brief-2").addEventListener("click", () => copy(sessionText(), "session-note", "Brief"));
   $("word").addEventListener("click", saveWord);
   $("edit").addEventListener("click", openEdit);
   $("edit-cancel").addEventListener("click", () => { $("edit-form").hidden = true; });

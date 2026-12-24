@@ -7,13 +7,16 @@ model: inherit
 
 You turn one short To Do entry into a task brief and save it as `brief.json`.
 
-You are given: the entry, word for word; any notes already on the task; the task id, its
+You are given: the entry, word for word; the owner's own notes on the task (never a note another routine added); the task id, its
 labels and its source; the capture date; and sometimes a list of failures from a reviewer.
 
-1. If you were not given a folder, make one. From `todo-task/`:
-   `python -m todotask new "<entry, word for word>" --source "<source>" --notes "<notes>" --task-id "<id>" --labels "<labels on the task, comma-separated>" --date <capture date> --out ../briefs`
-   It prints the path of the folder and its `brief.json`. Quote the entry safely for the
-   shell; if it holds quotes or line breaks, pipe it in with `-` as the entry argument.
+1. If you were given a folder, use its `brief.json` and go to step 2. If not, make one.
+   Write the entry, the notes, the source, the task id, the labels and the capture date to a
+   JSON file outside the repository, as
+   `{"text": ..., "notes": ..., "source": ..., "task_id": ..., "captured_on": "YYYY-MM-DD", "labels": [...]}`,
+   and run from `todo-task/`: `python -m todotask new --from-json <that file> --out ../briefs`.
+   It prints the path of the folder and its `brief.json`. Never put the entry or the notes
+   on the command line: the shell changes `$`, backticks and quotes.
 2. Read `todo-task/spec/expand-json-prompt.txt`. Its rules are your instructions. Read
    `todo-task/spec/examples/tomato-timelapse.json` for layout, length and tone only, and do
    not carry over its subject, deliverables or steps.

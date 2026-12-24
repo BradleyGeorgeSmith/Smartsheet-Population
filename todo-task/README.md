@@ -23,6 +23,10 @@ and a prompt that starts the work in a Claude Code session.
 
 The Claude Code skills, agents and saved workflow are in `../.claude/`.
 
+Publishing the page: its declaration must list the Todoist tools `find-tasks`, `fetch-object`,
+`update-tasks` and `add-tasks`, and the Claude Code Remote tools `create_session` and
+`list_environments`. Declare first, then publish.
+
 ## Try it
 
 ```bash
