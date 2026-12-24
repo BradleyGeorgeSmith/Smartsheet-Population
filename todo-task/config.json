@@ -1,0 +1,25 @@
+{
+  "filter": "#Inbox & created after: -{days} days & !recurring",
+  "skip_labels": [
+    "briefed",
+    "in-session",
+    "waiting-on-me",
+    "content-done",
+    "skip-ai",
+    "from-email"
+  ],
+  "claude_note_starts": [
+    "Added by Claude",
+    "Created by Claude"
+  ],
+  "described_tasks": "skip",
+  "window_days": 3,
+  "max_briefs_per_run": 10,
+  "review": "self",
+  "write_back": true,
+  "keep_description_over": 500,
+  "comment_brief": true,
+  "start_sessions": true,
+  "max_sessions_per_run": 2,
+  "session_model": "claude-fable-5-2"
+}
