@@ -72,18 +72,20 @@ the web, because Claude for Word does not run in Word on a phone.
 
 A scheduled task in Claude Code runs once a day. It:
 
-1. finds Todoist tasks added in the last three days that have no brief;
-2. writes a brief for each and has a second agent check it against your entry;
+1. finds Todoist Inbox tasks added in the last three days that have no brief, and stops
+   there when there are none;
+2. writes a brief for each and checks it against your entry, point by point, with the
+   checklist in `spec/brief-checklist.md`;
 3. puts the new title and description on the task, keeps your original entry underneath,
    adds the full brief as a comment, and adds the label `briefed`;
-4. starts a Claude Code session for the briefs Claude can act on, up to three a day;
+4. starts a Claude Code session for the briefs Claude can act on, up to two a day;
 5. reports what it changed, with the task and session ids as evidence.
 
 It leaves alone: tasks labelled `skip-ai`, tasks labelled `from-email` (another automation
 writes those and they already have their own detail), recurring tasks, and anything outside
 the Inbox. Add the label `skip-ai` to any entry you want kept exactly as it is.
 
-The limits are in `todo-task/config.json`. Change the numbers there.
+"Switching on the daily sweep", further down, has the set-up and the controls.
 
 # The Word document
 
@@ -239,12 +241,54 @@ Do these in order. Each one is independent, so stop wherever you have enough.
    and highlight it. Then tell Claude in Word to keep text it writes there highlighted.
 5. **Add the labels to Todoist.** `briefed`, `in-session`, `waiting-on-me`, `content-done`
    and `skip-ai`. The sweep adds any that are missing on its first run.
-6. **Turn on the daily sweep.** At claude.ai/code/routines, create a new task. Paste the
-   prompt from `automation/scheduled-task-prompt.md`, choose this repository and a daily
-   time, keep the Todoist connector and remove the connectors it does not need. The
-   repository's skills must be on its default branch for the task to find them.
+6. **Turn on the daily sweep.** See "Switching on the daily sweep" below.
 7. **Windows scripts, if you want them.** Install Claude Code with
    `irm https://claude.ai/install.ps1 | iex` in PowerShell, then see `scripts/`.
+
+# Switching on the daily sweep
+
+**The quick way.** In a Claude Code session on this repository, say "Create the daily ToDo
+Task sweep". Claude shows what it will create and waits for your yes. It then runs the task
+once as a dry run, which reads Todoist and changes nothing, so you can see that it works.
+
+**By hand.** At claude.ai/code/routines, choose New task. Paste the prompt from
+`automation/scheduled-task-prompt.md`, choose a daily time, keep the Todoist connector and
+remove the connectors it does not need.
+
+**A day with the sweep on.**
+
+1. **Capture.** Add the entry to your Todoist Inbox. A few words are enough, spelling does
+   not matter, and a note in the description is welcome but never needed.
+2. **Overnight.** The sweep writes the brief, puts it on the task and starts the sessions.
+3. **Next morning.** Open Todoist. Each entry has a proper title, a description with your
+   original words underneath, the full brief as a comment and the label `briefed`. A task
+   labelled `in-session` has work under way: open Claude Code to read it.
+4. **Answer.** A task labelled `waiting-on-me` has first results and a short list of what
+   only you can supply. Reply in its session, or add the answer to the task.
+
+**Controls.** Ask Claude in any Claude Code session, or open the task at
+claude.ai/code/routines.
+
+| To | Say or do |
+|----|-----------|
+| Keep one entry exactly as it is | Add the label `skip-ai` to it. |
+| Run it now instead of waiting | "Run the ToDo Task sweep now." |
+| See what it would do, changing nothing | "Run the ToDo Task sweep as a dry run." |
+| Catch up on older entries | "Run the ToDo Task sweep with days=45." It takes ten at a time, newest first. |
+| Pause it, or change the time | "Pause the ToDo Task sweep." or "Move the ToDo Task sweep to 6 am." |
+| Have a second agent check every brief | "Run the ToDo Task sweep, thorough." |
+
+**How much of your plan it uses.** A night with no new entries costs one look at Todoist.
+A brief costs a little. A session is the large cost, because it does the real work. The
+limits are in `todo-task/config.json`:
+
+| Setting | Starts at | What it changes |
+|---------|-----------|-----------------|
+| `max_briefs_per_run` | 10 | Most entries expanded in one run. The rest wait for the next run. |
+| `start_sessions` | true | `false` gives briefs only. You start each session yourself from the task or the phone page. |
+| `max_sessions_per_run` | 2 | Most sessions started in one run. |
+| `review` | `self` | `agents` gives every brief its own writer and checker agent. It is the most careful setting and uses several times more of your plan. |
+| `window_days` | 3 | How far back each run looks. |
 
 # Privacy
 
@@ -265,6 +309,7 @@ Do these in order. Each one is independent, so stop wherever you have enough.
 | The brief says things you did not write | Delete them, or press Try again on the phone page. Tell Claude what was invented. |
 | The phone page says Claude cannot be reached | Use **Copy the request**, paste it into any Claude chat, and paste the reply back into the page. |
 | The phone page says Todoist is not allowed | Allow it when Claude asks. If it does not ask, reconnect Todoist in Claude under Settings, Connectors. |
+| The sweep ran and an entry was not expanded | It must be in the Todoist Inbox, added in the last three days, not recurring, and without the labels `briefed`, `skip-ai` or `from-email`. Ten are taken per run; the rest wait for the next one. |
 | The sweep changed a task you wanted left alone | Your original entry is in the task's description under "Original entry:". Put it back and add `skip-ai`. |
 | A session reports something as done with no evidence | Reply: "Show the completion evidence." The working rules require it. |
 

@@ -5,12 +5,13 @@
     "skip-ai",
     "from-email"
   ],
-  "keep_description_over": 500,
   "window_days": 3,
   "max_briefs_per_run": 10,
-  "max_sessions_per_run": 3,
+  "review": "self",
   "write_back": true,
+  "keep_description_over": 500,
   "comment_brief": true,
   "start_sessions": true,
+  "max_sessions_per_run": 2,
   "session_model": "claude-fable-5-2"
 }

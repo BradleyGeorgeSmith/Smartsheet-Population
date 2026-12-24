@@ -30,8 +30,9 @@ Keep the entry exactly as written, mistakes included. It is never edited.
    unless the owner asked you to in this conversation.
 
 3. **Check it.** Run `python -m todotask check <folder>/brief.json` and fix what it lists.
-   Then ask the `brief-checker` agent to review the brief against the entry. Fix every
-   medium or high failure it reports. One round is enough.
+   Then read the brief against the entry using `todo-task/spec/brief-checklist.md` and fix
+   every high or medium failure. If the owner asked for a thorough check, have the
+   `brief-checker` agent do that reading instead. One round is enough.
 
 4. **Build the files.** Run `python -m todotask render <folder>/brief.json`. This writes the
    Word document, `prompt.md` (the text for a Claude Code session) and `writeback.txt`.
