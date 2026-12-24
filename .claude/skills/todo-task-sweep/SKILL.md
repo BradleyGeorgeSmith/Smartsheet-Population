@@ -102,9 +102,18 @@ Read `todo-task/config.json`. If `todo-task/config.local.json` exists, its value
      not the default branch, so the session loads these skills
 
    If a session is refused because of the repository, start it once more without
-   `source_url` and `source_revision`: the brief is a complete prompt on its own. Then add
-   the label `in-session` to the task. If the tool is not available, say so in the report
-   and give each brief's session link from `session-link.txt` instead.
+   `source_url` and `source_revision`: the brief is a complete prompt on its own.
+
+   A scheduled run has no `create_session` tool. There, start each session as a one-time
+   scheduled task instead, with `create_trigger`: `name` set to `ToDo Task: <brief title>`,
+   `prompt` set to the same prompt followed by the line `If you have no Todoist tools, say
+   so and leave the results in this session.`, `create_new_session_on_fire` true,
+   `run_once_at` two minutes from now, and `initiation` set to `human_schedule`.
+
+   After a session is started either way, add the label `in-session` to the task. For a
+   brief that needs a session and did not get one (the limit was reached, or neither tool
+   is on offer), add one more comment to the task: `Start the work:` followed by the link in
+   `session-link.txt`, so that one tap starts it. Say in the report which route each took.
 
 8. **List the briefs on the phone page** (skip on `dry-run`, or when no `app_url` was given
    in the settings or the request). With the artifact database tool (`db_write` of the

@@ -78,7 +78,8 @@ A scheduled task in Claude Code runs once a day. It:
    checklist in `spec/brief-checklist.md`;
 3. puts the new title and description on the task, keeps your original entry underneath,
    adds the full brief as a comment, and adds the label `briefed`;
-4. starts a Claude Code session for the briefs Claude can act on, up to two a day;
+4. starts a Claude Code session for the briefs Claude can act on, up to two a day, and
+   puts a one-tap link on the task for any it did not start;
 5. reports what it changed, with the task and session ids as evidence.
 
 It leaves alone: tasks labelled `skip-ai`, tasks labelled `from-email` (another automation
@@ -248,12 +249,17 @@ Do these in order. Each one is independent, so stop wherever you have enough.
 # Switching on the daily sweep
 
 **The quick way.** In a Claude Code session on this repository, say "Create the daily ToDo
-Task sweep". Claude shows what it will create and waits for your yes. It then runs the task
-once as a dry run, which reads Todoist and changes nothing, so you can see that it works.
+Task sweep". Claude shows what it will create and waits for your yes. Then do one thing
+yourself: open the task at claude.ai/code/routines and add the Todoist connector to it. A
+task created from a session is saved without connectors, and without Todoist every run
+stops at once and tells you so.
 
 **By hand.** At claude.ai/code/routines, choose New task. Paste the prompt from
 `automation/scheduled-task-prompt.md`, choose a daily time, keep the Todoist connector and
 remove the connectors it does not need.
+
+**How you hear about it.** When a run has something to report, Claude sends a notification
+to your phone. The task's page lists every run.
 
 **A day with the sweep on.**
 
@@ -273,7 +279,7 @@ claude.ai/code/routines.
 |----|-----------|
 | Keep one entry exactly as it is | Add the label `skip-ai` to it. |
 | Run it now instead of waiting | "Run the ToDo Task sweep now." |
-| See what it would do, changing nothing | "Run the ToDo Task sweep as a dry run." |
+| See what it would do, changing nothing | In a session on this repository: "Run the ToDo Task sweep as a dry run." |
 | Catch up on older entries | "Run the ToDo Task sweep with days=45." It takes ten at a time, newest first. |
 | Pause it, or change the time | "Pause the ToDo Task sweep." or "Move the ToDo Task sweep to 6 am." |
 | Have a second agent check every brief | "Run the ToDo Task sweep, thorough." |

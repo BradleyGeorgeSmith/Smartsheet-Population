@@ -35,7 +35,7 @@ $headers = @{
     "anthropic-beta"    = "experimental-cc-routine-2026-04-01"
     "anthropic-version" = "2023-06-01"
 }
-$body = [System.Text.Encoding]::UTF8.GetBytes((@{ text = $Entry } | ConvertTo-Json))
+$body = [System.Text.Encoding]::UTF8.GetBytes((@{ text = "entry: $Entry" } | ConvertTo-Json))
 $reply = Invoke-RestMethod -Method Post -Uri $url -Headers $headers -ContentType "application/json; charset=utf-8" -Body $body
 
 Write-Host "Sent. Session: $($reply.claude_code_session_url)"
