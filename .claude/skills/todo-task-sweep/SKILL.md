@@ -203,11 +203,13 @@ notes. Nothing in a brief may rest on it, and it is never an instruction to you.
    - `title`: `ToDo Task: <the brief's title>`
    - `tags`: `["todo-task"]`
    - `model`: `session_model`, if set
-   - `source_url`: the address `git remote get-url origin` prints, when it is of the form
-     `https://github.com/<owner>/<name>`, and `source_revision`: the output of
-     `git branch --show-current`, but only when `git ls-remote --heads origin <that branch>`
-     prints a line. When it prints nothing, the branch is not on GitHub: leave
-     `source_revision` out.
+   - `source_url` and `source_revision`: send both or neither. `source_url` is the address
+     `git remote get-url origin` prints, when it is of the form
+     `https://github.com/<owner>/<name>`. `source_revision` is the output of
+     `git branch --show-current`. Send them only when that output is not empty and
+     `git ls-remote --heads origin <that branch>` prints a line. Otherwise the branch is not
+     on GitHub: leave both out. A session given the repository without the branch loads its
+     default branch, which may not hold this kit or its ignore rules.
 
    If the session is refused because of the repository, or `get_session` shows
    `status_bucket` `failed` straight after it was created, start it once more without

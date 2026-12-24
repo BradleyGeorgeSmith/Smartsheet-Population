@@ -18,14 +18,24 @@ Keep the entry exactly as written, mistakes included. It is never edited.
 
 ## Steps
 
-1. **Start the task folder.** From `todo-task/`:
+1. **Start the task folder.** Write the entry's details to a JSON file outside the
+   repository (the scratchpad or a temporary folder):
 
-   ```bash
-   python -m todotask new "<the entry, word for word>" --source "<Todoist | Microsoft To Do | Manual>" \
-     --notes "<notes already on the task>" --task-id "<id if known>" --date <capture date> --out ../briefs
+   ```json
+   {"text": "<the entry, word for word>", "notes": "<the owner's own notes, or empty>",
+    "source": "<Todoist | Microsoft To Do | Manual>", "task_id": "<id, or empty>",
+    "captured_on": "<capture date, YYYY-MM-DD>", "labels": ["<labels on the task, if any>"]}
    ```
 
-   This prints the folder it made, holding `brief.json` with the entry and an empty brief.
+   Then, from `todo-task/`:
+
+   ```bash
+   python -m todotask new --from-json <that file> --out ../briefs
+   ```
+
+   Never put the entry or the notes on the command line: the shell changes `$`, backticks
+   and quotes. The command prints the paths of the Word file and of `brief.json`, which
+   holds the entry and an empty brief.
 
 2. **Write the brief.** Read `todo-task/spec/expand-json-prompt.txt` and follow its rules
    exactly. Read `todo-task/spec/examples/tomato-timelapse.json` for the layout, length and

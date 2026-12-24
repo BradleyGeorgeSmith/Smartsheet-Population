@@ -266,6 +266,8 @@ def write_back(todoist: Todoist, task: TaskBrief, config: dict, *, dry_run: bool
         raise ValueError("The brief is not ready to write back: " + problems[0])
 
     current = todoist.get_task(task.entry.task_id)
+    if current.get("checked") or current.get("is_deleted") or spec.LABEL_SKIP in (current.get("labels") or []):
+        raise ValueError("The task is now completed, deleted or labelled skip-ai. It was left as it is.")
     labels = list(dict.fromkeys([*(current.get("labels") or []), spec.LABEL_BRIEFED]))  # the field replaces the whole list
     change: dict[str, Any] = {"content": task.writeback.title[:TITLE_LIMIT], "labels": labels}
 

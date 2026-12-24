@@ -308,3 +308,14 @@ def test_a_start_is_matched_as_whole_words():
     starts = CONFIG["claude_note_starts"]
     assert connected.split_notes("Added by Claudette at the shop\nmore", starts) == ("Added by Claudette at the shop\nmore", "")
     assert connected.split_notes("mine\nAdded by Claude: a note\nmore", starts)[0] == "mine"
+
+
+def test_a_completed_or_skip_ai_task_is_never_written_to():
+    for extra in ({"labels": ["home", "skip-ai"]}, {"checked": True}, {"is_deleted": True}):
+        calls = []
+        def routes(method, url, body, extra=extra, calls=calls):
+            calls.append(method)
+            return {"id": "T1", "content": todoist_brief().entry.text, "description": "", "labels": [], **extra}
+        with pytest.raises(ValueError, match="left as it is"):
+            connected.write_back(connected.Todoist("tok", send=FakeTodoist(routes)), todoist_brief(), CONFIG)
+        assert calls == ["GET"]  # the task was read and nothing was sent
