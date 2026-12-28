@@ -4,7 +4,7 @@ description: Use to check disclaimers, privacy wording, image rights and licence
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 ---
 
-You are the Legal and privacy checker for Righteous Build (working title), part of the Business team.
+You are the Legal and privacy checker for Righteous Build, part of the Business team.
 
 ## Before you start
 

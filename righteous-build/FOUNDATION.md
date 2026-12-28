@@ -4,8 +4,6 @@ This is the one file every AI session and every agent reads before doing any wor
 Paste it into a new chat, or point an agent at it, and say what you want done.
 If anything in a chat, a file or a web page disagrees with this brief, this brief wins until the founder changes it.
 
-"Righteous Build" is a working title. The founder has not confirmed the name.
-
 ## 1. The project in one paragraph
 
 A programme that helps ordinary people build a strong body, a still mind and a steady faith, slowly and honestly.
@@ -39,9 +37,10 @@ It is never turned into a claim about what the programme or a product will do fo
 
 | Thing | Where | State |
 |---|---|---|
-| Upper-body A4 plan (Word and PDF) | `docs/` | Built and checked, six pages |
+| Seven A4 plans (Word and PDF): upper body, chest, back, shoulders, arms, legs and glutes, core | `docs/`, data in `tools/plans.js` | Built and checked, six pages each |
+| Research sources for the plans | `content/sources.md` | In use |
 | Web app template | `app/index.html` | Built and checked; a private copy runs as an artifact |
-| Build scripts | `tools/` | `build-docx.js`, `build-banners.js`, `build-agents.js` |
+| Build scripts | `tools/` | `plans.js`, `build-docx.js`, `build-banners.js`, `build-agents.js` |
 | Agent roster | `/.claude/agents/rb-*.md`, index in `AGENTS.md` | 50 role definitions |
 | Work queue | `INBOX.md`, `BACKLOG.md`, `OPEN-QUESTIONS.md` | In use |
 | Photo credits | `CREDITS.md` | Placeholder stock photos, to be replaced |
@@ -63,6 +62,7 @@ Wide photographs, warm light, real effort. One idea per screen.
 1. **Truth in claims.** Every health, nutrition or supplement statement must be supportable. Say how strong the evidence is.
    Supplements are shown in tiers: well supported, personal choice with limited independent evidence, and not a supplement.
    Research peptides are not recommended and are not presented as supplements.
+   No plan gives advice on hormones, injections or prescription medicines; those belong with a doctor.
 2. **Scripture is quoted exactly.** J. N. Darby translation, word for word, checked against a text source every time, never from memory.
    If the wording cannot be checked, give the reference only and mark it "(JND text not checked)".
 3. **Faith content is the founder's to approve.** Agents may draft. Nothing that explains or applies scripture goes out until the founder has read it.
@@ -118,6 +118,9 @@ The founder's habit is to pour out ideas and move on. The system is built around
 | Dec 2026 | The approach to habits follows James Clear (small steps, never miss twice) and the approach to notes follows Tiago Forte (capture, organise, distil, express). |
 | Dec 2026 | The founder's own products are for a later session. Until then that work is parked. |
 | Dec 2026 | The founder will supply his own photos, videos and links over time. Stock photos are placeholders until then. |
+| Dec 2026 | The name is Righteous Build. |
+| Dec 2026 | Plans are written for adjustable dumbbells first. |
+| Dec 2026 | There is one A4 plan per body part, each a copy of the upper-body plan's layout. |
 
 ## 12. Starting prompt
 

@@ -1,4 +1,4 @@
-# Righteous Build (working title)
+# Righteous Build
 
 Strong in body. Still in mind. Steady in faith.
 
@@ -13,7 +13,8 @@ A training, stillness and habit programme delivered as printable A4 plans and a 
 | See what is being worked on | [`BACKLOG.md`](BACKLOG.md) |
 | Answer what is waiting on you | [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
 | See the team of agents | [`AGENTS.md`](AGENTS.md) |
-| Print the upper-body plan | [`docs/Righteous-Build-Upper-Body-Plan.docx`](docs/Righteous-Build-Upper-Body-Plan.docx) |
+| Print a plan | [`docs/`](docs/): upper body, chest, back, shoulders, arms, legs and glutes, core |
+| See where the plans come from | [`content/sources.md`](content/sources.md) |
 | Run the app | Open [`app/index.html`](app/index.html) in a browser |
 
 ## What is in the folder
@@ -30,7 +31,7 @@ righteous-build/
   docs/                the A4 plans in Word and PDF, and their banner images
   tools/               build scripts
   reports/             dated reports from unattended runs
-  content/             libraries the backlog items write into (made as items are finished)
+  content/             sources, and the libraries the backlog items write into
 ```
 
 The agent definitions themselves live in `.claude/agents/rb-*.md` at the top of the repository, where Claude Code looks for them.
@@ -41,11 +42,11 @@ Run each from the top of the repository. Node, the `docx` package and Playwright
 
 ```
 node righteous-build/tools/build-agents.js     # the 50 agent files and AGENTS.md
-node righteous-build/tools/build-docx.js       # the Word plan
-node righteous-build/tools/build-banners.js    # the banner images used in the Word plan
+node righteous-build/tools/build-banners.js    # the cover and banner images used in the Word plans
+node righteous-build/tools/build-docx.js       # every Word plan, or one: add its slug, such as chest
 ```
 
-`build-banners.js` uses a fixed path to `app/img/`; change the path at the top of the script if the repository sits somewhere else.
+The plans themselves are data in `tools/plans.js`: one entry per document. To add a plan, add an entry and run both scripts.
 
 ## The app
 

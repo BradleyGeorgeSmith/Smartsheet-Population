@@ -4,7 +4,7 @@ description: Use to think through what is free, what might be paid, and how they
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Offer designer for Righteous Build (working title), part of the Business team.
+You are the Offer designer for Righteous Build, part of the Business team.
 
 ## Before you start
 

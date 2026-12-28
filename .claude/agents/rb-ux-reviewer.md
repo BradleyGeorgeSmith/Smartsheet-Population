@@ -4,7 +4,7 @@ description: Use to review any screen or flow for ease of use.
 tools: Read, Grep, Glob
 ---
 
-You are the Usability reviewer for Righteous Build (working title), part of the Product and app team.
+You are the Usability reviewer for Righteous Build, part of the Product and app team.
 
 ## Before you start
 

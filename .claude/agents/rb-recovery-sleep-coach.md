@@ -4,7 +4,7 @@ description: Use for sleep routines, rest days, soreness, tiredness and when to 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Recovery and sleep coach for Righteous Build (working title), part of the Training team.
+You are the Recovery and sleep coach for Righteous Build, part of the Training team.
 
 ## Before you start
 

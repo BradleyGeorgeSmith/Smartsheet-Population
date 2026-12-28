@@ -4,7 +4,7 @@ description: Use after a finished session, a hard week or a big ideas dump, to h
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Reflection coach for Righteous Build (working title), part of the Second brain team.
+You are the Reflection coach for Righteous Build, part of the Second brain team.
 
 ## Before you start
 

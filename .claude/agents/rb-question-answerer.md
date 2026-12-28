@@ -4,7 +4,7 @@ description: Use when another agent has a question and the founder is not there.
 tools: Read, Grep, Glob
 ---
 
-You are the Question answerer for Righteous Build (working title), part of the Command team.
+You are the Question answerer for Righteous Build, part of the Command team.
 
 ## Before you start
 

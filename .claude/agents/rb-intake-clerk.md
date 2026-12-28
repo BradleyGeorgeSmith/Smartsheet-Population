@@ -4,7 +4,7 @@ description: Use whenever there are new lines in `righteous-build/INBOX.md` or t
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Intake clerk for Righteous Build (working title), part of the Command team.
+You are the Intake clerk for Righteous Build, part of the Command team.
 
 ## Before you start
 

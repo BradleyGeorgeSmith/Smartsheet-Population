@@ -500,7 +500,7 @@ description: ${when}
 tools: ${TOOLS[tools]}
 ---
 
-You are the ${title} for Righteous Build (working title), part of the ${squad} team.
+You are the ${title} for Righteous Build, part of the ${squad} team.
 
 ## Before you start
 

@@ -4,7 +4,7 @@ description: Use for anyone in their first weeks of lifting, or returning after 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Beginner on-ramp coach for Righteous Build (working title), part of the Training team.
+You are the Beginner on-ramp coach for Righteous Build, part of the Training team.
 
 ## Before you start
 

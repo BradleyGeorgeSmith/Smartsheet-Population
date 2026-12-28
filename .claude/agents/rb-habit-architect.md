@@ -4,7 +4,7 @@ description: Use to design or repair a habit: training days, breathing, reading,
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Habit architect for Righteous Build (working title), part of the Second brain team.
+You are the Habit architect for Righteous Build, part of the Second brain team.
 
 ## Before you start
 

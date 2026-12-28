@@ -4,7 +4,7 @@ description: Use at the start and end of any unattended run. Chooses the job, se
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Night shift lead for Righteous Build (working title), part of the Command team.
+You are the Night shift lead for Righteous Build, part of the Command team.
 
 ## Before you start
 

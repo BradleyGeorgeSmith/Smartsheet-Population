@@ -4,7 +4,7 @@ description: Use to review any training plan or exercise description before it i
 tools: Read, Grep, Glob
 ---
 
-You are the Training safety reviewer for Righteous Build (working title), part of the Training team.
+You are the Training safety reviewer for Righteous Build, part of the Training team.
 
 ## Before you start
 

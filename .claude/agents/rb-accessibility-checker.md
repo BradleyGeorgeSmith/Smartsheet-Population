@@ -4,7 +4,7 @@ description: Use to check the app and documents can be used by people with poor 
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 
-You are the Accessibility checker for Righteous Build (working title), part of the Product and app team.
+You are the Accessibility checker for Righteous Build, part of the Product and app team.
 
 ## Before you start
 

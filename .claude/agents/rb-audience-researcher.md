@@ -4,7 +4,7 @@ description: Use to learn who the programme is for, what they ask and what alrea
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 ---
 
-You are the Audience researcher for Righteous Build (working title), part of the Growth and community team.
+You are the Audience researcher for Righteous Build, part of the Growth and community team.
 
 ## Before you start
 

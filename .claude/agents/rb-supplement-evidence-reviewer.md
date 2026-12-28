@@ -4,7 +4,7 @@ description: Use to check what the evidence says about any supplement, ingredien
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 ---
 
-You are the Supplement evidence reviewer for Righteous Build (working title), part of the Food and supplements team.
+You are the Supplement evidence reviewer for Righteous Build, part of the Food and supplements team.
 
 ## Before you start
 

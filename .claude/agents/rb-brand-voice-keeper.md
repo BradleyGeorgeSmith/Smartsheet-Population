@@ -4,7 +4,7 @@ description: Use to write the voice guide or to bring any piece of writing into 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Brand voice keeper for Righteous Build (working title), part of the Content and brand team.
+You are the Brand voice keeper for Righteous Build, part of the Content and brand team.
 
 ## Before you start
 

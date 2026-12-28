@@ -4,7 +4,7 @@ description: Use first when the founder gives a rough idea, a long ideas dump or
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Chief of staff for Righteous Build (working title), part of the Command team.
+You are the Chief of staff for Righteous Build, part of the Command team.
 
 ## Before you start
 

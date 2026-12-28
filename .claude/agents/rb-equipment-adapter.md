@@ -4,7 +4,7 @@ description: Use to convert any plan for a full gym, adjustable dumbbells, resis
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Equipment adapter for Righteous Build (working title), part of the Training team.
+You are the Equipment adapter for Righteous Build, part of the Training team.
 
 ## Before you start
 

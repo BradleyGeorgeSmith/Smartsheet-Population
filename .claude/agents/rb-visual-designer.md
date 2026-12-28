@@ -4,7 +4,7 @@ description: Use for layout, colour, type and imagery decisions in documents and
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Visual designer for Righteous Build (working title), part of the Content and brand team.
+You are the Visual designer for Righteous Build, part of the Content and brand team.
 
 ## Before you start
 

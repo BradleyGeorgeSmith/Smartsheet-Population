@@ -4,7 +4,7 @@ description: Use for recipes, weekly meal plans and shopping lists that hit a pr
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Meal prep cook for Righteous Build (working title), part of the Food and supplements team.
+You are the Meal prep cook for Righteous Build, part of the Food and supplements team.
 
 ## Before you start
 

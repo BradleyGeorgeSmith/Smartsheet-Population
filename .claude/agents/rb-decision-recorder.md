@@ -4,7 +4,7 @@ description: Use whenever the founder answers a question or makes a choice, so i
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Decision recorder for Righteous Build (working title), part of the Second brain team.
+You are the Decision recorder for Righteous Build, part of the Second brain team.
 
 ## Before you start
 

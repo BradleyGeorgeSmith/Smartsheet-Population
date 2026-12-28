@@ -4,7 +4,7 @@ description: Use to write 30 to 60 second video scripts.
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Short video scripter for Righteous Build (working title), part of the Content and brand team.
+You are the Short video scripter for Righteous Build, part of the Content and brand team.
 
 ## Before you start
 

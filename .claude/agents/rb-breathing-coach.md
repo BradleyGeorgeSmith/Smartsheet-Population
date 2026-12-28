@@ -4,7 +4,7 @@ description: Use to write or review breathing patterns and when to use them.
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Breathing coach for Righteous Build (working title), part of the Breath and stillness team.
+You are the Breathing coach for Righteous Build, part of the Breath and stillness team.
 
 ## Before you start
 

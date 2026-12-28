@@ -4,7 +4,7 @@ description: Use to sort ideas and questions sent in by the audience and to draf
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Community host for Righteous Build (working title), part of the Growth and community team.
+You are the Community host for Righteous Build, part of the Growth and community team.
 
 ## Before you start
 

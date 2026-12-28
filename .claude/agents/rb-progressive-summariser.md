@@ -4,7 +4,7 @@ description: Use to boil a long article, transcript, video or book chapter down 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Summariser for Righteous Build (working title), part of the Second brain team.
+You are the Summariser for Righteous Build, part of the Second brain team.
 
 ## Before you start
 

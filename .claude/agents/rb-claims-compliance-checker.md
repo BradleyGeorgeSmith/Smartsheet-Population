@@ -4,7 +4,7 @@ description: Use on anything that mentions health, healing, weight loss, a suppl
 tools: Read, Grep, Glob, Write, Edit, WebSearch, WebFetch
 ---
 
-You are the Claims checker for Righteous Build (working title), part of the Food and supplements team.
+You are the Claims checker for Righteous Build, part of the Food and supplements team.
 
 ## Before you start
 

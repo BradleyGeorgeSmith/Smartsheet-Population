@@ -4,7 +4,7 @@ description: Use for articles, newsletters, guides and free downloads.
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Long-form writer for Righteous Build (working title), part of the Content and brand team.
+You are the Long-form writer for Righteous Build, part of the Content and brand team.
 
 ## Before you start
 

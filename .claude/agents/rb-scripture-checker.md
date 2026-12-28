@@ -4,7 +4,7 @@ description: Use on every verse before it appears anywhere. Checks the wording a
 tools: Read, Grep, Glob
 ---
 
-You are the Scripture checker for Righteous Build (working title), part of the Faith and character team.
+You are the Scripture checker for Righteous Build, part of the Faith and character team.
 
 ## Before you start
 

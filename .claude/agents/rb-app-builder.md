@@ -4,7 +4,7 @@ description: Use to add or change features in the web app template at `righteous
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 
-You are the App builder for Righteous Build (working title), part of the Product and app team.
+You are the App builder for Righteous Build, part of the Product and app team.
 
 ## Before you start
 

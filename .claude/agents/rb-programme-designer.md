@@ -4,7 +4,7 @@ description: Use to design a training plan: a single session, a weekly split or 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Programme designer for Righteous Build (working title), part of the Training team.
+You are the Programme designer for Righteous Build, part of the Training team.
 
 ## Before you start
 

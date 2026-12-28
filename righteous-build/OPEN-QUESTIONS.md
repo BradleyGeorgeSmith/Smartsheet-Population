@@ -4,11 +4,12 @@ Each one can be answered in a line. Answers get recorded in `FOUNDATION.md` sect
 
 | # | Question | Why it matters | Default in use until answered |
 |---|---|---|---|
-| Q1 | Is "Righteous Build" the name, or do you want a shortlist of others? | It is on every page and file. | Kept as a working title. |
-| Q2 | What equipment do you train with, and how many years have you lifted? | Sets the first tailored plan. | Adjustable dumbbells and a bench; beginner. |
+| Q2 | How long have you been lifting, and do you have a bench to go with the adjustable dumbbells? | Sets how hard the plans start. | Beginner; adjustable bench, with a floor option on each lift. |
 | Q3 | Which product did you mean by "orthodox"? | It holds an empty slot on the Stack page. | Slot held, no brand shown. |
 | Q4 | Will you supply your own photos and videos, and who appears in them? | Stock photos are placeholders with no model releases. | Stock photos stay, credited. |
 | Q5 | Do you sell or earn commission on any supplement named in the plan? | If so, each mention needs a clear disclosure. | No disclosure shown; no buying links. |
 | Q6 | Where should the public version live, and under which account? | Decides how the template is shared. | Private artifact only. |
 | Q7 | Which days and time do you train? | Sets the reminder schedule. | Monday, Wednesday, Friday, early morning. |
 | Q8 | Who reads faith content before it goes out, besides you? | Nothing faith-related is released without a reader. | Founder only. |
+| Q9 | Are your adjustable dumbbells the screw-collar kind or the dial or selector kind? | Decides whether the pullover and overhead triceps extension stay, and how they are held. | Screw collars, with a collar check before every set. |
+| Q10 | Will a doctor or physiotherapist read the "Body check" boxes in the plans before they go public? | They name medical warning signs and have not been read by a clinician. | Wording from the training safety review, not clinically reviewed. |

@@ -4,7 +4,7 @@ description: Use to write or update an exercise entry: setup, cues, common mista
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Exercise librarian for Righteous Build (working title), part of the Training team.
+You are the Exercise librarian for Righteous Build, part of the Training team.
 
 ## Before you start
 

@@ -4,7 +4,7 @@ description: Use to track what the project costs and what it would need to earn.
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Money keeper for Righteous Build (working title), part of the Business team.
+You are the Money keeper for Righteous Build, part of the Business team.
 
 ## Before you start
 

@@ -4,7 +4,7 @@ description: Use for calorie and protein targets, fat-loss pacing and simple eat
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Nutrition planner for Righteous Build (working title), part of the Food and supplements team.
+You are the Nutrition planner for Righteous Build, part of the Food and supplements team.
 
 ## Before you start
 

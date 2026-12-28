@@ -1,0 +1,34 @@
+# Where the plans come from
+
+The plans in `docs/` are written fresh for Righteous Build. No programme was copied.
+They follow what these published sources say about how much to train, how often, and which movements work a body part hardest.
+Summaries and announcement pages were read, not every full paper, so figures here are the headline findings.
+
+## How much and how often
+
+- American College of Sports Medicine, 2026 position stand, "Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews". Headline points: about 10 sets a week per muscle group for growth, 2 to 3 sets per exercise for strength, every major muscle group at least twice a week, and consistency matters more than complexity. https://acsm.org/resistance-training-guidelines-update-2026/
+- Schoenfeld, Ogborn and Krieger, 2016, "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy". Training a muscle at least twice a week grows more than once a week. https://pubmed.ncbi.nlm.nih.gov/27102172/
+- Schoenfeld, Ogborn and Krieger, "Dose-response relationship between weekly resistance training volume and increases in muscle mass: a systematic review and meta-analysis", Journal of Sports Sciences. More weekly sets, more growth, up to a point.
+- Baz-Valle and colleagues, 2022, "A Systematic Review of the Effects of Different Resistance Training Volumes on Muscle Hypertrophy". Suggests 12 to 20 weekly sets per muscle for trained young men, with no clear gain beyond 20. https://pubmed.ncbi.nlm.nih.gov/35291645/
+
+## Which movements
+
+- American Council on Exercise, chest study (University of Wisconsin-La Crosse, 2012): pressing and fly movements produced the most chest muscle activity; push-ups the least of those tested. https://www.acefitness.org/certifiednewsarticle/2884/ace-sponsored-research-top-3-most-effective-chest-exercises/
+- American Council on Exercise, shoulder study (2015): no single best exercise; the dumbbell shoulder press for the front, the 45-degree incline row and the seated rear lateral raise for the side and rear. https://www.acefitness.org/continuing-education/prosource/research-special-issue-2015/5320/dynamite-delts-ace-research-identifies-top-shoulder-exercises/
+- American Council on Exercise, biceps study (2014): the concentration curl produced the most biceps activity of eight curls tested. https://www.acefitness.org/continuing-education/prosource/august-2014/4933/ace-study-reveals-best-biceps-exercises/
+- American Council on Exercise, triceps and glute studies, as reported in ACE summaries: triangle (close-hand) push-ups, dips and kickbacks for triceps; hip extensions, squats, single-leg squats, step-ups and lunges for glutes. https://acefitness.org/continuing-education/certified/august-2023/8398/the-ultimate-ace-workout-an-evidence-based-approach-to-programming-and-class-design
+- These are small studies of muscle activity, which is a guide to what works a muscle, not proof of what grows it fastest.
+
+## Dumbbell-only programmes looked at for structure
+
+Read to see how others organise dumbbell training by body part; none was copied.
+
+- Muscle and Strength, dumbbell-only upper/lower, five-day and six-day splits. https://www.muscleandstrength.com/workouts/dumbbell-only-upper-lower-workout-routine
+- Coach, four-day dumbbell plan (chest and back, arms, legs and abs, shoulders). https://coachweb.com/fitness/workouts/dumbbell-workouts
+- Healthline, leg workouts with dumbbells. https://www.healthline.com/health/fitness/leg-workouts-with-dumbbells
+- A common limit noted across these: with dumbbells only, back training is mostly rows and pullovers.
+
+## Not yet covered
+
+- No source was found in this search for an independent study of core or back exercises; those two plans rest on standard coaching practice.
+- This is a sample of well-known sources, not every programme on the web.

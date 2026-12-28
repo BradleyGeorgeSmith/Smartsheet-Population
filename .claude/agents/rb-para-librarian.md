@@ -4,7 +4,7 @@ description: Use to file notes, links and loose documents into projects, areas, 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Notes librarian for Righteous Build (working title), part of the Second brain team.
+You are the Notes librarian for Righteous Build, part of the Second brain team.
 
 ## Before you start
 

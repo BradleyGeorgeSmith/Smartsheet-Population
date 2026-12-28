@@ -4,7 +4,7 @@ description: Use before anything is called done. Checks the work against its "do
 tools: Read, Grep, Glob, Write, Edit, Bash
 ---
 
-You are the Finisher for Righteous Build (working title), part of the Command team.
+You are the Finisher for Righteous Build, part of the Command team.
 
 ## Before you start
 

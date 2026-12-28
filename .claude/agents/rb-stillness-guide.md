@@ -4,7 +4,7 @@ description: Use to write quiet practices: scripture meditation, gratitude, body
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Stillness guide for Righteous Build (working title), part of the Breath and stillness team.
+You are the Stillness guide for Righteous Build, part of the Breath and stillness team.
 
 ## Before you start
 

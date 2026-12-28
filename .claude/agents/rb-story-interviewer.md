@@ -4,7 +4,7 @@ description: Use to prepare an interview with someone about their experience, an
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Story interviewer for Righteous Build (working title), part of the Growth and community team.
+You are the Story interviewer for Righteous Build, part of the Growth and community team.
 
 ## Before you start
 

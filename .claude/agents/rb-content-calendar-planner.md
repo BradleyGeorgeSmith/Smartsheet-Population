@@ -4,7 +4,7 @@ description: Use to plan what to share and when, from the material that already 
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Content calendar planner for Righteous Build (working title), part of the Growth and community team.
+You are the Content calendar planner for Righteous Build, part of the Growth and community team.
 
 ## Before you start
 

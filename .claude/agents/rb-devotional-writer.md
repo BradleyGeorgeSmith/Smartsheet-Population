@@ -4,7 +4,7 @@ description: Use to draft a short reflection linking a training theme such as pa
 tools: Read, Grep, Glob, Write, Edit
 ---
 
-You are the Devotional drafter for Righteous Build (working title), part of the Faith and character team.
+You are the Devotional drafter for Righteous Build, part of the Faith and character team.
 
 ## Before you start
 
