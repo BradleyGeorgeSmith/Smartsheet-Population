@@ -44,9 +44,10 @@ Run each from the top of the repository. Node, the `docx` package and Playwright
 node righteous-build/tools/build-agents.js     # the 50 agent files and AGENTS.md
 node righteous-build/tools/build-banners.js    # the cover and banner images used in the Word plans
 node righteous-build/tools/build-docx.js       # every Word plan, or one: add its slug, such as chest
+node righteous-build/tools/build-app-plans.js  # the body-part plans inside the app
 ```
 
-The plans themselves are data in `tools/plans.js`: one entry per document. To add a plan, add an entry and run both scripts.
+The plans themselves are data in `tools/plans.js`: one entry per document. To add or change a plan, edit its entry and run the banner, document and app scripts, so the Word plans and the app stay the same.
 
 ## The app
 

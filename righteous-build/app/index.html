@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Righteous Build</title>
-<meta name="claude:search" content="Righteous Build is a faith-driven strength and recovery app template. Log sets for upper-body, lower-body and full-body dumbbell plans with a rest timer and double-progression hints, follow a breathing pacer, run guided stillness and scripture meditation timers, estimate fat-loss calories and protein, and tick off weekly habits. Warm ember and amber colours with wide gym and sunrise photos. Also a workout tracker, training log, breathwork timer and habit tracker.">
+<meta name="claude:search" content="Righteous Build is a faith-driven strength and recovery app template. Log sets for upper-body, full-body and six body-part dumbbell plans (chest, back, shoulders, arms, legs and glutes, core) with a rest timer and double-progression hints, follow a breathing pacer, run guided stillness and scripture meditation timers, estimate fat-loss calories and protein, and tick off weekly habits. Warm ember and amber colours with wide gym and sunrise photos. Also a workout tracker, training log, breathwork timer and habit tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
@@ -104,6 +104,7 @@ section.block{padding:34px 0}
 .seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .seg button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--muted)}
 .seg button[aria-pressed="true"]{background:var(--ember);color:var(--on-ember)}
+.seg.plans{border-radius:22px}
 label.field{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600;color:var(--muted);min-width:0}
 input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
 .fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
@@ -187,7 +188,7 @@ ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 
 <script>
 /* ---------- content ---------- */
-const PLANS = {
+const BASE_PLANS = {
   upper: { name:'Upper body', draft:false, img:'img/press.jpg',
     intro:'Perform this routine 2 to 3 times per week on non-consecutive days. Choose a weight where the last 2 reps feel challenging while maintaining strict form.',
     ex:[
@@ -201,20 +202,6 @@ const PLANS = {
        setup:'Stand or sit tall with your core braced and ribs tucked down. Press the weights straight overhead without arching your lower back, keeping your shoulders away from your ears.'},
       {id:'triceps-ext', name:'Lying Triceps Extension (Skullcrushers)', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
        setup:'Lie flat on a bench with arms extended straight over your shoulders. Hinge strictly at the elbows to lower the dumbbells toward the sides of your head, keeping your upper arms stationary.'}
-    ]},
-  lower: { name:'Lower body', draft:true, img:'img/plates.jpg',
-    intro:'Run this once or twice a week between upper-body days. Same rule: the last 2 reps should be hard, with strict form.',
-    ex:[
-      {id:'goblet-squat', name:'Goblet Squat', target:'Quads and glutes', lo:8, hi:12, unit:'reps', per:'', rest:[75,90],
-       setup:'Hold one dumbbell against your chest with feet about shoulder-width apart. Sit down between your hips with knees tracking over your toes and chest tall, then drive up through the whole foot.'},
-      {id:'rdl', name:'Dumbbell Romanian Deadlift', target:'Hamstrings and glutes', lo:8, hi:12, unit:'reps', per:'', rest:[75,90],
-       setup:'Stand with soft knees and dumbbells in front of your thighs. Push your hips back with a flat back, keeping the weights close to your legs, until your hamstrings are stretched. Squeeze your glutes to stand.'},
-      {id:'reverse-lunge', name:'Reverse Lunge', target:'Quads, glutes and balance', lo:8, hi:12, unit:'reps', per:' per side', rest:[60,60],
-       setup:'Hold dumbbells at your sides. Step one foot back and lower until both knees are bent to roughly 90 degrees, front shin close to vertical. Push through the front foot to return.'},
-      {id:'glute-bridge', name:'Dumbbell Glute Bridge', target:'Glutes', lo:10, hi:15, unit:'reps', per:'', rest:[60,60],
-       setup:'Lie on your back with knees bent and a dumbbell resting on your hips. Press through your heels to lift your hips until your body is straight from shoulders to knees. Pause, then lower with control.'},
-      {id:'calf-raise', name:'Standing Calf Raise', target:'Calves', lo:12, hi:15, unit:'reps', per:'', rest:[45,45],
-       setup:'Stand with the balls of your feet on a step, holding a dumbbell in one hand and a support with the other. Rise as high as you can, pause for a second, then lower your heels below the step.'}
     ]},
   full: { name:'Full body', draft:true, img:'img/rack.jpg',
     intro:'A single session that covers everything, for weeks when you can only train twice. Leave at least one day between sessions.',
@@ -231,6 +218,641 @@ const PLANS = {
        setup:'Forearms on the floor, elbows under shoulders, body in one straight line. Squeeze your glutes and brace as if about to be poked in the stomach. Stop when your hips sag.'}
     ]}
 };
+/* plans:start (written by tools/build-app-plans.js from tools/plans.js; do not edit by hand) */
+const FOCUS_PLANS = {
+ "chest": {
+  "name": "Chest",
+  "short": "Chest",
+  "draft": false,
+  "img": "img/bench.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Shoulder pain at the bottom of a press or fly means shorten the range and lighten the load. Any new lump in the chest or underarm, painful or not, needs a doctor, not more training. Chest pain or tightness that is not muscle effort: stop and get medical help at once."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Back plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "chest-flat-dumbbell-bench-press",
+    "name": "Flat Dumbbell Bench Press",
+    "target": "Whole chest, front of the shoulders, triceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on a flat bench, feet flat, shoulder blades pinched back and down. Lower the dumbbells to the sides of your chest with elbows about 45 degrees from your body, then press up and slightly in. No bench: press from the floor."
+   },
+   {
+    "id": "chest-incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "target": "Upper chest",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set the bench to 30–45 degrees. Keep your shoulder blades against the pad and your wrists stacked over your elbows. Lower under control to the upper chest and press without locking out hard."
+   },
+   {
+    "id": "chest-dumbbell-chest-fly",
+    "name": "Dumbbell Chest Fly",
+    "target": "Outer chest, under a stretch",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 2,
+    "min": 2,
+    "setsLabel": "2 sets",
+    "setup": "Lie flat with the dumbbells above your chest, palms facing, elbows slightly bent and fixed. Open your arms until you feel a mild stretch across the chest, then squeeze back together. Go lighter than you think."
+   },
+   {
+    "id": "chest-dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "target": "Chest and lats",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 2,
+    "min": 2,
+    "setsLabel": "2 sets",
+    "setup": "Lie along the bench with both palms under the top end of one dumbbell, held above your chest. With a soft bend in the elbows, lower it back over your head until you feel a stretch, then pull it back. Keep your ribs down."
+   },
+   {
+    "id": "chest-push-up",
+    "name": "Push-Up",
+    "target": "Whole chest, shoulders, triceps, trunk",
+    "lo": 8,
+    "hi": 20,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 2,
+    "min": 2,
+    "setsLabel": "2 sets",
+    "setup": "Hands just wider than your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor and press away. Stop two reps before your form breaks. Easier: hands on the bench."
+   }
+  ]
+ },
+ "back": {
+  "name": "Back",
+  "short": "Back",
+  "draft": false,
+  "img": "img/plates.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Muscle tiredness across the back is normal. Sharp pain in the spine, pain that travels down a leg, or numbness in a leg or foot is not: stop and see a doctor or physiotherapist. Numbness around the groin or new trouble passing urine is an emergency."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Chest plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "back-one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "target": "Lats",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": " per side",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Brace one hand and knee on a flat bench with your spine neutral. Pull the dumbbell toward your hip, not your chest, driving the elbow back and squeezing the shoulder blade. No bench: brace a hand on a sturdy chair."
+   },
+   {
+    "id": "back-chest-supported-incline-row",
+    "name": "Chest-Supported Incline Row",
+    "target": "Mid-back and rear shoulders",
+    "lo": 10,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set the bench to 30–45 degrees and lie chest-down with a dumbbell in each hand. Row both elbows back, squeeze your shoulder blades together for a count of one, and lower slowly. No bench: bent-over row with a flat back."
+   },
+   {
+    "id": "back-dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "target": "Lower back, glutes, hamstrings",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with the dumbbells in front of your thighs and knees soft. Push your hips back and slide the weights down your legs with a flat back until you feel your hamstrings stretch, then stand by driving your hips forward."
+   },
+   {
+    "id": "back-dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "target": "Lats, under a stretch",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie along the bench with both palms under the top end of one dumbbell, held above your chest. With a soft bend in the elbows, lower it back over your head until you feel a stretch down your sides, then pull it back. Keep your ribs down."
+   },
+   {
+    "id": "back-reverse-fly",
+    "name": "Reverse Fly",
+    "target": "Rear shoulders and upper back",
+    "lo": 12,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie chest-down on the incline bench, or hinge forward with a flat back. With light dumbbells and a slight elbow bend, raise your arms out to the sides to shoulder height, pause, and lower slowly. Do not swing."
+   }
+  ]
+ },
+ "shoulders": {
+  "name": "Shoulders",
+  "short": "Shoulders",
+  "draft": false,
+  "img": "img/press.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "A pinch at the top of a press or raise means lower the weight and stop just short of the painful point. Pain that wakes you at night, a painful click, or weakness lifting your arm should be seen by a doctor or physiotherapist."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Upper-Body plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "shoulders-seated-dumbbell-shoulder-press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "target": "Front and side of the shoulders, triceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit with the bench back nearly upright, ribs down and feet flat. Start with the dumbbells at ear height, elbows slightly in front of your body. Press straight up without arching your lower back, and lower under control."
+   },
+   {
+    "id": "shoulders-dumbbell-lateral-raise",
+    "name": "Dumbbell Lateral Raise",
+    "target": "Side of the shoulders",
+    "lo": 12,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with light dumbbells at your sides and a slight elbow bend. Raise your arms out to the sides until your hands reach shoulder height, pause, and lower slowly. Lead with the elbows. Do not shrug or swing."
+   },
+   {
+    "id": "shoulders-incline-row-elbows-wide",
+    "name": "Incline Row, Elbows Wide",
+    "target": "Rear and side of the shoulders, upper back",
+    "lo": 10,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set the bench to 45 degrees and lie chest-down. Row the dumbbells with your elbows flared out wide, level with your shoulders, and squeeze at the top. No bench: hinge forward with a flat back."
+   },
+   {
+    "id": "shoulders-seated-rear-lateral-raise",
+    "name": "Seated Rear Lateral Raise",
+    "target": "Rear of the shoulders",
+    "lo": 12,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit on the end of the bench and lean forward until your chest is near your thighs. With light dumbbells under your legs and a slight elbow bend, raise your arms out to the sides, pause, and lower slowly."
+   },
+   {
+    "id": "shoulders-dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "target": "Upper back and neck line",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with a dumbbell in each hand and arms straight. Lift your shoulders straight up toward your ears, hold for a count of one, and lower slowly. Do not roll your shoulders."
+   }
+  ]
+ },
+ "arms": {
+  "name": "Arms",
+  "short": "Arms",
+  "draft": false,
+  "img": "img/curl.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Go lighter and slower than you expect. Pain on the inside or outside of the elbow means rest that lift for a week and come back lighter. If it returns, see a physiotherapist. Numbness or tingling in the hands or fingers, especially at night, should be checked by a doctor."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Upper-Body plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "arms-concentration-curl",
+    "name": "Concentration Curl",
+    "target": "Biceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": " per arm",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit on the bench with your feet wide. Rest the back of your upper arm against the inside of your thigh and let the dumbbell hang. Curl it toward your shoulder without moving the upper arm, squeeze, and lower slowly."
+   },
+   {
+    "id": "arms-hammer-curl",
+    "name": "Hammer Curl",
+    "target": "Outer upper arm and forearm",
+    "lo": 10,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with a dumbbell in each hand, palms facing your thighs. Keep your elbows pinned to your sides and curl both weights up with the palms still facing each other. Lower under control. Do not lean back."
+   },
+   {
+    "id": "arms-lying-triceps-extension",
+    "name": "Lying Triceps Extension",
+    "target": "Back of the upper arm",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie flat with your arms straight over your shoulders. Bend only at the elbows to lower the dumbbells beside your head, keeping your upper arms still, then straighten. No bench: lie on the floor."
+   },
+   {
+    "id": "arms-overhead-triceps-extension",
+    "name": "Overhead Triceps Extension",
+    "target": "Back of the upper arm, under a stretch",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit upright with both palms under the top end of one dumbbell, held above your head. Keep your elbows close to your ears and lower the weight behind your head, then press it back up. Keep your ribs down and your lower back still."
+   },
+   {
+    "id": "arms-close-hand-push-up",
+    "name": "Close-Hand Push-Up",
+    "target": "Triceps and chest",
+    "lo": 6,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set your hands under your shoulders, a little narrower than usual, and keep your elbows close to your ribs. Hold one straight line from head to heels, lower your chest to the floor, and press away. Easier: do it from your knees or with hands on the bench."
+   }
+  ]
+ },
+ "legs-and-glutes": {
+  "name": "Legs and Glutes",
+  "short": "Legs",
+  "draft": false,
+  "img": "img/hero.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells, an adjustable bench, a sturdy step and a wall. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stay at the same weight until every set reaches the top of the rep range, then go up by the smallest increment. If your dumbbells get too light, lower for three seconds.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Sore thighs and glutes for two or three days are normal at first. Sharp knee pain, a knee that swells or gives way, or back pain on the Romanian deadlift is not: stop and see a physiotherapist. A calf that is painful, swollen and warm needs a doctor the same day."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the Upper-Body plan.",
+  "ex": [
+   {
+    "id": "legs-and-glutes-goblet-squat",
+    "name": "Goblet Squat",
+    "target": "Front of the thighs and glutes",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Hold one dumbbell upright against your chest, feet just wider than your hips. Sit down between your heels with your chest tall and knees tracking over your toes, as low as you can keep your heels down, then stand."
+   },
+   {
+    "id": "legs-and-glutes-dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "target": "Hamstrings and glutes",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with the dumbbells in front of your thighs and knees soft. Push your hips back and slide the weights down your legs with a flat back until you feel your hamstrings stretch, then stand by driving your hips forward."
+   },
+   {
+    "id": "legs-and-glutes-bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "target": "Thighs and glutes, one leg at a time",
+    "lo": 8,
+    "hi": 10,
+    "unit": "reps",
+    "per": " per leg",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand a long step in front of the bench, top of your back foot on it. Lower straight down until your front thigh is near level, then drive up through the front heel. Learn it unweighted, a hand on a wall. Easier: both feet on the floor."
+   },
+   {
+    "id": "legs-and-glutes-dumbbell-hip-thrust",
+    "name": "Dumbbell Hip Thrust",
+    "target": "Glutes",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Push the bench against a wall. Sit on the floor with your shoulder blades against its side, holding a dumbbell across your hips. Drive through your heels to lift your hips level with your knees, squeeze, and lower. No bench: bridge from the floor."
+   },
+   {
+    "id": "legs-and-glutes-single-leg-calf-raise",
+    "name": "Single-Leg Calf Raise",
+    "target": "Calves",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": " per leg",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand on one foot on the edge of a sturdy step, heel hanging off and a hand on a wall. Rise as high as you can, pause, and lower your heel slowly below the step. Add a dumbbell in the same-side hand later. Easier: both feet."
+   }
+  ]
+ },
+ "core": {
+  "name": "Core",
+  "short": "Core",
+  "draft": false,
+  "img": "img/physique.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each move, at a level where the last 2 reps or seconds feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three moves only. Then all five at 2 sets. Add a third set to the first two moves only when you are recovering well.",
+  "warm": "Work through the five moves in order. Rest as shown between sets.",
+  "progress": "For reps, stay at the same level until every set reaches the top of the range. For holds, add five seconds a week to the top of the range, then make the position harder. Add weight last.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Breathe throughout; do not hold your breath, especially with high blood pressure. Back pain during a move: make it easier or stop. A bulge near the groin or navel when you strain needs a doctor. Pregnant, recently given birth or had abdominal surgery: ask a doctor first."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Upper-Body plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "core-dead-bug",
+    "name": "Dead Bug",
+    "target": "Deep abdominal muscles and control",
+    "lo": 8,
+    "hi": 10,
+    "unit": "reps",
+    "per": " per side",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on your back with arms straight up and knees bent over your hips. Press your lower back gently into the floor. Slowly lower one arm and the opposite leg toward the floor, return, and change sides. Stop if your back lifts.",
+    "body": true
+   },
+   {
+    "id": "core-forearm-plank",
+    "name": "Forearm Plank",
+    "target": "Front of the trunk",
+    "lo": 20,
+    "hi": 45,
+    "unit": "seconds",
+    "per": "",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Rest on your forearms and toes with elbows under your shoulders. Hold one straight line from head to heels, squeeze your glutes and breathe steadily. End the set when your hips sag. Easier: knees on the floor.",
+    "body": true
+   },
+   {
+    "id": "core-side-plank",
+    "name": "Side Plank",
+    "target": "Sides of the trunk",
+    "lo": 15,
+    "hi": 30,
+    "unit": "seconds",
+    "per": " per side",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on your side with your elbow under your shoulder and your feet stacked. Lift your hips until your body is one straight line and hold, breathing steadily. Easier: bend your knees and hold from the lower knee.",
+    "body": true
+   },
+   {
+    "id": "core-reverse-crunch",
+    "name": "Reverse Crunch",
+    "target": "Lower abdominal muscles",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on your back with knees bent over your hips and hands by your sides. Curl your hips off the floor to bring your knees toward your chest, then lower slowly. Use your abdominals, not a swing of the legs.",
+    "body": true
+   },
+   {
+    "id": "core-suitcase-carry",
+    "name": "Suitcase Carry",
+    "target": "Sides of the trunk and grip",
+    "lo": 20,
+    "hi": 30,
+    "unit": "steps",
+    "per": " per side",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Hold one heavy dumbbell at your side like a suitcase. Stand tall and walk slowly without leaning toward or away from the weight, shoulders level. Change hands and repeat. No room: march on the spot.",
+    "body": true
+   }
+  ]
+ }
+};
+/* plans:end */
+const PLANS = Object.assign({upper:BASE_PLANS.upper}, FOCUS_PLANS, {full:BASE_PLANS.full});
+const OLD_PLAN_NAMES = {lower:'Lower body'};
 const BREATHS = [
   {id:'box', name:'Box breathing', count:'4 in · 4 hold · 4 out · 4 hold', when:'Before training, to settle and focus.', ph:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,.55],['Hold',4,.55]]},
   {id:'long', name:'Long exhale', count:'4 in · 8 out', when:'After the last set, to bring your heart rate down.', ph:[['Breathe in',4,1],['Breathe out',8,.55]]},
@@ -305,6 +927,7 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e
 function load(extra){
   try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && typeof s==='object') Object.assign(state, s); }catch(e){}
   if(extra && typeof extra==='object' && Object.keys(extra).length) Object.assign(state, extra);
+  if(!PLANS[state.plan]) state.plan = state.plan==='lower' ? 'legs-and-glutes' : 'upper';
 }
 const $ = (s,r=document)=>r.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -312,7 +935,8 @@ const iso = d => { const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); re
 const today = () => iso(new Date());
 function weekDays(){ const d=new Date(); const dow=(d.getDay()+6)%7; const out=[]; for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(d.getDate()-dow+i); out.push(x);} return out; }
 function setHabit(k,v,date){ const d=date||today(); (state.habits[d] ||= {})[k]=v; save(); }
-const getSets = id => (state.sets[id] ||= [{w:'',r:'',d:false},{w:'',r:'',d:false},{w:'',r:'',d:false}]);
+const getSets = (id,n=3) => (state.sets[id] ||= Array.from({length:n},()=>({w:'',r:'',d:false})));
+const setsOf = ex => getSets(ex.id, ex.sets||3);
 const mid = r => Math.round((r[0]+r[1])/2);
 const restLabel = r => r[0]===r[1] ? `${r[0]} s` : `${r[0]}–${r[1]} s`;
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -323,13 +947,15 @@ function band(img,eyebrow,title,sub,cls=''){
 }
 function verseCard(i){ const v=VERSES[i%VERSES.length]; return `<blockquote class="verse" style="margin:0"><q>${esc(v[0])}</q><cite>${v[1]} (JND)</cite></blockquote>`; }
 function hintFor(ex){
-  const s=getSets(ex.id), n=s.map(x=>parseFloat(x.r)), u=ex.unit==='seconds'?'seconds':'reps';
-  if(n.every(x=>!isNaN(x))){
-    if(n.every(x=>x>=ex.hi)) return `Top of the range on all 3 sets. Add the smallest weight jump next session.`;
+  const s=setsOf(ex), u=ex.unit, n=s.map(x=>parseFloat(x.r)).filter(x=>!isNaN(x)), need=ex.min||s.length;
+  const all=ex.min?'every set you do':'all 3 sets', what=ex.body?'level':'weight';
+  const up=ex.body?'Make the move harder next session.':'Add the smallest weight jump next session.';
+  if(n.length>=need){
+    if(n.every(x=>x>=ex.hi)) return ex.min?`Top of the range on every set. ${up}`:`Top of the range on all 3 sets. ${up}`;
     if(n.some(x=>x<ex.lo)) return `Under ${ex.lo} on a set. Ease the load so every set lands in the range.`;
-    return `In range. Keep this weight until all 3 sets reach ${ex.hi} ${u}.`;
+    return `In range. Keep this ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}.`;
   }
-  return `Stay at one weight until all 3 sets reach ${ex.hi} ${u}, then go up.`;
+  return `Stay at one ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}, then ${ex.body?'make it harder':'go up'}.`;
 }
 function tailorText(){
   const e={gym:'Full gym: use the bench and dumbbells as written. Cables or machines can stand in for any move that bothers a joint.',
@@ -383,15 +1009,16 @@ home(){
 train(){
   const p=PLANS[state.plan];
   const cards=p.ex.map((ex,i)=>{
-    const s=getSets(ex.id), last=state.last[ex.id];
-    const lastTxt=last?`Last time: ${last.map(x=>`${esc(x.w||'–')} kg × ${esc(x.r||'–')}`).join(', ')}`:'No earlier session saved on this device yet.';
+    const s=setsOf(ex), last=state.last[ex.id];
+    const done=(last||[]).filter(x=>x.w||x.r);
+    const lastTxt=done.length?`Last time: ${done.map(x=>x.w?`${esc(x.w)} kg × ${esc(x.r||'–')}`:`${esc(x.r)} ${ex.unit}`).join(', ')}`:'No earlier session saved on this device yet.';
     return `<article class="card ex" data-ex="${ex.id}"><div class="ex-n">${i+1}</div><div class="ex-body">
       <div><h3>${ex.name}</h3><p class="muted">Targets: ${ex.target}</p></div>
-      <div class="chips"><span>3 sets × ${ex.lo}–${ex.hi} ${ex.unit}${ex.per}</span><span>Rest ${restLabel(ex.rest)}</span></div>
+      <div class="chips"><span>${ex.setsLabel||'3 sets'} × ${ex.lo}–${ex.hi} ${ex.unit}${ex.per}</span><span>Rest ${restLabel(ex.rest)}</span></div>
       <p>${ex.setup}</p>
       <p class="small muted">${lastTxt}</p>
       <div class="sets">${s.map((x,k)=>`<div class="set"><span>Set ${k+1}</span>
-        <input type="text" inputmode="decimal" id="w-${ex.id}-${k}" data-f="w" data-k="${k}" value="${esc(x.w)}" placeholder="kg" aria-label="${ex.name} set ${k+1} weight in kilograms">
+        <input type="text" inputmode="decimal" id="w-${ex.id}-${k}" data-f="w" data-k="${k}" value="${esc(x.w)}" placeholder="${ex.body?'kg, if any':'kg'}" aria-label="${ex.name} set ${k+1} weight in kilograms">
         <input type="text" inputmode="numeric" id="r-${ex.id}-${k}" data-f="r" data-k="${k}" value="${esc(x.r)}" placeholder="${ex.unit}" aria-label="${ex.name} set ${k+1} ${ex.unit}">
         <button class="tick" type="button" data-tick="${k}" aria-pressed="${x.d?'true':'false'}" aria-label="Mark set ${k+1} done and start rest">${CHECK}</button></div>`).join('')}</div>
       <p class="hint" data-hint>${hintFor(ex)}</p>
@@ -399,21 +1026,22 @@ train(){
   return band(p.img,'Train',p.name+' plan',p.intro,'')+`
   <section class="block"><div class="wrap stack">
     <div class="row" style="justify-content:space-between">
-      <div class="seg" role="group" aria-label="Plan">${Object.entries(PLANS).map(([k,v])=>`<button type="button" data-plan="${k}" aria-pressed="${k===state.plan}">${v.name}</button>`).join('')}</div>
+      <div class="seg plans" role="group" aria-label="Plan">${Object.entries(PLANS).map(([k,v])=>`<button type="button" data-plan="${k}" aria-pressed="${k===state.plan}">${v.short||v.name}</button>`).join('')}</div>
       ${p.draft?'<span class="pill draft">Starter draft, to be reviewed</span>':''}
     </div>
-    <div class="card stack"><h3>Tailor it</h3>
+    ${p.need?`<div class="card stack"><h3>Before you start</h3><p>${p.need}</p><p>${p.warm}</p><p class="small muted">${p.begin}</p></div>`:`<div class="card stack"><h3>Tailor it</h3>
       <div class="fields">
         <label class="field" for="equip">Equipment<select id="equip"><option value="gym"${state.equip==='gym'?' selected':''}>Full gym</option><option value="dumbbells"${state.equip==='dumbbells'?' selected':''}>Adjustable dumbbells</option><option value="bands"${state.equip==='bands'?' selected':''}>Resistance bands</option></select></label>
         <label class="field" for="level">Training experience<select id="level"><option value="beginner"${state.level==='beginner'?' selected':''}>Beginner</option><option value="intermediate"${state.level==='intermediate'?' selected':''}>Intermediate</option><option value="advanced"${state.level==='advanced'?' selected':''}>Advanced</option></select></label>
       </div>
-      <div class="stack" style="gap:8px" id="tailor">${tailorText()}</div></div>
+      <div class="stack" style="gap:8px" id="tailor">${tailorText()}</div></div>`}
     ${cards}
     <div class="row"><button class="btn" type="button" id="finish">Finish and save session</button><span class="small muted" id="finish-msg" role="status">Tick a set to start its rest timer. Your log is saved on this device only.</span></div>
     <div class="two">
-      <div class="card stack"><h3>Double progression</h3><p>Stick with the same weight until you can cleanly hit the top of the rep range (for example 12 reps) for all 3 sets, then increase the dumbbell weight by the smallest increment available.</p></div>
-      <div class="card stack"><h3>Fat loss</h3><p>Fat loss requires burning more energy than you consume. Aim for a modest 20–25% calorie deficit alongside high daily protein intake to preserve muscle while leaning out.</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>
+      <div class="card stack"><h3>Double progression</h3><p>${p.progress||'Stick with the same weight until you can cleanly hit the top of the rep range (for example 12 reps) for all 3 sets, then increase the dumbbell weight by the smallest increment available.'}</p></div>
+      ${p.food?`<div class="card stack"><h3>Food for building</h3><p>${p.food}</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>`:`<div class="card stack"><h3>Fat loss</h3><p>Fat loss requires burning more energy than you consume. Aim for a modest 20–25% calorie deficit alongside high daily protein intake to preserve muscle while leaning out.</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>`}
     </div>
+    ${p.check?`<div class="note"><b>${p.check[0]}.</b> ${p.check[1]}</div><p class="small muted">${p.other}</p>`:''}
     ${state.plan==='upper'?`<div class="note"><b>Medical check.</b> Normal fat pockets in the underarm are soft and symmetrical. If you ever notice a hard, painful or rapidly growing lump, have a doctor evaluate it rather than trying to exercise it away.</div>`:''}
   </div></section>`;
 },
@@ -510,7 +1138,7 @@ stack(){
 week(){
   const days=weekDays(), t=today(), names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
   const rows=HABITS.map(([k,label])=>`<tr><td><b>${label}</b></td>${days.map((d,i)=>{const id=iso(d), on=!!(state.habits[id]&&state.habits[id][k]);return `<td><button class="dot" type="button" data-habit="${k}" data-date="${id}" aria-pressed="${on}" aria-label="${label}, ${names[i]}"></button></td>`;}).join('')}</tr>`).join('');
-  const hist=state.sessions.slice(-6).reverse().map(s=>`<tr><td>${esc(s.d)}</td><td>${esc((PLANS[s.plan]||{}).name||s.plan)}</td></tr>`).join('');
+  const hist=state.sessions.slice(-6).reverse().map(s=>`<tr><td>${esc(s.d)}</td><td>${esc((PLANS[s.plan]||{}).name||OLD_PLAN_NAMES[s.plan]||s.plan)}</td></tr>`).join('');
   const y=new Date(); y.setDate(y.getDate()-1); const y2=new Date(); y2.setDate(y2.getDate()-2);
   const any=d=>{const h=state.habits[iso(d)];return h&&Object.values(h).some(Boolean);};
   const nudge=(state.sessions.length&&!any(y)&&!any(y2)&&!any(new Date()))?'Two quiet days in a row. Do the smallest version today: one set, or one minute of breathing.':'One day off is rest. Two in a row is a slide. Keep the bar low enough that you always clear it.';
@@ -520,7 +1148,7 @@ week(){
       <p class="hint">${nudge}</p></div>
     <div class="two">
       <div class="card stack"><h3>A week that works</h3><ul class="clean">
-        <li><b>Monday</b>: upper body</li><li><b>Wednesday</b>: lower body or upper body</li><li><b>Friday</b>: upper body</li>
+        <li><b>Monday</b>: upper body</li><li><b>Wednesday</b>: legs and glutes, or upper body</li><li><b>Friday</b>: upper body</li>
         <li><b>Other days</b>: walk, breathe, be still</li><li><b>One full day</b>: rest</li></ul>
         <p class="small muted">Two to three sessions on non-consecutive days is enough to grow.</p></div>
       <div class="card stack"><h3>Recent sessions</h3>${hist?`<div class="tbl"><table><thead><tr><th>Date</th><th>Plan</th></tr></thead><tbody>${hist}</tbody></table></div>`:'<p class="muted">Nothing logged on this device yet. Finish a session under Train and it will appear here.</p>'}</div>
@@ -616,10 +1244,10 @@ function route(){
 view.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.plan){ state.plan=b.dataset.plan; save(); route(); return; }
-  if(b.dataset.tick!==undefined){ const card=b.closest('[data-ex]'), ex=PLANS[state.plan].ex.find(x=>x.id===card.dataset.ex), s=getSets(ex.id)[+b.dataset.tick];
+  if(b.dataset.tick!==undefined){ const card=b.closest('[data-ex]'), ex=PLANS[state.plan].ex.find(x=>x.id===card.dataset.ex), s=setsOf(ex)[+b.dataset.tick];
     s.d=!s.d; b.setAttribute('aria-pressed',s.d); save(); if(s.d) startRest(mid(ex.rest)); return; }
   if(b.id==='finish'){ const p=PLANS[state.plan]; let any=false;
-    p.ex.forEach(ex=>{ const s=getSets(ex.id); if(s.some(x=>x.w||x.r||x.d)){ any=true; state.last[ex.id]=s.map(x=>({w:x.w,r:x.r})); } delete state.sets[ex.id]; });
+    p.ex.forEach(ex=>{ const s=setsOf(ex); if(s.some(x=>x.w||x.r||x.d)){ any=true; state.last[ex.id]=s.map(x=>({w:x.w,r:x.r})); } delete state.sets[ex.id]; });
     if(!any){ $('#finish-msg').textContent='Nothing to save yet. Enter a weight or reps, or tick a set first.'; return; }
     state.sessions.push({d:today(),plan:state.plan}); setHabit('train',true); save(); route();
     $('#finish-msg').textContent='Session saved and ticked off for today. Your numbers now show as “Last time”.'; return; }
@@ -638,7 +1266,7 @@ view.addEventListener('click',e=>{
 });
 view.addEventListener('input',e=>{
   const t=e.target;
-  if(t.dataset.f){ const card=t.closest('[data-ex]'), ex=PLANS[state.plan].ex.find(x=>x.id===card.dataset.ex); getSets(ex.id)[+t.dataset.k][t.dataset.f]=t.value.slice(0,8); save(); card.querySelector('[data-hint]').textContent=hintFor(ex); return; }
+  if(t.dataset.f){ const card=t.closest('[data-ex]'), ex=PLANS[state.plan].ex.find(x=>x.id===card.dataset.ex); setsOf(ex)[+t.dataset.k][t.dataset.f]=t.value.slice(0,8); save(); card.querySelector('[data-hint]').textContent=hintFor(ex); return; }
   if(t.dataset.fuel){ state.fuel[t.dataset.fuel]=t.value; state.fuel.own=true; save(); const fl=$('#fuel-flag'); if(fl) fl.textContent='Your figures'; paintFuel(); return; }
 });
 view.addEventListener('change',e=>{

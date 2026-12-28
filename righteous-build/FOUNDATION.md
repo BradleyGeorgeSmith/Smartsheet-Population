@@ -40,12 +40,12 @@ It is never turned into a claim about what the programme or a product will do fo
 | Seven A4 plans (Word and PDF): upper body, chest, back, shoulders, arms, legs and glutes, core | `docs/`, data in `tools/plans.js` | Built and checked, six pages each |
 | Research sources for the plans | `content/sources.md` | In use |
 | Web app template | `app/index.html` | Built and checked; a private copy runs as an artifact |
-| Build scripts | `tools/` | `plans.js`, `build-docx.js`, `build-banners.js`, `build-agents.js` |
+| Build scripts | `tools/` | `plans.js`, `build-docx.js`, `build-banners.js`, `build-app-plans.js`, `build-agents.js` |
 | Agent roster | `/.claude/agents/rb-*.md`, index in `AGENTS.md` | 50 role definitions |
 | Work queue | `INBOX.md`, `BACKLOG.md`, `OPEN-QUESTIONS.md` | In use |
 | Photo credits | `CREDITS.md` | Placeholder stock photos, to be replaced |
 
-The lower-body and full-body plans inside the app are starter drafts. They are marked as drafts until reviewed.
+The app's six body-part plans are written into it from `tools/plans.js` by `tools/build-app-plans.js`, so the app and the Word plans say the same thing. The full-body plan inside the app is a starter draft, marked as a draft until reviewed.
 
 ## 6. Voice and look
 
