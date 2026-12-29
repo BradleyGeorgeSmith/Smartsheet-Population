@@ -27,7 +27,7 @@ function exercise(slug, row, bodyweight) {
     sets: max, min, setsLabel: sets.split(' × ')[0],
     setup: setup.replace(/^Setup:\s*/, ''),
   };
-  if (bodyweight) ex.body = true;
+  if (bodyweight || /push-up|plank/i.test(name)) ex.body = true; // no weight to add: the hint says to make the move harder
   return ex;
 }
 

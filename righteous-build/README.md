@@ -13,7 +13,7 @@ A training, stillness and habit programme delivered as printable A4 plans and a 
 | See what is being worked on | [`BACKLOG.md`](BACKLOG.md) |
 | Answer what is waiting on you | [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
 | See the team of agents | [`AGENTS.md`](AGENTS.md) |
-| Print a plan | [`docs/`](docs/): upper body, chest, back, shoulders, arms, legs and glutes, core |
+| Print a plan | [`docs/`](docs/): upper body, chest, back, shoulders, arms, legs and glutes, core, full body |
 | See where the plans come from | [`content/sources.md`](content/sources.md) |
 | Run the app | Open [`app/index.html`](app/index.html) in a browser |
 

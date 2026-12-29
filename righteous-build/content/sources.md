@@ -8,8 +8,9 @@ Summaries and announcement pages were read, not every full paper, so figures her
 
 - American College of Sports Medicine, 2026 position stand, "Resistance Training Prescription for Muscle Function, Hypertrophy, and Physical Performance in Healthy Adults: An Overview of Reviews". Headline points: about 10 sets a week per muscle group for growth, 2 to 3 sets per exercise for strength, every major muscle group at least twice a week, and consistency matters more than complexity. https://acsm.org/resistance-training-guidelines-update-2026/
 - Schoenfeld, Ogborn and Krieger, 2016, "Effects of Resistance Training Frequency on Measures of Muscle Hypertrophy". Training a muscle at least twice a week grows more than once a week. https://pubmed.ncbi.nlm.nih.gov/27102172/
-- Schoenfeld, Ogborn and Krieger, "Dose-response relationship between weekly resistance training volume and increases in muscle mass: a systematic review and meta-analysis", Journal of Sports Sciences. More weekly sets, more growth, up to a point.
+- Schoenfeld, Ogborn and Krieger, "Dose-response relationship between weekly resistance training volume and increases in muscle mass: a systematic review and meta-analysis", Journal of Sports Sciences. More weekly sets, more growth, up to a point. https://pubmed.ncbi.nlm.nih.gov/27433992/
 - Baz-Valle and colleagues, 2022, "A Systematic Review of the Effects of Different Resistance Training Volumes on Muscle Hypertrophy". Suggests 12 to 20 weekly sets per muscle for trained young men, with no clear gain beyond 20. https://pubmed.ncbi.nlm.nih.gov/35291645/
+- Currier and colleagues, 2023, British Journal of Sports Medicine, network meta-analysis of resistance training prescriptions in healthy adults. Every prescription tested, including lower-volume ones, produced more growth than no training. This is the support for the full-body plan's line that 6 to 9 weekly sets can be enough for a beginner. Read in part during the claims check, not in full. https://pmc.ncbi.nlm.nih.gov/articles/PMC10579494/
 
 ## Which movements
 
@@ -24,6 +25,7 @@ Summaries and announcement pages were read, not every full paper, so figures her
 Read to see how others organise dumbbell training by body part; none was copied.
 
 - Muscle and Strength, dumbbell-only upper/lower, five-day and six-day splits. https://www.muscleandstrength.com/workouts/dumbbell-only-upper-lower-workout-routine
+- The full-body plan (squat, press, row, hinge, plank, three days a week) follows the common beginner pattern seen across these programmes.
 - Coach, four-day dumbbell plan (chest and back, arms, legs and abs, shoulders). https://coachweb.com/fitness/workouts/dumbbell-workouts
 - Healthline, leg workouts with dumbbells. https://www.healthline.com/health/fitness/leg-workouts-with-dumbbells
 - A common limit noted across these: with dumbbells only, back training is mostly rows and pullovers.

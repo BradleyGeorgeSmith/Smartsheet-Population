@@ -5,8 +5,6 @@ When an item is finished and checked, move it to **Done** with the date. Rules a
 
 ## Ready (needs nothing from the founder)
 
-- [ ] **RB-002 Full-body A4 plan for three days a week.** Owner: rb-programme-designer, then rb-doc-builder.
-  Done when: it is added to `tools/plans.js`, builds to six A4 pages, is rendered and looked at, has passed rb-training-safety-reviewer, and the app's full-body draft matches it.
 - [ ] **RB-003 Exercise library, first 30 movements.** Owner: rb-exercise-librarian.
   Done when: `content/exercises.md` holds 30 entries, each with setup, three cues, two common mistakes and one swap for dumbbells, bands and bodyweight.
 - [ ] **RB-004 Equipment versions of the upper-body plan.** Owner: rb-equipment-adapter.
@@ -47,5 +45,6 @@ When an item is finished and checked, move it to **Done** with the date. Rules a
 - [x] Web app template with training log, rest timer, breathing pacer, stillness guides, fuel calculator, stack page and weekly habit grid. Checked in a browser at desktop and phone width with no console errors. Dec 2026.
 - [x] Foundation brief, work queue and the 50-role agent roster. Dec 2026.
 - [x] RB-101 Brand name confirmed as Righteous Build. Dec 2026.
+- [x] RB-002 Full-body A4 plan for three days a week: in `tools/plans.js`, six A4 pages, rendered and looked at. The training safety review failed the first draft on four pieces of wording and said it passes once its replacements are applied word for word; they are. A claims check then softened two phrases. The app's full-body plan is now written from the same data and is no longer a draft. 29 Dec 2026.
 - [x] RB-016 The six body-part plans are in the app's Train view, written from `tools/plans.js`; each logs, saves and reloads, and the lower-body draft is replaced by the legs and glutes plan. Checked by a 74-step click-through at desktop and phone width. 28 Dec 2026.
 - [x] RB-001 and more: six body-part A4 plans for adjustable dumbbells (chest, back, shoulders, arms, legs and glutes, core), each six pages, rendered and looked at. The training safety review failed the first draft; its fixes are applied. Not yet read by a clinician (Q10). Dec 2026.

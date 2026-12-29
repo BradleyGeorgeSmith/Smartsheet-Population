@@ -202,20 +202,6 @@ const BASE_PLANS = {
        setup:'Stand or sit tall with your core braced and ribs tucked down. Press the weights straight overhead without arching your lower back, keeping your shoulders away from your ears.'},
       {id:'triceps-ext', name:'Lying Triceps Extension (Skullcrushers)', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
        setup:'Lie flat on a bench with arms extended straight over your shoulders. Hinge strictly at the elbows to lower the dumbbells toward the sides of your head, keeping your upper arms stationary.'}
-    ]},
-  full: { name:'Full body', draft:true, img:'img/rack.jpg',
-    intro:'A single session that covers everything, for weeks when you can only train twice. Leave at least one day between sessions.',
-    ex:[
-      {id:'fb-squat', name:'Goblet Squat', target:'Legs', lo:8, hi:12, unit:'reps', per:'', rest:[75,90],
-       setup:'Hold one dumbbell against your chest. Sit down between your hips with your chest tall, then drive up through the whole foot.'},
-      {id:'fb-pushup', name:'Push-Up', target:'Chest, shoulders and triceps', lo:8, hi:15, unit:'reps', per:'', rest:[60,60],
-       setup:'Hands slightly wider than your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor and press back up. Put your hands on a bench to make it easier.'},
-      {id:'fb-row', name:'One-Arm Dumbbell Row', target:'Back', lo:8, hi:12, unit:'reps', per:' per side', rest:[60,60],
-       setup:'Brace one hand and knee on a flat bench with your spine neutral. Pull the dumbbell toward your hip, driving your elbow back.'},
-      {id:'fb-rdl', name:'Dumbbell Romanian Deadlift', target:'Hamstrings and glutes', lo:8, hi:12, unit:'reps', per:'', rest:[75,90],
-       setup:'Push your hips back with a flat back and soft knees, keeping the weights close to your legs. Squeeze your glutes to stand.'},
-      {id:'fb-plank', name:'Front Plank', target:'Core', lo:30, hi:45, unit:'seconds', per:'', rest:[45,45],
-       setup:'Forearms on the floor, elbows under shoulders, body in one straight line. Squeeze your glutes and brace as if about to be poked in the stomach. Stop when your hips sag.'}
     ]}
 };
 /* plans:start (written by tools/build-app-plans.js from tools/plans.js; do not edit by hand) */
@@ -320,7 +306,8 @@ const FOCUS_PLANS = {
     "sets": 2,
     "min": 2,
     "setsLabel": "2 sets",
-    "setup": "Hands just wider than your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor and press away. Stop two reps before your form breaks. Easier: hands on the bench."
+    "setup": "Hands just wider than your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor and press away. Stop two reps before your form breaks. Easier: hands on the bench.",
+    "body": true
    }
   ]
  },
@@ -632,7 +619,8 @@ const FOCUS_PLANS = {
     "sets": 3,
     "min": 2,
     "setsLabel": "2–3 sets",
-    "setup": "Set your hands under your shoulders, a little narrower than usual, and keep your elbows close to your ribs. Hold one straight line from head to heels, lower your chest to the floor, and press away. Easier: do it from your knees or with hands on the bench."
+    "setup": "Set your hands under your shoulders, a little narrower than usual, and keep your elbows close to your ribs. Hold one straight line from head to heels, lower your chest to the floor, and press away. Easier: do it from your knees or with hands on the bench.",
+    "body": true
    }
   ]
  },
@@ -848,11 +836,117 @@ const FOCUS_PLANS = {
     "body": true
    }
   ]
+ },
+ "full-body": {
+  "name": "Full-Body",
+  "short": "Full body",
+  "draft": false,
+  "img": "img/rack.jpg",
+  "intro": "Do this session three times a week with at least one day between, such as Monday, Wednesday and Friday. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? The floor and a sturdy chair will do; the setups say how.",
+  "begin": "Beginners: first two weeks, two sessions a week at 2 light sets, to learn the positions. Then three sessions. Add a third set, one lift at a time, only when you are recovering well.",
+  "warm": "Do the five in order, with a light warm-up set before each dumbbell lift. Rest as shown.",
+  "progress": "Stay at the same weight until every set reaches the top of the rep range, then go up by the smallest increment. For the plank, add five seconds a week up to 45.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Sore muscles for two or three days are normal at first. Sharp pain in a joint or the back, or pain or numbness down a leg, is not: stop and see a doctor or physiotherapist. Chest pain, dizziness or breathlessness beyond normal effort: stop and get medical help at once."
+  ],
+  "other": "Leave at least one day between sessions. In a busy week, two sessions still count.",
+  "ex": [
+   {
+    "id": "full-body-goblet-squat",
+    "name": "Goblet Squat",
+    "target": "Front of the thighs and glutes",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Hold one dumbbell upright against your chest, feet just wider than your hips. Sit down between your heels with your chest tall and knees tracking over your toes, as low as you can keep your heels down, then stand."
+   },
+   {
+    "id": "full-body-flat-dumbbell-bench-press",
+    "name": "Flat Dumbbell Bench Press",
+    "target": "Chest, front of the shoulders, triceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on a flat bench, feet flat, shoulder blades pinched back and down. Lower the dumbbells to the sides of your chest with elbows about 45 degrees from your body, then press up and slightly in. No bench: press from the floor."
+   },
+   {
+    "id": "full-body-one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "target": "Back and rear shoulders",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": " per side",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Brace one hand and knee on a flat bench with your spine neutral. Pull the dumbbell toward your hip, not your chest, driving the elbow back and squeezing the shoulder blade. No bench: brace a hand on a sturdy chair."
+   },
+   {
+    "id": "full-body-dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "target": "Hamstrings, glutes and lower back",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with the dumbbells in front of your thighs and knees soft. Push your hips back and slide the weights down your legs with a flat back until you feel your hamstrings stretch, then stand by driving your hips forward."
+   },
+   {
+    "id": "full-body-forearm-plank",
+    "name": "Forearm Plank",
+    "target": "Front of the trunk",
+    "lo": 20,
+    "hi": 45,
+    "unit": "seconds",
+    "per": "",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Rest on your forearms and toes with elbows under your shoulders. Hold one straight line from head to heels, squeeze your glutes and breathe steadily. End the set when your hips sag. Easier: knees on the floor.",
+    "body": true
+   }
+  ]
  }
 };
 /* plans:end */
-const PLANS = Object.assign({upper:BASE_PLANS.upper}, FOCUS_PLANS, {full:BASE_PLANS.full});
-const OLD_PLAN_NAMES = {lower:'Lower body'};
+const PLANS = Object.assign({upper:BASE_PLANS.upper}, FOCUS_PLANS);
+const OLD_PLAN_NAMES = {lower:'Lower body', full:'Full body'};
+const MOVED_PLANS = {lower:'legs-and-glutes', full:'full-body'};
 const BREATHS = [
   {id:'box', name:'Box breathing', count:'4 in · 4 hold · 4 out · 4 hold', when:'Before training, to settle and focus.', ph:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,.55],['Hold',4,.55]]},
   {id:'long', name:'Long exhale', count:'4 in · 8 out', when:'After the last set, to bring your heart rate down.', ph:[['Breathe in',4,1],['Breathe out',8,.55]]},
@@ -927,7 +1021,7 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e
 function load(extra){
   try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && typeof s==='object') Object.assign(state, s); }catch(e){}
   if(extra && typeof extra==='object' && Object.keys(extra).length) Object.assign(state, extra);
-  if(!PLANS[state.plan]) state.plan = state.plan==='lower' ? 'legs-and-glutes' : 'upper';
+  if(!PLANS[state.plan]) state.plan = MOVED_PLANS[state.plan] || 'upper';
 }
 const $ = (s,r=document)=>r.querySelector(s);
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
