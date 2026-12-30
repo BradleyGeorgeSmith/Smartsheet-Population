@@ -14,6 +14,7 @@ A training, stillness and habit programme delivered as printable A4 plans and a 
 | Answer what is waiting on you | [`OPEN-QUESTIONS.md`](OPEN-QUESTIONS.md) |
 | See the team of agents | [`AGENTS.md`](AGENTS.md) |
 | Print a plan | [`docs/`](docs/): upper body, chest, back, shoulders, arms, legs and glutes, core, full body |
+| Look up an exercise: setup, cues, mistakes and swaps | [`content/exercises.md`](content/exercises.md) |
 | See where the plans come from | [`content/sources.md`](content/sources.md) |
 | Run the app | Open [`app/index.html`](app/index.html) in a browser |
 
@@ -45,6 +46,7 @@ node righteous-build/tools/build-agents.js     # the 50 agent files and AGENTS.m
 node righteous-build/tools/build-banners.js    # the cover and banner images used in the Word plans
 node righteous-build/tools/build-docx.js       # every Word plan, or one: add its slug, such as chest
 node righteous-build/tools/build-app-plans.js  # the body-part plans inside the app
+node righteous-build/tools/build-exercises.js  # the exercise library, content/exercises.md
 ```
 
 The plans themselves are data in `tools/plans.js`: one entry per document. To add or change a plan, edit its entry and run the banner, document and app scripts, so the Word plans and the app stay the same.

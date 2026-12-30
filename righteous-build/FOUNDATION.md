@@ -39,8 +39,9 @@ It is never turned into a claim about what the programme or a product will do fo
 |---|---|---|
 | Eight A4 plans (Word and PDF): upper body, chest, back, shoulders, arms, legs and glutes, core, full body | `docs/`, data in `tools/plans.js` | Built and checked, six pages each |
 | Research sources for the plans | `content/sources.md` | In use |
+| Exercise library, 30 movements | `content/exercises.md`, data in `tools/exercises.js` | Built; setups come from `tools/plans.js` |
 | Web app template | `app/index.html` | Built and checked; a private copy runs as an artifact |
-| Build scripts | `tools/` | `plans.js`, `build-docx.js`, `build-banners.js`, `build-app-plans.js`, `build-agents.js` |
+| Build scripts | `tools/` | `plans.js`, `build-docx.js`, `build-banners.js`, `build-app-plans.js`, `exercises.js`, `build-exercises.js`, `build-agents.js` |
 | Agent roster | `/.claude/agents/rb-*.md`, index in `AGENTS.md` | 50 role definitions |
 | Work queue | `INBOX.md`, `BACKLOG.md`, `OPEN-QUESTIONS.md` | In use |
 | Photo credits | `CREDITS.md` | Placeholder stock photos, to be replaced |
