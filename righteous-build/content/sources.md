@@ -30,6 +30,15 @@ Read to see how others organise dumbbell training by body part; none was copied.
 - Healthline, leg workouts with dumbbells. https://www.healthline.com/health/fitness/leg-workouts-with-dumbbells
 - A common limit noted across these: with dumbbells only, back training is mostly rows and pullovers.
 
+## Resistance band safety
+
+Used for the band version of the upper-body plan and the band line at the top of the exercise library. Seen through search summaries on 31 Dec 2026, not read in full.
+
+- TheraBand, care and safety: check the band for nicks, tears and punctures before every use, and keep it away from sharp objects, including anything under a shoe. https://www.theraband.com/care-and-safety
+- Band makers' safety sheets found in the same search: fix a door anchor at the top or hinge side of a closed door, never the handle side, and avoid any lift where an over-stretched band could snap toward the head.
+- US Consumer Product Safety Commission, 2014 recall of a band door anchor that could release and strike the user: a reason to check the anchor as well as the band. https://www.cpsc.gov/Recalls/2014/Bollinger-Fitness-Recalls-Resistance-Bands
+- Not sourced: "wear shoes" and "a locked door, on the side where your pull holds it closed" come from the training safety review, as general coaching practice.
+
 ## Not yet covered
 
 - No source was found in this search for an independent study of core or back exercises; those two plans rest on standard coaching practice.

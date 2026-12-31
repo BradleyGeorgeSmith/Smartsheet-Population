@@ -5,8 +5,6 @@ When an item is finished and checked, move it to **Done** with the date. Rules a
 
 ## Ready (needs nothing from the founder)
 
-- [ ] **RB-004 Equipment versions of the upper-body plan.** Owner: rb-equipment-adapter.
-  Done when: the "Tailor it" choices in the app change the exercise list for full gym, adjustable dumbbells and resistance bands, and the flow was clicked through.
 - [ ] **RB-005 Beginner first four weeks.** Owner: rb-beginner-onramp.
   Done when: `content/first-four-weeks.md` gives a week-by-week on-ramp a new lifter can follow, passed by rb-training-safety-reviewer.
 - [ ] **RB-006 Breathing library to twelve patterns.** Owner: rb-breathing-coach.
@@ -29,6 +27,8 @@ When an item is finished and checked, move it to **Done** with the date. Rules a
   Done when: `content/supplements.md` gives each item on the Stack page a short evidence summary with sources and a plain verdict.
 - [ ] **RB-015 Twelve-week habit path.** Owner: rb-habit-architect.
   Done when: `content/habit-path.md` lays out one small habit per fortnight with a cue, a two-minute version and a "never miss twice" rule.
+- [ ] **RB-017 Bring the exercise library up to the app.** Owner: rb-exercise-librarian, then rb-training-safety-reviewer.
+  Done when: the four gym lifts and five band lifts from the app's upper-body versions have entries in `content/exercises.md`, and the band swaps that face a high anchor (the pulldown and the face pull) have been rechecked against the anchor rule.
 
 ## Needs the founder first
 
@@ -43,6 +43,7 @@ When an item is finished and checked, move it to **Done** with the date. Rules a
 - [x] Web app template with training log, rest timer, breathing pacer, stillness guides, fuel calculator, stack page and weekly habit grid. Checked in a browser at desktop and phone width with no console errors. Dec 2026.
 - [x] Foundation brief, work queue and the 50-role agent roster. Dec 2026.
 - [x] RB-101 Brand name confirmed as Righteous Build. Dec 2026.
+- [x] RB-004 Equipment versions of the upper-body plan: the "Tailor it" equipment choice in the app now swaps the exercise list. Adjustable dumbbells is the plan as written; full gym keeps the incline press and moves four lifts to a cable or machine; resistance bands gives a band version of all five, logged by band in place of kilograms. Clicked through in a browser, 47 checks. The training safety review failed the first draft on seven points, all band or advice wording, and said it passes once its replacements are applied word for word; they are. Not clinician-read. 31 Dec 2026.
 - [x] RB-003 Exercise library, first 30 movements: `content/exercises.md`, written by `tools/build-exercises.js` from `tools/exercises.js`, with each setup taken from `tools/plans.js`. The build refuses to write unless every entry has its three cues, two mistakes and three swaps. The training safety review failed the first draft on 15 lines, nearly all swaps, and said it passes once its replacements are applied word for word; they are, along with its smaller notes. Not clinician-read. 30 Dec 2026.
 - [x] RB-002 Full-body A4 plan for three days a week: in `tools/plans.js`, six A4 pages, rendered and looked at. The training safety review failed the first draft on four pieces of wording and said it passes once its replacements are applied word for word; they are. A claims check then softened two phrases. The app's full-body plan is now written from the same data and is no longer a draft. 29 Dec 2026.
 - [x] RB-016 The six body-part plans are in the app's Train view, written from `tools/plans.js`; each logs, saves and reloads, and the lower-body draft is replaced by the legs and glutes plan. Checked by a 74-step click-through at desktop and phone width. 28 Dec 2026.

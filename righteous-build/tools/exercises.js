@@ -78,7 +78,7 @@ module.exports = [
   { name: 'Lying Triceps Extension', area: 'Arms',
     cues: ['Upper arms point at the ceiling and stay there.', 'Lower the dumbbells beside your head, not onto it.', 'Straighten without snapping the elbows.'],
     mistakes: ['Letting the elbows flare wide.', 'Moving the upper arms, which turns it into a pullover.'],
-    swaps: { dumbbells: 'One arm at a time, the free hand steadying the working elbow, or the close-hand floor press.', bands: 'Band pushdown: anchor the band high and straighten your arms down.', bodyweight: 'Close-hand push-up, from the knees or with hands on the bench to make it easier.' } },
+    swaps: { dumbbells: 'One arm at a time, the free hand steadying the working elbow, or the close-hand floor press.', bands: 'Band kickback: stand on the band, hinge forward with a flat back, and straighten your arms back with elbows pinned to your sides.', bodyweight: 'Close-hand push-up, from the knees or with hands on the bench to make it easier.' } },
   { name: 'Overhead Triceps Extension', area: 'Arms',
     cues: ['Check the collar or lock first.', 'Elbows point forward and stay close to your ears.', 'Ribs down; only the forearms move.'],
     mistakes: ['Arching the lower back as the weight goes behind the head.', 'Letting the elbows drift wide.'],
@@ -86,7 +86,7 @@ module.exports = [
   { name: 'Close-Hand Push-Up', area: 'Arms',
     cues: ['Elbows brush your ribs.', 'Body in one line, glutes tight.', 'Lower for two counts.'],
     mistakes: ['Hands so close that the wrists and elbows ache.', 'Hips sagging as the arms tire.'],
-    swaps: { dumbbells: 'Close-hand floor press with the dumbbells touching.', bands: 'Band pushdown.', bodyweight: 'From the knees, or with hands on the bench.' } },
+    swaps: { dumbbells: 'Close-hand floor press with the dumbbells touching.', bands: 'Band kickback, as described under Lying Triceps Extension.', bodyweight: 'From the knees, or with hands on the bench.' } },
 
   // ---------- legs and glutes ----------
   { name: 'Goblet Squat', area: 'Legs and glutes',

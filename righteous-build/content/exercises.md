@@ -6,7 +6,7 @@ A cue is one short thing to think about while you lift. Pick one a set, not all 
 This file is written by `tools/build-exercises.js` from `tools/exercises.js`. Setups come from `tools/plans.js`, so the library and the plans always match. Change those files, not this one.
 
 General fitness information, not medical advice. See a doctor before starting if you have a condition, and at once for pain, chest pain, dizziness, a hard or growing lump or anything that worries you.
-With adjustable dumbbells, tighten the collars or check the lock before every set. Anchor a resistance band to something that cannot move, never a door handle. When you stand on a band, keep it under the middle of your foot. Check it for nicks before every use.
+With adjustable dumbbells, tighten the collars or check the lock before every set. Anchor a resistance band to a door anchor made for bands, shut in a locked door on the side where your pull holds the door closed, or to a smooth, solid post. Never a door handle or furniture. Wear shoes, and keep the band under the middle of your foot when you stand on it. Check it for nicks before every use and never pull it to full stretch.
 
 ## Contents
 
@@ -439,7 +439,7 @@ With adjustable dumbbells, tighten the collars or check the lock before every se
 **Swaps**
 
 - **Dumbbells:** One arm at a time, the free hand steadying the working elbow, or the close-hand floor press.
-- **Bands:** Band pushdown: anchor the band high and straighten your arms down.
+- **Bands:** Band kickback: stand on the band, hinge forward with a flat back, and straighten your arms back with elbows pinned to your sides.
 - **Bodyweight:** Close-hand push-up, from the knees or with hands on the bench to make it easier.
 
 ### Overhead Triceps Extension
@@ -487,7 +487,7 @@ With adjustable dumbbells, tighten the collars or check the lock before every se
 **Swaps**
 
 - **Dumbbells:** Close-hand floor press with the dumbbells touching.
-- **Bands:** Band pushdown.
+- **Bands:** Band kickback, as described under Lying Triceps Extension.
 - **Bodyweight:** From the knees, or with hands on the bench.
 
 ## Legs and glutes

@@ -204,6 +204,33 @@ const BASE_PLANS = {
        setup:'Lie flat on a bench with arms extended straight over your shoulders. Hinge strictly at the elbows to lower the dumbbells toward the sides of your head, keeping your upper arms stationary.'}
     ]}
 };
+/* Equipment versions of the upper-body plan. Adjustable dumbbells is the plan as written above.
+   Each version keeps the five slots, rep ranges and rests; band lifts log the band used in place of kilograms. */
+const UPPER_VERSIONS = {
+  gym:[
+    BASE_PLANS.upper.ex[0],
+    {id:'gym-cable-row', name:'Seated Cable Row', target:'Lats and mid-back', lo:8, hi:12, unit:'reps', per:'', rest:[60,60],
+     setup:'Sit at the cable row with your feet on the footrests, knees soft and back tall. Pull the handle to your lower ribs with your elbows close to your sides, squeeze your shoulder blades together, then let your arms straighten slowly. Do not lean back to move the weight.'},
+    {id:'gym-machine-fly', name:'Machine Chest Fly', target:'Chest, through a controlled stretch', lo:10, hi:15, unit:'reps', per:'', rest:[60,60],
+     setup:'Set the seat so the handles are level with your chest, and set the start position so your hands begin no further back than your shoulders. With a slight bend in your elbows, bring the handles together in front of your chest, pause, and return slowly.'},
+    {id:'gym-machine-press', name:'Machine Shoulder Press', target:'Shoulders and upper arms', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+     setup:'Set the seat so the handles start level with your ears. Sit with your back against the pad and feet flat. Press up until your arms are nearly straight, without shrugging or arching your lower back, and lower under control.'},
+    {id:'gym-pushdown', name:'Cable Triceps Pushdown', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
+     setup:'Stand facing a high cable with a rope or bar, elbows pinned to your sides. Straighten your arms down until your elbows are nearly locked, pause, and let the handle rise slowly to chest height. Only your forearms move.'}
+  ],
+  bands:[
+    {id:'band-incline-press', band:true, name:'Low-to-High Band Press', target:'Upper chest and front of the shoulders', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+     setup:'Fix the band to a door anchor or solid post at waist height and face away from it, one foot forward. Stand where the band is just taut with an end in each hand at your lower ribs. Press up and forward until your hands meet at eye level, then return slowly.'},
+    {id:'band-row', band:true, name:'Seated Band Row', target:'Lats and mid-back', lo:8, hi:12, unit:'reps', per:'', rest:[60,60],
+     setup:'Sit on the floor in shoes, knees soft and back tall, with the band around the arches of both feet. Keep your toes pulled up so it cannot slip off. Grip the band where it is just taut, then pull to your lower ribs with elbows close to your sides. Squeeze your shoulder blades together and let your arms straighten slowly.'},
+    {id:'band-fly', band:true, name:'Standing Band Fly', target:'Chest', lo:10, hi:15, unit:'reps', per:'', rest:[60,60],
+     setup:'Fix the band to a door anchor or solid post at chest height and face away from it, one foot forward, standing where the band is just taut. Hold an end in each hand, arms out to your sides, elbows slightly bent. Bring your hands together in front of your chest, pause, and open slowly, no further back than your shoulders.'},
+    {id:'band-overhead-press', band:true, name:'Band Overhead Press', target:'Shoulders and upper arms', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+     setup:'Stand on the middle of the band with both feet and hold the ends at your shoulders, palms forward. Brace your trunk, ribs down, and press straight overhead without arching your lower back. Lower under control. Feet closer together makes it easier, wider makes it harder.'},
+    {id:'band-kickback', band:true, name:'Band Kickback', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
+     setup:'Stand on the band with both feet, knees soft, and hinge forward from the hips with a flat back. Grip the band where it is just taut, elbows bent and pinned to your sides. Straighten your arms back until your elbows are nearly locked, pause, and return slowly. Only your forearms move.'}
+  ]
+};
 /* plans:start (written by tools/build-app-plans.js from tools/plans.js; do not edit by hand) */
 const FOCUS_PLANS = {
  "chest": {
@@ -945,6 +972,7 @@ const FOCUS_PLANS = {
 };
 /* plans:end */
 const PLANS = Object.assign({upper:BASE_PLANS.upper}, FOCUS_PLANS);
+const exOf = p => (p===PLANS.upper && UPPER_VERSIONS[state.equip]) || p.ex;
 const OLD_PLAN_NAMES = {lower:'Lower body', full:'Full body'};
 const MOVED_PLANS = {lower:'legs-and-glutes', full:'full-body'};
 const BREATHS = [
@@ -1042,19 +1070,43 @@ function band(img,eyebrow,title,sub,cls=''){
 function verseCard(i){ const v=VERSES[i%VERSES.length]; return `<blockquote class="verse" style="margin:0"><q>${esc(v[0])}</q><cite>${v[1]} (JND)</cite></blockquote>`; }
 function hintFor(ex){
   const s=setsOf(ex), u=ex.unit, n=s.map(x=>parseFloat(x.r)).filter(x=>!isNaN(x)), need=ex.min||s.length;
-  const all=ex.min?'every set you do':'all 3 sets', what=ex.body?'level':'weight';
-  const up=ex.body?'Make the move harder next session.':'Add the smallest weight jump next session.';
+  const all=ex.min?'every set you do':'all 3 sets', what=ex.band?'band':ex.body?'level':'weight';
+  const up=ex.band?'Next session, start with the band a little tighter, or use a thicker band.':ex.body?'Make the move harder next session.':'Add the smallest weight jump next session.';
   if(n.length>=need){
     if(n.every(x=>x>=ex.hi)) return ex.min?`Top of the range on every set. ${up}`:`Top of the range on all 3 sets. ${up}`;
     if(n.some(x=>x<ex.lo)) return `Under ${ex.lo} on a set. Ease the load so every set lands in the range.`;
     return `In range. Keep this ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}.`;
   }
-  return `Stay at one ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}, then ${ex.body?'make it harder':'go up'}.`;
+  return `Stay at one ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}, then ${ex.band?'start a little tighter or move to a thicker band':ex.body?'make it harder':'go up'}.`;
+}
+function exCards(p){
+  return exOf(p).map((ex,i)=>{
+    const s=setsOf(ex), last=state.last[ex.id];
+    const done=(last||[]).filter(x=>x.w||x.r);
+    const lastTxt=done.length?`Last time: ${done.map(x=>x.w?`${esc(x.w)}${ex.band?' band':' kg'} × ${esc(x.r||'–')}`:`${esc(x.r)} ${ex.unit}`).join(', ')}`:'No earlier session saved on this device yet.';
+    return `<article class="card ex" data-ex="${ex.id}"><div class="ex-n">${i+1}</div><div class="ex-body">
+      <div><h3>${ex.name}</h3><p class="muted">Targets: ${ex.target}</p></div>
+      <div class="chips"><span>${ex.setsLabel||'3 sets'} × ${ex.lo}–${ex.hi} ${ex.unit}${ex.per}</span><span>Rest ${restLabel(ex.rest)}</span></div>
+      <p>${ex.setup}</p>
+      <p class="small muted">${lastTxt}</p>
+      <div class="sets">${s.map((x,k)=>`<div class="set"><span>Set ${k+1}</span>
+        <input type="text" inputmode="${ex.band?'text':'decimal'}" id="w-${ex.id}-${k}" data-f="w" data-k="${k}" value="${esc(x.w)}" placeholder="${ex.band?'band':ex.body?'kg, if any':'kg'}" aria-label="${ex.name} set ${k+1} ${ex.band?'band used':'weight in kilograms'}">
+        <input type="text" inputmode="numeric" id="r-${ex.id}-${k}" data-f="r" data-k="${k}" value="${esc(x.r)}" placeholder="${ex.unit}" aria-label="${ex.name} set ${k+1} ${ex.unit}">
+        <button class="tick" type="button" data-tick="${k}" aria-pressed="${x.d?'true':'false'}" aria-label="Mark set ${k+1} done and start rest">${CHECK}</button></div>`).join('')}</div>
+      <p class="hint" data-hint>${hintFor(ex)}</p>
+    </div></article>`;}).join('');
+}
+function progressText(p){
+  if(p.progress) return p.progress;
+  const top='until you can cleanly hit the top of the rep range (for example 12 reps) for all 3 sets';
+  if(state.equip==='bands') return `Stick with the same band and the same start tension ${top}, then start with the band a little tighter, or use a thicker band.`;
+  if(state.equip==='gym') return `Stick with the same weight ${top}, then go up by the smallest increment the dumbbells or the weight stack allow.`;
+  return `Stick with the same weight ${top}, then increase the dumbbell weight by the smallest increment available.`;
 }
 function tailorText(){
-  const e={gym:'Full gym: use the bench and dumbbells as written. Cables or machines can stand in for any move that bothers a joint.',
-           dumbbells:'Adjustable dumbbells: everything here works as written. No incline bench? Prop a flat bench on a sturdy block, or press from the floor.',
-           bands:'Resistance bands: anchor the band at chest height for presses and flies, low for rows, and stand on it for overhead presses and triceps extensions. Slow the lowering phase to make light bands harder.'}[state.equip];
+  const e={gym:'Full gym: the incline press stays on dumbbells. The other four lifts move to a cable or a machine, which is steadier while you learn. Set the seat, push the pin fully in and start light. New to a machine? Ask the gym staff to show you how it adjusts.',
+           dumbbells:'Adjustable dumbbells: the plan as written, on a bench. Tighten the collars, or check the lock, before every set. Flat bench only? Press flat. No bench? Press, fly and do the triceps extension lying on the floor, and brace a hand on a sturdy chair for the row.',
+           bands:'Resistance bands: each lift below is the band version of the one in the plan. The press and the fly need an anchor: a door anchor made for bands, shut in a locked door on the side where your pull holds the door closed, or a smooth, solid post. Never a door handle or furniture. Wear shoes, and keep the band under the middle of your foot when you stand on it. Check it for nicks before every use and never pull it to full stretch. In the log, note the band you used in place of kilograms.'}[state.equip];
   const l={beginner:'Beginner: start with 2 sets per exercise and 2 sessions a week for the first fortnight. Learn the positions before you chase weight.',
            intermediate:'Intermediate: run all 3 sets, 2 to 3 sessions a week, and let the double-progression rule set your pace.',
            advanced:'Advanced: add a fourth set to the lift you most want to bring up, and keep one or two reps in reserve on the others.'}[state.level];
@@ -1102,21 +1154,6 @@ home(){
 },
 train(){
   const p=PLANS[state.plan];
-  const cards=p.ex.map((ex,i)=>{
-    const s=setsOf(ex), last=state.last[ex.id];
-    const done=(last||[]).filter(x=>x.w||x.r);
-    const lastTxt=done.length?`Last time: ${done.map(x=>x.w?`${esc(x.w)} kg × ${esc(x.r||'–')}`:`${esc(x.r)} ${ex.unit}`).join(', ')}`:'No earlier session saved on this device yet.';
-    return `<article class="card ex" data-ex="${ex.id}"><div class="ex-n">${i+1}</div><div class="ex-body">
-      <div><h3>${ex.name}</h3><p class="muted">Targets: ${ex.target}</p></div>
-      <div class="chips"><span>${ex.setsLabel||'3 sets'} × ${ex.lo}–${ex.hi} ${ex.unit}${ex.per}</span><span>Rest ${restLabel(ex.rest)}</span></div>
-      <p>${ex.setup}</p>
-      <p class="small muted">${lastTxt}</p>
-      <div class="sets">${s.map((x,k)=>`<div class="set"><span>Set ${k+1}</span>
-        <input type="text" inputmode="decimal" id="w-${ex.id}-${k}" data-f="w" data-k="${k}" value="${esc(x.w)}" placeholder="${ex.body?'kg, if any':'kg'}" aria-label="${ex.name} set ${k+1} weight in kilograms">
-        <input type="text" inputmode="numeric" id="r-${ex.id}-${k}" data-f="r" data-k="${k}" value="${esc(x.r)}" placeholder="${ex.unit}" aria-label="${ex.name} set ${k+1} ${ex.unit}">
-        <button class="tick" type="button" data-tick="${k}" aria-pressed="${x.d?'true':'false'}" aria-label="Mark set ${k+1} done and start rest">${CHECK}</button></div>`).join('')}</div>
-      <p class="hint" data-hint>${hintFor(ex)}</p>
-    </div></article>`;}).join('');
   return band(p.img,'Train',p.name+' plan',p.intro,'')+`
   <section class="block"><div class="wrap stack">
     <div class="row" style="justify-content:space-between">
@@ -1128,11 +1165,11 @@ train(){
         <label class="field" for="equip">Equipment<select id="equip"><option value="gym"${state.equip==='gym'?' selected':''}>Full gym</option><option value="dumbbells"${state.equip==='dumbbells'?' selected':''}>Adjustable dumbbells</option><option value="bands"${state.equip==='bands'?' selected':''}>Resistance bands</option></select></label>
         <label class="field" for="level">Training experience<select id="level"><option value="beginner"${state.level==='beginner'?' selected':''}>Beginner</option><option value="intermediate"${state.level==='intermediate'?' selected':''}>Intermediate</option><option value="advanced"${state.level==='advanced'?' selected':''}>Advanced</option></select></label>
       </div>
-      <div class="stack" style="gap:8px" id="tailor">${tailorText()}</div></div>`}
-    ${cards}
+      <div class="stack" style="gap:8px" id="tailor" aria-live="polite">${tailorText()}</div></div>`}
+    <div class="stack" id="ex-list">${exCards(p)}</div>
     <div class="row"><button class="btn" type="button" id="finish">Finish and save session</button><span class="small muted" id="finish-msg" role="status">Tick a set to start its rest timer. Your log is saved on this device only.</span></div>
     <div class="two">
-      <div class="card stack"><h3>Double progression</h3><p>${p.progress||'Stick with the same weight until you can cleanly hit the top of the rep range (for example 12 reps) for all 3 sets, then increase the dumbbell weight by the smallest increment available.'}</p></div>
+      <div class="card stack"><h3>Double progression</h3><p id="progress-text">${progressText(p)}</p></div>
       ${p.food?`<div class="card stack"><h3>Food for building</h3><p>${p.food}</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>`:`<div class="card stack"><h3>Fat loss</h3><p>Fat loss requires burning more energy than you consume. Aim for a modest 20–25% calorie deficit alongside high daily protein intake to preserve muscle while leaning out.</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>`}
     </div>
     ${p.check?`<div class="note"><b>${p.check[0]}.</b> ${p.check[1]}</div><p class="small muted">${p.other}</p>`:''}
@@ -1330,7 +1367,7 @@ const view=$('#view');
 function route(){
   const name=(location.hash||'#home').slice(1); const v=VIEWS[name]?name:'home';
   stopBreath(); stopStill(); stopRest();
-  view.innerHTML=VIEWS[v]()+`<footer><div class="wrap stack" style="gap:8px"><p class="small muted">General fitness information, not medical advice. Check with your doctor before starting a new exercise or eating plan, and stop any exercise that causes sharp pain.</p><p class="small muted">Scripture quotations are from the J. N. Darby translation. Photos are free-licence stock from Unsplash and Pexels.</p></div></footer>`;
+  view.innerHTML=VIEWS[v]()+`<footer><div class="wrap stack" style="gap:8px"><p class="small muted">General fitness information, not medical advice. Check with your doctor before starting a new exercise or eating plan, and see one at once for pain, chest pain, dizziness, a hard or growing lump or anything that worries you. Stop any exercise that causes sharp pain.</p><p class="small muted">Scripture quotations are from the J. N. Darby translation. Photos are free-licence stock from Unsplash and Pexels.</p></div></footer>`;
   document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.tab===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
   if(v==='fuel') paintFuel();
   window.scrollTo(0,0);
@@ -1338,10 +1375,10 @@ function route(){
 view.addEventListener('click',e=>{
   const b=e.target.closest('button'); if(!b) return;
   if(b.dataset.plan){ state.plan=b.dataset.plan; save(); route(); return; }
-  if(b.dataset.tick!==undefined){ const card=b.closest('[data-ex]'), ex=PLANS[state.plan].ex.find(x=>x.id===card.dataset.ex), s=setsOf(ex)[+b.dataset.tick];
+  if(b.dataset.tick!==undefined){ const card=b.closest('[data-ex]'), ex=exOf(PLANS[state.plan]).find(x=>x.id===card.dataset.ex), s=setsOf(ex)[+b.dataset.tick];
     s.d=!s.d; b.setAttribute('aria-pressed',s.d); save(); if(s.d) startRest(mid(ex.rest)); return; }
   if(b.id==='finish'){ const p=PLANS[state.plan]; let any=false;
-    p.ex.forEach(ex=>{ const s=setsOf(ex); if(s.some(x=>x.w||x.r||x.d)){ any=true; state.last[ex.id]=s.map(x=>({w:x.w,r:x.r})); } delete state.sets[ex.id]; });
+    exOf(p).forEach(ex=>{ const s=setsOf(ex); if(s.some(x=>x.w||x.r||x.d)){ any=true; state.last[ex.id]=s.map(x=>({w:x.w,r:x.r})); } delete state.sets[ex.id]; });
     if(!any){ $('#finish-msg').textContent='Nothing to save yet. Enter a weight or reps, or tick a set first.'; return; }
     state.sessions.push({d:today(),plan:state.plan}); setHabit('train',true); save(); route();
     $('#finish-msg').textContent='Session saved and ticked off for today. Your numbers now show as “Last time”.'; return; }
@@ -1360,12 +1397,12 @@ view.addEventListener('click',e=>{
 });
 view.addEventListener('input',e=>{
   const t=e.target;
-  if(t.dataset.f){ const card=t.closest('[data-ex]'), ex=PLANS[state.plan].ex.find(x=>x.id===card.dataset.ex); setsOf(ex)[+t.dataset.k][t.dataset.f]=t.value.slice(0,8); save(); card.querySelector('[data-hint]').textContent=hintFor(ex); return; }
+  if(t.dataset.f){ const card=t.closest('[data-ex]'), ex=exOf(PLANS[state.plan]).find(x=>x.id===card.dataset.ex); setsOf(ex)[+t.dataset.k][t.dataset.f]=t.value.slice(0,8); save(); card.querySelector('[data-hint]').textContent=hintFor(ex); return; }
   if(t.dataset.fuel){ state.fuel[t.dataset.fuel]=t.value; state.fuel.own=true; save(); const fl=$('#fuel-flag'); if(fl) fl.textContent='Your figures'; paintFuel(); return; }
 });
 view.addEventListener('change',e=>{
   const t=e.target;
-  if(t.id==='equip'||t.id==='level'){ state[t.id]=t.value; save(); $('#tailor').innerHTML=tailorText(); }
+  if(t.id==='equip'||t.id==='level'){ state[t.id]=t.value; save(); $('#tailor').innerHTML=tailorText(); if(t.id==='equip'){ $('#ex-list').innerHTML=exCards(PLANS[state.plan]); $('#progress-text').textContent=progressText(PLANS[state.plan]); } }
 });
 view.addEventListener('submit',e=>e.preventDefault());
 addEventListener('hashchange',route);

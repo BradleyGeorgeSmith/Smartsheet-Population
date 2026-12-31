@@ -44,7 +44,7 @@ const lines = [
   'This file is written by `tools/build-exercises.js` from `tools/exercises.js`. Setups come from `tools/plans.js`, so the library and the plans always match. Change those files, not this one.',
   '',
   'General fitness information, not medical advice. See a doctor before starting if you have a condition, and at once for pain, chest pain, dizziness, a hard or growing lump or anything that worries you.',
-  'With adjustable dumbbells, tighten the collars or check the lock before every set. Anchor a resistance band to something that cannot move, never a door handle. When you stand on a band, keep it under the middle of your foot. Check it for nicks before every use.',
+  'With adjustable dumbbells, tighten the collars or check the lock before every set. Anchor a resistance band to a door anchor made for bands, shut in a locked door on the side where your pull holds the door closed, or to a smooth, solid post. Never a door handle or furniture. Wear shoes, and keep the band under the middle of your foot when you stand on it. Check it for nicks before every use and never pull it to full stretch.',
   '',
   '## Contents',
   '',
