@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Righteous Build</title>
+<meta name="claude:search" content="Righteous Build is a faith-driven strength and recovery app template. Log sets for upper-body, full-body and six body-part dumbbell plans (chest, back, shoulders, arms, legs and glutes, core) with a rest timer and double-progression hints, follow a breathing pacer, run guided stillness and scripture meditation timers, estimate fat-loss calories and protein, and tick off weekly habits. Warm ember and amber colours with wide gym and sunrise photos. Also a workout tracker, training log, breathwork timer and habit tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one warm "forge" world. A deep ember band carries photos and titles; work happens on paper-coloured cards below. Phone-first, bottom tabs; top tabs from 760px. */
+:root{
+  --paper:#FAF3E8; --card:#FFFCF6; --ink:#24160E; --muted:#705B4C; --line:#E6D6C2;
+  --ember:#C8430E; --on-ember:#FFFFFF; --amber:#F0A62B; --deep:#26140C; --on-deep:#FFF3E2; --good:#2F7D4F;
+  --font-display:'Barlow Condensed','Arial Narrow',Arial,sans-serif;
+  --font-body:'Barlow',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+  --font-verse:'Newsreader',Georgia,'Times New Roman',serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#16100C; --card:#201711; --ink:#F5E9DA; --muted:#BBA795; --line:#3B2B21;
+    --ember:#FF7B3A; --on-ember:#1A0E08; --amber:#F2B544; --deep:#0E0906; --on-deep:#FFF3E2; --good:#6CC48D;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#16100C; --card:#201711; --ink:#F5E9DA; --muted:#BBA795; --line:#3B2B21;
+  --ember:#FF7B3A; --on-ember:#1A0E08; --amber:#F2B544; --deep:#0E0906; --on-deep:#FFF3E2; --good:#6CC48D;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.5;padding-bottom:84px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-display);text-transform:uppercase;letter-spacing:.01em;line-height:1.02;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}
+h2{font-size:clamp(1.9rem,5vw,2.6rem);font-weight:700}
+h3{font-size:1.45rem;font-weight:700}
+p{margin:0}
+a{color:var(--ember)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.stack{display:flex;flex-direction:column;gap:18px}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.eyebrow{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:.14em;font-size:.95rem;color:var(--amber)}
+
+/* top bar and tabs */
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:var(--on-deep)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px}
+.brand{font-family:var(--font-display);font-weight:800;font-size:1.5rem;letter-spacing:.06em;text-transform:uppercase;color:var(--on-deep);text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand i{width:12px;height:22px;background:linear-gradient(var(--amber),#D9480F);display:block;transform:skewX(-12deg)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--deep);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(255,243,226,.14)}
+.tabs a{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;color:rgba(255,243,226,.72);text-decoration:none;font-family:var(--font-display);font-weight:600;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase}
+.tabs svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs a[aria-current="page"]{color:var(--amber)}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  .tabs{position:static;background:none;border:0;padding:0;gap:4px;justify-content:flex-end}
+  .tabs a{flex:none;flex-direction:row;gap:7px;padding:8px 12px;font-size:1.05rem}
+  .tabs svg{width:18px;height:18px}
+  .tabs a[aria-current="page"]{background:rgba(255,243,226,.1)}
+}
+
+/* band: photo header */
+.band{position:relative;background:var(--deep);color:var(--on-deep);overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(38,20,12,.95) 0%,rgba(96,38,10,.72) 48%,rgba(200,67,14,.28) 100%)}
+.band.warm img{filter:sepia(.55) saturate(1.5) hue-rotate(-12deg)}
+.band .wrap{position:relative;z-index:1;padding-top:44px;padding-bottom:40px;display:flex;flex-direction:column;gap:14px}
+.band.hero .wrap{padding-top:clamp(56px,11vw,120px);padding-bottom:clamp(44px,8vw,88px)}
+.band p{max-width:34em;color:rgba(255,243,226,.9);font-size:1.1rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--ember);background:var(--ember);color:var(--on-ember);font-family:var(--font-display);font-weight:700;font-size:1.15rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ember)}
+.band .btn.ghost{border-color:rgba(255,243,226,.7);color:var(--on-deep)}
+.btn.small{min-height:38px;padding:6px 14px;font-size:1rem}
+.btn:hover{filter:brightness(1.07)}
+
+section.block{padding:34px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:190px;border-radius:var(--r);overflow:hidden;color:#FFF3E2;text-decoration:none;background:#26140C}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,20,12,.1) 20%,rgba(38,20,12,.92) 100%)}
+.tile:hover img{transform:scale(1.04)}
+.tile div{position:relative;z-index:1;padding:16px}
+.tile h3{font-size:1.7rem}
+.tile p{font-size:.98rem;color:rgba(255,243,226,.86)}
+.verse{border-left:5px solid var(--amber);padding:6px 0 6px 18px}
+.verse q{font-family:var(--font-verse);font-style:italic;font-size:1.35rem;line-height:1.4;quotes:none;display:block;max-width:34em}
+.verse cite{display:block;margin-top:8px;font-style:normal;font-family:var(--font-display);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ember)}
+.slot{border:2px dashed var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:6px;min-height:120px;justify-content:center}
+.pill{display:inline-block;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--amber) 24%,transparent);font-size:.84rem;font-weight:600;letter-spacing:.03em}
+.slot .pill{align-self:flex-start}
+.pill.draft{background:transparent;border:1px solid var(--muted);color:var(--muted)}
+.pill.good{background:color-mix(in srgb,var(--good) 20%,transparent)}
+.note{border:1px solid var(--line);border-left:5px solid var(--ember);border-radius:10px;padding:14px 16px;background:var(--card)}
+
+/* segmented control */
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:999px;background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.seg button{border:0;background:transparent;padding:8px 16px;border-radius:999px;font-family:var(--font-display);font-weight:700;font-size:1.05rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--ember);color:var(--on-ember)}
+.seg.plans{border-radius:22px}
+label.field{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600;color:var(--muted);min-width:0}
+input[type=text],input[type=number],select{width:100%;min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:1rem;font-variant-numeric:tabular-nums}
+.fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+
+/* exercise card */
+.ex{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.ex-n{font-family:var(--font-display);font-weight:800;font-size:2.6rem;line-height:1;width:56px;height:56px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(160deg,var(--amber),var(--ember));color:#26140C}
+.ex-body{display:flex;flex-direction:column;gap:10px;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-family:var(--font-display);font-weight:700;letter-spacing:.07em;text-transform:uppercase;font-size:1.02rem;padding:3px 12px;border-radius:8px;border:1.5px solid var(--ember);color:var(--ember)}
+.sets{display:flex;flex-direction:column;gap:8px}
+.set{display:grid;grid-template-columns:54px 1fr 1fr 48px;gap:8px;align-items:center}
+.set span{font-family:var(--font-display);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.tick{width:46px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:grid;place-items:center}
+.tick svg{width:22px;height:22px;stroke:var(--line);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tick[aria-pressed="true"]{background:var(--good);border-color:var(--good)}
+.tick[aria-pressed="true"] svg{stroke:#fff}
+.hint{font-size:.95rem;font-weight:600}
+@media (max-width:480px){.ex{grid-template-columns:1fr}.ex-n{width:46px;height:46px;font-size:2rem}}
+
+/* rest timer */
+.rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:40;background:var(--deep);color:var(--on-deep);border:2px solid var(--amber);border-radius:999px;padding:8px 10px 8px 20px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.rest[hidden]{display:none}
+.rest b{font-family:var(--font-display);font-size:1.7rem;font-variant-numeric:tabular-nums;min-width:3.2ch}
+@media (min-width:760px){.rest{bottom:24px}}
+
+/* breathing */
+.pacer{display:grid;place-items:center;gap:16px;padding:10px 0}
+.ring{width:min(64vw,270px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;border:2px solid color-mix(in srgb,var(--amber) 55%,transparent)}
+.orb{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--amber),var(--ember) 70%);transform:scale(.55);transition:transform 1s linear;display:grid;place-items:center}
+.orb span{font-family:var(--font-display);font-weight:800;font-size:3rem;color:#26140C;font-variant-numeric:tabular-nums}
+.phase{font-family:var(--font-display);font-weight:700;font-size:1.9rem;letter-spacing:.08em;text-transform:uppercase;min-height:1.2em}
+.choice{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.choice button{text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.choice button b{font-family:var(--font-display);font-size:1.25rem;letter-spacing:.05em;text-transform:uppercase}
+.choice button[aria-pressed="true"]{border-color:var(--ember);box-shadow:inset 0 0 0 1.5px var(--ember)}
+.bar{height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--ember))}
+.step{font-size:1.4rem;line-height:1.35;max-width:30em}
+
+/* tables */
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-family:var(--font-display);letter-spacing:.1em;text-transform:uppercase;font-size:.98rem;color:var(--muted)}
+.week td,.week th{text-align:center}
+.week td:first-child,.week th:first-child{text-align:left}
+.dot{width:36px;height:36px;border-radius:50%;border:1.5px solid var(--line);background:var(--paper);cursor:pointer;display:inline-grid;place-items:center;padding:0}
+.dot[aria-pressed="true"]{background:var(--ember);border-color:var(--ember)}
+.dot[aria-pressed="true"]::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--on-ember)}
+.today{color:var(--ember)}
+.big{font-family:var(--font-display);font-weight:800;font-size:2.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat{display:flex;flex-direction:column;gap:4px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.photo{border-radius:var(--r);overflow:hidden;aspect-ratio:16/9}
+.photo img{width:100%;height:100%;object-fit:cover}
+footer{padding:26px 0 34px;border-top:1px solid var(--line);margin-top:20px}
+ul.clean{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><i></i>Righteous Build</a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#train" data-tab="train"><svg viewBox="0 0 24 24"><path d="M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12"/></svg>Train</a>
+      <a href="#breathe" data-tab="breathe"><svg viewBox="0 0 24 24"><path d="M3 9h10a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/></svg>Breathe</a>
+      <a href="#still" data-tab="still"><svg viewBox="0 0 24 24"><path d="M3 18h18M6 18a6 6 0 0 1 12 0M12 5v3M5 9l2 2M19 9l-2 2"/></svg>Be still</a>
+      <a href="#fuel" data-tab="fuel"><svg viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 12v9M17 3c-2 2-3 5-3 8h3v10"/></svg>Fuel</a>
+      <a href="#stack" data-tab="stack"><svg viewBox="0 0 24 24"><path d="M9 3h6v4H9zM7 7h10v13a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM10 13h4"/></svg>Stack</a>
+      <a href="#week" data-tab="week"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Week</a>
+    </nav>
+  </div>
+</header>
+<main id="view"></main>
+<div class="rest" id="rest" hidden role="status" aria-live="off">
+  <span class="eyebrow">Rest</span><b id="rest-time">0:00</b>
+  <button class="btn small" id="rest-stop" type="button">Skip</button>
+</div>
+
+<script>
+/* ---------- content ---------- */
+const BASE_PLANS = {
+  upper: { name:'Upper body', draft:false, img:'img/press.jpg',
+    intro:'Perform this routine 2 to 3 times per week on non-consecutive days. Choose a weight where the last 2 reps feel challenging while maintaining strict form.',
+    ex:[
+      {id:'incline-press', name:'Incline Dumbbell Chest Press', target:'Upper chest and front underarm', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+       setup:'Set a bench to a 30–45 degree incline. Keep your feet flat, shoulder blades pinched together against the pad, and elbows tucked at roughly a 45-degree angle from your torso rather than flared straight out.'},
+      {id:'one-arm-row', name:'One-Arm Dumbbell Row', target:'Lats and rear armpit crease', lo:8, hi:12, unit:'reps', per:' per side', rest:[60,60],
+       setup:'Brace one hand and knee on a flat bench with your spine neutral. Pull the dumbbell toward your hip rather than your chest, driving your elbow back and squeezing your shoulder blade.'},
+      {id:'chest-fly', name:'Dumbbell Chest Fly', target:'Outer pectoral and armpit tie-in', lo:10, hi:15, unit:'reps', per:'', rest:[60,60],
+       setup:'Lie flat on a bench holding dumbbells above your chest with palms facing each other and a slight, fixed bend in your elbows. Lower the weights out to your sides until you feel a mild stretch across your chest, then squeeze them back together.'},
+      {id:'overhead-press', name:'Overhead Dumbbell Press', target:'Shoulders and upper arms', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+       setup:'Stand or sit tall with your core braced and ribs tucked down. Press the weights straight overhead without arching your lower back, keeping your shoulders away from your ears.'},
+      {id:'triceps-ext', name:'Lying Triceps Extension (Skullcrushers)', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
+       setup:'Lie flat on a bench with arms extended straight over your shoulders. Hinge strictly at the elbows to lower the dumbbells toward the sides of your head, keeping your upper arms stationary.'}
+    ]}
+};
+/* Equipment versions of the upper-body plan. Adjustable dumbbells is the plan as written above.
+   Each version keeps the five slots, rep ranges and rests; band lifts log the band used in place of kilograms. */
+const UPPER_VERSIONS = {
+  gym:[
+    BASE_PLANS.upper.ex[0],
+    {id:'gym-cable-row', name:'Seated Cable Row', target:'Lats and mid-back', lo:8, hi:12, unit:'reps', per:'', rest:[60,60],
+     setup:'Sit at the cable row with your feet on the footrests, knees soft and back tall. Pull the handle to your lower ribs with your elbows close to your sides, squeeze your shoulder blades together, then let your arms straighten slowly. Do not lean back to move the weight.'},
+    {id:'gym-machine-fly', name:'Machine Chest Fly', target:'Chest, through a controlled stretch', lo:10, hi:15, unit:'reps', per:'', rest:[60,60],
+     setup:'Set the seat so the handles are level with your chest, and set the start position so your hands begin no further back than your shoulders. With a slight bend in your elbows, bring the handles together in front of your chest, pause, and return slowly.'},
+    {id:'gym-machine-press', name:'Machine Shoulder Press', target:'Shoulders and upper arms', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+     setup:'Set the seat so the handles start level with your ears. Sit with your back against the pad and feet flat. Press up until your arms are nearly straight, without shrugging or arching your lower back, and lower under control.'},
+    {id:'gym-pushdown', name:'Cable Triceps Pushdown', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
+     setup:'Stand facing a high cable with a rope or bar, elbows pinned to your sides. Straighten your arms down until your elbows are nearly locked, pause, and let the handle rise slowly to chest height. Only your forearms move.'}
+  ],
+  bands:[
+    {id:'band-incline-press', band:true, name:'Low-to-High Band Press', target:'Upper chest and front of the shoulders', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+     setup:'Fix the band to a door anchor or solid post at waist height and face away from it, one foot forward. Stand where the band is just taut with an end in each hand at your lower ribs. Press up and forward until your hands meet at eye level, then return slowly.'},
+    {id:'band-row', band:true, name:'Seated Band Row', target:'Lats and mid-back', lo:8, hi:12, unit:'reps', per:'', rest:[60,60],
+     setup:'Sit on the floor in shoes, knees soft and back tall, with the band around the arches of both feet. Keep your toes pulled up so it cannot slip off. Grip the band where it is just taut, then pull to your lower ribs with elbows close to your sides. Squeeze your shoulder blades together and let your arms straighten slowly.'},
+    {id:'band-fly', band:true, name:'Standing Band Fly', target:'Chest', lo:10, hi:15, unit:'reps', per:'', rest:[60,60],
+     setup:'Fix the band to a door anchor or solid post at chest height and face away from it, one foot forward, standing where the band is just taut. Hold an end in each hand, arms out to your sides, elbows slightly bent. Bring your hands together in front of your chest, pause, and open slowly, no further back than your shoulders.'},
+    {id:'band-overhead-press', band:true, name:'Band Overhead Press', target:'Shoulders and upper arms', lo:8, hi:12, unit:'reps', per:'', rest:[60,90],
+     setup:'Stand on the middle of the band with both feet and hold the ends at your shoulders, palms forward. Brace your trunk, ribs down, and press straight overhead without arching your lower back. Lower under control. Feet closer together makes it easier, wider makes it harder.'},
+    {id:'band-kickback', band:true, name:'Band Kickback', target:'Back of the upper arm', lo:10, hi:15, unit:'reps', per:'', rest:[45,60],
+     setup:'Stand on the band with both feet, knees soft, and hinge forward from the hips with a flat back. Grip the band where it is just taut, elbows bent and pinned to your sides. Straighten your arms back until your elbows are nearly locked, pause, and return slowly. Only your forearms move.'}
+  ]
+};
+/* plans:start (written by tools/build-app-plans.js from tools/plans.js; do not edit by hand) */
+const FOCUS_PLANS = {
+ "chest": {
+  "name": "Chest",
+  "short": "Chest",
+  "draft": false,
+  "img": "img/bench.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Shoulder pain at the bottom of a press or fly means shorten the range and lighten the load. Any new lump in the chest or underarm, painful or not, needs a doctor, not more training. Chest pain or tightness that is not muscle effort: stop and get medical help at once."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Back plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "chest-flat-dumbbell-bench-press",
+    "name": "Flat Dumbbell Bench Press",
+    "target": "Whole chest, front of the shoulders, triceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on a flat bench, feet flat, shoulder blades pinched back and down. Lower the dumbbells to the sides of your chest with elbows about 45 degrees from your body, then press up and slightly in. No bench: press from the floor."
+   },
+   {
+    "id": "chest-incline-dumbbell-press",
+    "name": "Incline Dumbbell Press",
+    "target": "Upper chest",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set the bench to 30–45 degrees. Keep your shoulder blades against the pad and your wrists stacked over your elbows. Lower under control to the upper chest and press without locking out hard."
+   },
+   {
+    "id": "chest-dumbbell-chest-fly",
+    "name": "Dumbbell Chest Fly",
+    "target": "Outer chest, under a stretch",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 2,
+    "min": 2,
+    "setsLabel": "2 sets",
+    "setup": "Lie flat with the dumbbells above your chest, palms facing, elbows slightly bent and fixed. Open your arms until you feel a mild stretch across the chest, then squeeze back together. Go lighter than you think."
+   },
+   {
+    "id": "chest-dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "target": "Chest and lats",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 2,
+    "min": 2,
+    "setsLabel": "2 sets",
+    "setup": "Lie along the bench with both palms under the top end of one dumbbell, held above your chest. With a soft bend in the elbows, lower it back over your head until you feel a stretch, then pull it back. Keep your ribs down."
+   },
+   {
+    "id": "chest-push-up",
+    "name": "Push-Up",
+    "target": "Whole chest, shoulders, triceps, trunk",
+    "lo": 8,
+    "hi": 20,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 2,
+    "min": 2,
+    "setsLabel": "2 sets",
+    "setup": "Hands just wider than your shoulders, body in one straight line from head to heels. Lower your chest to just above the floor and press away. Stop two reps before your form breaks. Easier: hands on the bench.",
+    "body": true
+   }
+  ]
+ },
+ "back": {
+  "name": "Back",
+  "short": "Back",
+  "draft": false,
+  "img": "img/plates.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Muscle tiredness across the back is normal. Sharp pain in the spine, pain that travels down a leg, or numbness in a leg or foot is not: stop and see a doctor or physiotherapist. Numbness around the groin or new trouble passing urine is an emergency."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Chest plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "back-one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "target": "Lats",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": " per side",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Brace one hand and knee on a flat bench with your spine neutral. Pull the dumbbell toward your hip, not your chest, driving the elbow back and squeezing the shoulder blade. No bench: brace a hand on a sturdy chair."
+   },
+   {
+    "id": "back-chest-supported-incline-row",
+    "name": "Chest-Supported Incline Row",
+    "target": "Mid-back and rear shoulders",
+    "lo": 10,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set the bench to 30–45 degrees and lie chest-down with a dumbbell in each hand. Row both elbows back, squeeze your shoulder blades together for a count of one, and lower slowly. No bench: bent-over row with a flat back."
+   },
+   {
+    "id": "back-dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "target": "Lower back, glutes, hamstrings",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with the dumbbells in front of your thighs and knees soft. Push your hips back and slide the weights down your legs with a flat back until you feel your hamstrings stretch, then stand by driving your hips forward."
+   },
+   {
+    "id": "back-dumbbell-pullover",
+    "name": "Dumbbell Pullover",
+    "target": "Lats, under a stretch",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie along the bench with both palms under the top end of one dumbbell, held above your chest. With a soft bend in the elbows, lower it back over your head until you feel a stretch down your sides, then pull it back. Keep your ribs down."
+   },
+   {
+    "id": "back-reverse-fly",
+    "name": "Reverse Fly",
+    "target": "Rear shoulders and upper back",
+    "lo": 12,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie chest-down on the incline bench, or hinge forward with a flat back. With light dumbbells and a slight elbow bend, raise your arms out to the sides to shoulder height, pause, and lower slowly. Do not swing."
+   }
+  ]
+ },
+ "shoulders": {
+  "name": "Shoulders",
+  "short": "Shoulders",
+  "draft": false,
+  "img": "img/press.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "A pinch at the top of a press or raise means lower the weight and stop just short of the painful point. Pain that wakes you at night, a painful click, or weakness lifting your arm should be seen by a doctor or physiotherapist."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Upper-Body plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "shoulders-seated-dumbbell-shoulder-press",
+    "name": "Seated Dumbbell Shoulder Press",
+    "target": "Front and side of the shoulders, triceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit with the bench back nearly upright, ribs down and feet flat. Start with the dumbbells at ear height, elbows slightly in front of your body. Press straight up without arching your lower back, and lower under control."
+   },
+   {
+    "id": "shoulders-dumbbell-lateral-raise",
+    "name": "Dumbbell Lateral Raise",
+    "target": "Side of the shoulders",
+    "lo": 12,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with light dumbbells at your sides and a slight elbow bend. Raise your arms out to the sides until your hands reach shoulder height, pause, and lower slowly. Lead with the elbows. Do not shrug or swing."
+   },
+   {
+    "id": "shoulders-incline-row-elbows-wide",
+    "name": "Incline Row, Elbows Wide",
+    "target": "Rear and side of the shoulders, upper back",
+    "lo": 10,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set the bench to 45 degrees and lie chest-down. Row the dumbbells with your elbows flared out wide, level with your shoulders, and squeeze at the top. No bench: hinge forward with a flat back."
+   },
+   {
+    "id": "shoulders-seated-rear-lateral-raise",
+    "name": "Seated Rear Lateral Raise",
+    "target": "Rear of the shoulders",
+    "lo": 12,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit on the end of the bench and lean forward until your chest is near your thighs. With light dumbbells under your legs and a slight elbow bend, raise your arms out to the sides, pause, and lower slowly."
+   },
+   {
+    "id": "shoulders-dumbbell-shrug",
+    "name": "Dumbbell Shrug",
+    "target": "Upper back and neck line",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with a dumbbell in each hand and arms straight. Lift your shoulders straight up toward your ears, hold for a count of one, and lower slowly. Do not roll your shoulders."
+   }
+  ]
+ },
+ "arms": {
+  "name": "Arms",
+  "short": "Arms",
+  "draft": false,
+  "img": "img/curl.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stick with the same weight until you can cleanly hit the top of the rep range for every set, then increase the dumbbell weight by the smallest increment available.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Go lighter and slower than you expect. Pain on the inside or outside of the elbow means rest that lift for a week and come back lighter. If it returns, see a physiotherapist. Numbness or tingling in the hands or fingers, especially at night, should be checked by a doctor."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Upper-Body plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "arms-concentration-curl",
+    "name": "Concentration Curl",
+    "target": "Biceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": " per arm",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit on the bench with your feet wide. Rest the back of your upper arm against the inside of your thigh and let the dumbbell hang. Curl it toward your shoulder without moving the upper arm, squeeze, and lower slowly."
+   },
+   {
+    "id": "arms-hammer-curl",
+    "name": "Hammer Curl",
+    "target": "Outer upper arm and forearm",
+    "lo": 10,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with a dumbbell in each hand, palms facing your thighs. Keep your elbows pinned to your sides and curl both weights up with the palms still facing each other. Lower under control. Do not lean back."
+   },
+   {
+    "id": "arms-lying-triceps-extension",
+    "name": "Lying Triceps Extension",
+    "target": "Back of the upper arm",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie flat with your arms straight over your shoulders. Bend only at the elbows to lower the dumbbells beside your head, keeping your upper arms still, then straighten. No bench: lie on the floor."
+   },
+   {
+    "id": "arms-overhead-triceps-extension",
+    "name": "Overhead Triceps Extension",
+    "target": "Back of the upper arm, under a stretch",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Sit upright with both palms under the top end of one dumbbell, held above your head. Keep your elbows close to your ears and lower the weight behind your head, then press it back up. Keep your ribs down and your lower back still."
+   },
+   {
+    "id": "arms-close-hand-push-up",
+    "name": "Close-Hand Push-Up",
+    "target": "Triceps and chest",
+    "lo": 6,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Set your hands under your shoulders, a little narrower than usual, and keep your elbows close to your ribs. Hold one straight line from head to heels, lower your chest to the floor, and press away. Easier: do it from your knees or with hands on the bench.",
+    "body": true
+   }
+  ]
+ },
+ "legs-and-glutes": {
+  "name": "Legs and Glutes",
+  "short": "Legs",
+  "draft": false,
+  "img": "img/hero.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells, an adjustable bench, a sturdy step and a wall. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three lifts only. Then all five at 2 sets. Add a third set to the first two lifts only when you are recovering well.",
+  "warm": "Do one light warm-up set first, then the five lifts in order. Rest as shown.",
+  "progress": "Stay at the same weight until every set reaches the top of the rep range, then go up by the smallest increment. If your dumbbells get too light, lower for three seconds.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Sore thighs and glutes for two or three days are normal at first. Sharp knee pain, a knee that swells or gives way, or back pain on the Romanian deadlift is not: stop and see a physiotherapist. A calf that is painful, swollen and warm needs a doctor the same day."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the Upper-Body plan.",
+  "ex": [
+   {
+    "id": "legs-and-glutes-goblet-squat",
+    "name": "Goblet Squat",
+    "target": "Front of the thighs and glutes",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Hold one dumbbell upright against your chest, feet just wider than your hips. Sit down between your heels with your chest tall and knees tracking over your toes, as low as you can keep your heels down, then stand."
+   },
+   {
+    "id": "legs-and-glutes-dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "target": "Hamstrings and glutes",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with the dumbbells in front of your thighs and knees soft. Push your hips back and slide the weights down your legs with a flat back until you feel your hamstrings stretch, then stand by driving your hips forward."
+   },
+   {
+    "id": "legs-and-glutes-bulgarian-split-squat",
+    "name": "Bulgarian Split Squat",
+    "target": "Thighs and glutes, one leg at a time",
+    "lo": 8,
+    "hi": 10,
+    "unit": "reps",
+    "per": " per leg",
+    "rest": [
+     60,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand a long step in front of the bench, top of your back foot on it. Lower straight down until your front thigh is near level, then drive up through the front heel. Learn it unweighted, a hand on a wall. Easier: both feet on the floor."
+   },
+   {
+    "id": "legs-and-glutes-dumbbell-hip-thrust",
+    "name": "Dumbbell Hip Thrust",
+    "target": "Glutes",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Push the bench against a wall. Sit on the floor with your shoulder blades against its side, holding a dumbbell across your hips. Drive through your heels to lift your hips level with your knees, squeeze, and lower. No bench: bridge from the floor."
+   },
+   {
+    "id": "legs-and-glutes-single-leg-calf-raise",
+    "name": "Single-Leg Calf Raise",
+    "target": "Calves",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": " per leg",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand on one foot on the edge of a sturdy step, heel hanging off and a hand on a wall. Rise as high as you can, pause, and lower your heel slowly below the step. Add a dumbbell in the same-side hand later. Easier: both feet."
+   }
+  ]
+ },
+ "core": {
+  "name": "Core",
+  "short": "Core",
+  "draft": false,
+  "img": "img/physique.jpg",
+  "intro": "Do this session twice a week with at least two days between, as a focus block of six to eight weeks. Start with 2 sets of each move, at a level where the last 2 reps or seconds feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? Where the floor works, the setup says so.",
+  "begin": "Beginners: first two weeks, the first three moves only. Then all five at 2 sets. Add a third set to the first two moves only when you are recovering well.",
+  "warm": "Work through the five moves in order. Rest as shown between sets.",
+  "progress": "For reps, stay at the same level until every set reaches the top of the range. For holds, add five seconds a week to the top of the range, then make the position harder. Add weight last.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Breathe throughout; do not hold your breath, especially with high blood pressure. Back pain during a move: make it easier or stop. A bulge near the groin or navel when you strain needs a doctor. Pregnant, recently given birth or had abdominal surgery: ask a doctor first."
+  ],
+  "other": "Keep the rest of your body moving: on Wednesday do the first two lifts of the Upper-Body plan and of the Legs and Glutes plan.",
+  "ex": [
+   {
+    "id": "core-dead-bug",
+    "name": "Dead Bug",
+    "target": "Deep abdominal muscles and control",
+    "lo": 8,
+    "hi": 10,
+    "unit": "reps",
+    "per": " per side",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on your back with arms straight up and knees bent over your hips. Press your lower back gently into the floor. Slowly lower one arm and the opposite leg toward the floor, return, and change sides. Stop if your back lifts.",
+    "body": true
+   },
+   {
+    "id": "core-forearm-plank",
+    "name": "Forearm Plank",
+    "target": "Front of the trunk",
+    "lo": 20,
+    "hi": 45,
+    "unit": "seconds",
+    "per": "",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Rest on your forearms and toes with elbows under your shoulders. Hold one straight line from head to heels, squeeze your glutes and breathe steadily. End the set when your hips sag. Easier: knees on the floor.",
+    "body": true
+   },
+   {
+    "id": "core-side-plank",
+    "name": "Side Plank",
+    "target": "Sides of the trunk",
+    "lo": 15,
+    "hi": 30,
+    "unit": "seconds",
+    "per": " per side",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on your side with your elbow under your shoulder and your feet stacked. Lift your hips until your body is one straight line and hold, breathing steadily. Easier: bend your knees and hold from the lower knee.",
+    "body": true
+   },
+   {
+    "id": "core-reverse-crunch",
+    "name": "Reverse Crunch",
+    "target": "Lower abdominal muscles",
+    "lo": 10,
+    "hi": 15,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on your back with knees bent over your hips and hands by your sides. Curl your hips off the floor to bring your knees toward your chest, then lower slowly. Use your abdominals, not a swing of the legs.",
+    "body": true
+   },
+   {
+    "id": "core-suitcase-carry",
+    "name": "Suitcase Carry",
+    "target": "Sides of the trunk and grip",
+    "lo": 20,
+    "hi": 30,
+    "unit": "steps",
+    "per": " per side",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Hold one heavy dumbbell at your side like a suitcase. Stand tall and walk slowly without leaning toward or away from the weight, shoulders level. Change hands and repeat. No room: march on the spot.",
+    "body": true
+   }
+  ]
+ },
+ "full-body": {
+  "name": "Full-Body",
+  "short": "Full body",
+  "draft": false,
+  "img": "img/rack.jpg",
+  "intro": "Do this session three times a week with at least one day between, such as Monday, Wednesday and Friday. Start with 2 sets of each lift, and choose a weight where the last 2 reps feel challenging while you keep strict form.",
+  "need": "A pair of adjustable dumbbells and an adjustable bench. Tighten the collars, or check the lock, before every set. No bench? The floor and a sturdy chair will do; the setups say how.",
+  "begin": "Beginners: first two weeks, two sessions a week at 2 light sets, to learn the positions. Then three sessions. Add a third set, one lift at a time, only when you are recovering well.",
+  "warm": "Do the five in order, with a light warm-up set before each dumbbell lift. Rest as shown.",
+  "progress": "Stay at the same weight until every set reaches the top of the rep range, then go up by the smallest increment. For the plank, add five seconds a week up to 45.",
+  "food": "Muscle is built from food and rest as much as from lifting. Eat at about your maintenance calories, or up to 10% above, with 1.6–2.2 g of protein per kilogram of body weight each day. You cannot choose where fat comes off: training a part builds the muscle under it, and fat leaves the whole body only when you eat below maintenance.",
+  "check": [
+   "Body check",
+   "Sore muscles for two or three days are normal at first. Sharp pain in a joint or the back, or pain or numbness down a leg, is not: stop and see a doctor or physiotherapist. Chest pain, dizziness or breathlessness beyond normal effort: stop and get medical help at once."
+  ],
+  "other": "Leave at least one day between sessions. In a busy week, two sessions still count.",
+  "ex": [
+   {
+    "id": "full-body-goblet-squat",
+    "name": "Goblet Squat",
+    "target": "Front of the thighs and glutes",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Hold one dumbbell upright against your chest, feet just wider than your hips. Sit down between your heels with your chest tall and knees tracking over your toes, as low as you can keep your heels down, then stand."
+   },
+   {
+    "id": "full-body-flat-dumbbell-bench-press",
+    "name": "Flat Dumbbell Bench Press",
+    "target": "Chest, front of the shoulders, triceps",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Lie on a flat bench, feet flat, shoulder blades pinched back and down. Lower the dumbbells to the sides of your chest with elbows about 45 degrees from your body, then press up and slightly in. No bench: press from the floor."
+   },
+   {
+    "id": "full-body-one-arm-dumbbell-row",
+    "name": "One-Arm Dumbbell Row",
+    "target": "Back and rear shoulders",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": " per side",
+    "rest": [
+     60,
+     60
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Brace one hand and knee on a flat bench with your spine neutral. Pull the dumbbell toward your hip, not your chest, driving the elbow back and squeezing the shoulder blade. No bench: brace a hand on a sturdy chair."
+   },
+   {
+    "id": "full-body-dumbbell-romanian-deadlift",
+    "name": "Dumbbell Romanian Deadlift",
+    "target": "Hamstrings, glutes and lower back",
+    "lo": 8,
+    "hi": 12,
+    "unit": "reps",
+    "per": "",
+    "rest": [
+     90,
+     90
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Stand tall with the dumbbells in front of your thighs and knees soft. Push your hips back and slide the weights down your legs with a flat back until you feel your hamstrings stretch, then stand by driving your hips forward."
+   },
+   {
+    "id": "full-body-forearm-plank",
+    "name": "Forearm Plank",
+    "target": "Front of the trunk",
+    "lo": 20,
+    "hi": 45,
+    "unit": "seconds",
+    "per": "",
+    "rest": [
+     45,
+     45
+    ],
+    "sets": 3,
+    "min": 2,
+    "setsLabel": "2–3 sets",
+    "setup": "Rest on your forearms and toes with elbows under your shoulders. Hold one straight line from head to heels, squeeze your glutes and breathe steadily. End the set when your hips sag. Easier: knees on the floor.",
+    "body": true
+   }
+  ]
+ }
+};
+/* plans:end */
+const PLANS = Object.assign({upper:BASE_PLANS.upper}, FOCUS_PLANS);
+const exOf = p => (p===PLANS.upper && UPPER_VERSIONS[state.equip]) || p.ex;
+const OLD_PLAN_NAMES = {lower:'Lower body', full:'Full body'};
+const MOVED_PLANS = {lower:'legs-and-glutes', full:'full-body'};
+const BREATHS = [
+  {id:'box', name:'Box breathing', count:'4 in · 4 hold · 4 out · 4 hold', when:'Before training, to settle and focus.', ph:[['Breathe in',4,1],['Hold',4,1],['Breathe out',4,.55],['Hold',4,.55]]},
+  {id:'long', name:'Long exhale', count:'4 in · 8 out', when:'After the last set, to bring your heart rate down.', ph:[['Breathe in',4,1],['Breathe out',8,.55]]},
+  {id:'steady', name:'Steady five', count:'5 in · 5 out', when:'Any time of day. About six breaths a minute.', ph:[['Breathe in',5,1],['Breathe out',5,.55]]},
+  {id:'478', name:'4-7-8', count:'4 in · 7 hold · 8 out', when:'In bed, to wind down for sleep.', ph:[['Breathe in',4,1],['Hold',7,1],['Breathe out',8,.55]]},
+  {id:'sigh', name:'Double inhale, long sigh', count:'2 in · 1 top-up · 6 out', when:'Between sets or when stress spikes. A few rounds is enough.', ph:[['Breathe in',2,.9],['Top up',1,1],['Sigh out',6,.55]]},
+  {id:'belly', name:'Belly breathing', count:'4 in · 6 out', when:'Lying down, one hand on your stomach. It should rise before your chest.', ph:[['Belly rises',4,1],['Belly falls',6,.55]]}
+];
+const VERSES = [
+  ['for bodily exercise is profitable for a little, but piety is profitable for everything, having promise of life, of the present one, and of that to come.','1 Timothy 4:8'],
+  ['Do ye not know that your body is [the] temple of the Holy Spirit which [is] in you, which ye have of God; and ye are not your own? for ye have been bought with a price: glorify now then God in your body.','1 Corinthians 6:19-20'],
+  ['but they that wait upon Jehovah shall renew [their] strength: they shall mount up with wings as eagles; they shall run, and not tire; they shall walk, and not faint.','Isaiah 40:31'],
+  ['He giveth power to the faint; and to him that hath no might he increaseth strength.','Isaiah 40:29'],
+  ['I have strength for all things in him that gives me power.','Philippians 4:13'],
+  ['Be still, and know that I am God: I will be exalted among the nations, I will be exalted in the earth.','Psalm 46:10'],
+  ['Have I not commanded thee: Be strong and courageous? Be not afraid, neither be dismayed; for Jehovah thy God is with thee whithersoever thou goest.','Joshua 1:9'],
+  ['I beseech you therefore, brethren, by the compassions of God, to present your bodies a living sacrifice, holy, acceptable to God, [which is] your intelligent service.','Romans 12:1'],
+  ['But no chastening at the time seems to be [matter] of joy, but of grief; but afterwards yields [the] peaceful fruit of righteousness to those exercised by it.','Hebrews 12:11'],
+  ['Come to me, all ye who labour and are burdened, and I will give you rest.','Matthew 11:28'],
+  ['Whatsoever ye do, labour at it heartily, as [doing it] to the Lord, and not to men;','Colossians 3:23'],
+  ['For God has not given us a spirit of cowardice, but of power, and of love, and of wise discretion.','2 Timothy 1:7'],
+  ['A wise man is strong, and a man of knowledge increaseth strength.','Proverbs 24:5'],
+  ['I will praise thee, for I am fearfully, wonderfully made. Marvellous are thy works; and [that] my soul knoweth right well.','Psalm 139:14']
+];
+const STILL = [
+  {id:'scripture', name:'Scripture meditation', mins:5, blurb:'One verse, read slowly and carried into the day.', verse:true, steps:[
+    ['Settle','Sit upright with both feet on the floor. Take three slow breaths.',30],
+    ['Read','Read the verse slowly, twice. Aloud if you can.',60],
+    ['Dwell','Stay on the phrase that stands out. Repeat it quietly.',90],
+    ['Pray','Turn the verse into prayer in your own words.',60],
+    ['Carry','Choose one way to act on it today, then sit quietly until the time ends.',60]]},
+  {id:'gratitude', name:'Gratitude three', mins:3, blurb:'Three things to give thanks for, however small.', steps:[
+    ['Settle','Close your eyes. Let your shoulders drop.',30],
+    ['First','One thing from today, however ordinary. Give thanks for it.',45],
+    ['Second','One person. Give thanks for them by name.',45],
+    ['Third','One hard thing that is teaching you something. Give thanks for what it is producing.',45],
+    ['Close','Sit with it for a moment before you move on.',15]]},
+  {id:'scan', name:'Body scan', mins:6, blurb:'Head-to-toe check-in after training or before sleep.', steps:[
+    ['Feet and ankles','Notice them without changing anything. Then let them go heavy.',45],
+    ['Calves and knees','Notice any tightness from training. Let it soften.',45],
+    ['Thighs and hips','Feel the weight of your legs against the floor or chair.',45],
+    ['Stomach and lower back','Let your stomach rise and fall on its own.',45],
+    ['Chest and upper back','Notice your breath moving your ribs.',45],
+    ['Hands and arms','Unclench your hands. Let your arms hang.',45],
+    ['Shoulders and neck','Drop your shoulders away from your ears.',45],
+    ['Jaw, eyes and forehead','Unclench your jaw. Soften around your eyes.',45]]},
+  {id:'pmr', name:'Tense and release', mins:6, blurb:'Progressive muscle relaxation for sore, wound-up days.', steps:[
+    ['Hands','Make tight fists for five seconds. Let go and notice the difference.',45],
+    ['Arms','Bend your elbows and tense your biceps for five seconds. Let go.',45],
+    ['Shoulders','Shrug up to your ears for five seconds. Let them drop.',45],
+    ['Face','Scrunch your whole face for five seconds. Let it go smooth.',45],
+    ['Chest and stomach','Breathe in, brace for five seconds, breathe out and release.',45],
+    ['Glutes and thighs','Squeeze for five seconds. Let go.',45],
+    ['Calves and feet','Point your toes for five seconds. Let go.',45],
+    ['Whole body','Lie still and breathe normally.',45]]},
+  {id:'quiet', name:'Quiet sit', mins:5, blurb:'Five unhurried minutes with no input.', steps:[
+    ['Sit','Phone face down. Breathe normally. When your mind wanders, come back to one short phrase, such as “Be still”.',300]]},
+  {id:'unload', name:'Evening unload', mins:4, blurb:'Empty your head so tomorrow starts clear.', steps:[
+    ['Dump','On paper, write every open loop: tasks, worries, ideas. Do not sort them.',90],
+    ['Choose two','Circle the two that matter most tomorrow.',60],
+    ['Give thanks','Name three things from today you are grateful for.',45],
+    ['Hand it over','Commit the rest in prayer. Lights out.',45]]}
+];
+const HABITS = [['train','Train'],['breathe','Breathe'],['still','Be still'],['protein','Protein target']];
+
+/* ---------- state ---------- */
+const KEY = 'righteous-build-v1';
+let state = { plan:'upper', sets:{}, last:{}, sessions:[], habits:{}, breath:'box', mins:3, verse:0,
+  equip:'dumbbells', level:'beginner',
+  fuel:{sex:'m', age:'35', height:'178', weight:'85', activity:'1.55', own:false} };
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function load(extra){
+  try{ const s = JSON.parse(localStorage.getItem(KEY)); if(s && typeof s==='object') Object.assign(state, s); }catch(e){}
+  if(extra && typeof extra==='object' && Object.keys(extra).length) Object.assign(state, extra);
+  if(!PLANS[state.plan]) state.plan = MOVED_PLANS[state.plan] || 'upper';
+}
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso = d => { const z=new Date(d.getTime()-d.getTimezoneOffset()*60000); return z.toISOString().slice(0,10); };
+const today = () => iso(new Date());
+function weekDays(){ const d=new Date(); const dow=(d.getDay()+6)%7; const out=[]; for(let i=0;i<7;i++){ const x=new Date(d); x.setDate(d.getDate()-dow+i); out.push(x);} return out; }
+function setHabit(k,v,date){ const d=date||today(); (state.habits[d] ||= {})[k]=v; save(); }
+const getSets = (id,n=3) => (state.sets[id] ||= Array.from({length:n},()=>({w:'',r:'',d:false})));
+const setsOf = ex => getSets(ex.id, ex.sets||3);
+const mid = r => Math.round((r[0]+r[1])/2);
+const restLabel = r => r[0]===r[1] ? `${r[0]} s` : `${r[0]}–${r[1]} s`;
+const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- shared pieces ---------- */
+function band(img,eyebrow,title,sub,cls=''){
+  return `<section class="band ${cls}"><img src="${img}" alt=""><div class="wrap"><span class="eyebrow">${eyebrow}</span><h2>${title}</h2>${sub?`<p>${sub}</p>`:''}</div></section>`;
+}
+function verseCard(i){ const v=VERSES[i%VERSES.length]; return `<blockquote class="verse" style="margin:0"><q>${esc(v[0])}</q><cite>${v[1]} (JND)</cite></blockquote>`; }
+function hintFor(ex){
+  const s=setsOf(ex), u=ex.unit, n=s.map(x=>parseFloat(x.r)).filter(x=>!isNaN(x)), need=ex.min||s.length;
+  const all=ex.min?'every set you do':'all 3 sets', what=ex.band?'band':ex.body?'level':'weight';
+  const up=ex.band?'Next session, start with the band a little tighter, or use a thicker band.':ex.body?'Make the move harder next session.':'Add the smallest weight jump next session.';
+  if(n.length>=need){
+    if(n.every(x=>x>=ex.hi)) return ex.min?`Top of the range on every set. ${up}`:`Top of the range on all 3 sets. ${up}`;
+    if(n.some(x=>x<ex.lo)) return `Under ${ex.lo} on a set. Ease the load so every set lands in the range.`;
+    return `In range. Keep this ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}.`;
+  }
+  return `Stay at one ${what} until ${all} reach${ex.min?'es':''} ${ex.hi} ${u}, then ${ex.band?'start a little tighter or move to a thicker band':ex.body?'make it harder':'go up'}.`;
+}
+function exCards(p){
+  return exOf(p).map((ex,i)=>{
+    const s=setsOf(ex), last=state.last[ex.id];
+    const done=(last||[]).filter(x=>x.w||x.r);
+    const lastTxt=done.length?`Last time: ${done.map(x=>x.w?`${esc(x.w)}${ex.band?' band':' kg'} × ${esc(x.r||'–')}`:`${esc(x.r)} ${ex.unit}`).join(', ')}`:'No earlier session saved on this device yet.';
+    return `<article class="card ex" data-ex="${ex.id}"><div class="ex-n">${i+1}</div><div class="ex-body">
+      <div><h3>${ex.name}</h3><p class="muted">Targets: ${ex.target}</p></div>
+      <div class="chips"><span>${ex.setsLabel||'3 sets'} × ${ex.lo}–${ex.hi} ${ex.unit}${ex.per}</span><span>Rest ${restLabel(ex.rest)}</span></div>
+      <p>${ex.setup}</p>
+      <p class="small muted">${lastTxt}</p>
+      <div class="sets">${s.map((x,k)=>`<div class="set"><span>Set ${k+1}</span>
+        <input type="text" inputmode="${ex.band?'text':'decimal'}" id="w-${ex.id}-${k}" data-f="w" data-k="${k}" value="${esc(x.w)}" placeholder="${ex.band?'band':ex.body?'kg, if any':'kg'}" aria-label="${ex.name} set ${k+1} ${ex.band?'band used':'weight in kilograms'}">
+        <input type="text" inputmode="numeric" id="r-${ex.id}-${k}" data-f="r" data-k="${k}" value="${esc(x.r)}" placeholder="${ex.unit}" aria-label="${ex.name} set ${k+1} ${ex.unit}">
+        <button class="tick" type="button" data-tick="${k}" aria-pressed="${x.d?'true':'false'}" aria-label="Mark set ${k+1} done and start rest">${CHECK}</button></div>`).join('')}</div>
+      <p class="hint" data-hint>${hintFor(ex)}</p>
+    </div></article>`;}).join('');
+}
+function progressText(p){
+  if(p.progress) return p.progress;
+  const top='until you can cleanly hit the top of the rep range (for example 12 reps) for all 3 sets';
+  if(state.equip==='bands') return `Stick with the same band and the same start tension ${top}, then start with the band a little tighter, or use a thicker band.`;
+  if(state.equip==='gym') return `Stick with the same weight ${top}, then go up by the smallest increment the dumbbells or the weight stack allow.`;
+  return `Stick with the same weight ${top}, then increase the dumbbell weight by the smallest increment available.`;
+}
+function tailorText(){
+  const e={gym:'Full gym: the incline press stays on dumbbells. The other four lifts move to a cable or a machine, which is steadier while you learn. Set the seat, push the pin fully in and start light. New to a machine? Ask the gym staff to show you how it adjusts.',
+           dumbbells:'Adjustable dumbbells: the plan as written, on a bench. Tighten the collars, or check the lock, before every set. Flat bench only? Press flat. No bench? Press, fly and do the triceps extension lying on the floor, and brace a hand on a sturdy chair for the row.',
+           bands:'Resistance bands: each lift below is the band version of the one in the plan. The press and the fly need an anchor: a door anchor made for bands, shut in a locked door on the side where your pull holds the door closed, or a smooth, solid post. Never a door handle or furniture. Wear shoes, and keep the band under the middle of your foot when you stand on it. Check it for nicks before every use and never pull it to full stretch. In the log, note the band you used in place of kilograms.'}[state.equip];
+  const l={beginner:'Beginner: start with 2 sets per exercise and 2 sessions a week for the first fortnight. Learn the positions before you chase weight.',
+           intermediate:'Intermediate: run all 3 sets, 2 to 3 sessions a week, and let the double-progression rule set your pace.',
+           advanced:'Advanced: add a fourth set to the lift you most want to bring up, and keep one or two reps in reserve on the others.'}[state.level];
+  return `<p>${e}</p><p>${l}</p>`;
+}
+
+/* ---------- views ---------- */
+const VIEWS = {
+home(){
+  const wk=weekDays().map(iso), done=state.sessions.filter(s=>wk.includes(s.d)).length;
+  const dayIdx=Math.floor(Date.now()/864e5)%VERSES.length;
+  const tiles=[['train','Train','Dumbbell plans with a set log, rest timer and progression hints.','img/curl.jpg'],
+    ['breathe','Breathe','Six paced patterns for before, during and after training.','img/sunrise-man.jpg'],
+    ['still','Be still','Scripture meditation, gratitude and guided recovery.','img/sunrise.jpg'],
+    ['fuel','Fuel','Your fat-loss calories and daily protein, worked out.','img/food.jpg'],
+    ['stack','Stack','Supplements sorted by how strong the evidence is.','img/capsules.jpg'],
+    ['week','Week','Four habits, seven days. Never miss twice.','img/rack.jpg']];
+  return `
+  <section class="band hero"><img src="img/hero.jpg" alt="A lifter gripping a loaded barbell in warm light"><div class="wrap">
+    <span class="eyebrow">Mind · Body · Faith · Patience</span>
+    <h1>Strong in body.<br>Still in mind.<br>Steady in faith.</h1>
+    <p>A simple programme for building muscle, losing fat and recovering well, one patient session at a time.</p>
+    <div class="row"><a class="btn" href="#train">Start today's session</a><a class="btn ghost" href="#breathe">Two-minute breath</a></div>
+  </div></section>
+  <section class="block"><div class="wrap stack">
+    <div class="two">
+      <div class="card stack"><span class="eyebrow">This week</span>
+        <div class="row" style="gap:28px">
+          <div class="stat"><span class="big">${done}<span class="muted" style="font-size:1.3rem"> / 3</span></span><span class="small muted">sessions trained</span></div>
+          <div class="stat"><span class="big">${state.sessions.length}</span><span class="small muted">sessions logged in total</span></div>
+        </div>
+        <a class="btn ghost small" href="#week" style="align-self:flex-start">Open the week</a></div>
+      <div class="card">${verseCard(dayIdx)}</div>
+    </div>
+    <div class="grid">${tiles.map(t=>`<a class="tile" href="#${t[0]}"><img src="${t[3]}" alt="" loading="lazy"><div><h3>${t[1]}</h3><p>${t[2]}</p></div></a>`).join('')}</div>
+  </div></section>
+  <section class="block" style="padding-top:0"><div class="wrap stack">
+    <h2>Videos and guides</h2>
+    <div class="grid">
+      <div class="slot"><span class="pill draft">Coming soon</span><h3>Exercise demos</h3><p class="muted small">A short clip for each of the five upper-body lifts.</p></div>
+      <div class="slot"><span class="pill draft">Coming soon</span><h3>Breathing walkthrough</h3><p class="muted small">How to use the pacer before and after training.</p></div>
+      <div class="slot"><span class="pill draft">Coming soon</span><h3>The story so far</h3><p class="muted small">Why this programme exists and who it is for.</p></div>
+    </div>
+  </div></section>`;
+},
+train(){
+  const p=PLANS[state.plan];
+  return band(p.img,'Train',p.name+' plan',p.intro,'')+`
+  <section class="block"><div class="wrap stack">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg plans" role="group" aria-label="Plan">${Object.entries(PLANS).map(([k,v])=>`<button type="button" data-plan="${k}" aria-pressed="${k===state.plan}">${v.short||v.name}</button>`).join('')}</div>
+      ${p.draft?'<span class="pill draft">Starter draft, to be reviewed</span>':''}
+    </div>
+    ${p.need?`<div class="card stack"><h3>Before you start</h3><p>${p.need}</p><p>${p.warm}</p><p class="small muted">${p.begin}</p></div>`:`<div class="card stack"><h3>Tailor it</h3>
+      <div class="fields">
+        <label class="field" for="equip">Equipment<select id="equip"><option value="gym"${state.equip==='gym'?' selected':''}>Full gym</option><option value="dumbbells"${state.equip==='dumbbells'?' selected':''}>Adjustable dumbbells</option><option value="bands"${state.equip==='bands'?' selected':''}>Resistance bands</option></select></label>
+        <label class="field" for="level">Training experience<select id="level"><option value="beginner"${state.level==='beginner'?' selected':''}>Beginner</option><option value="intermediate"${state.level==='intermediate'?' selected':''}>Intermediate</option><option value="advanced"${state.level==='advanced'?' selected':''}>Advanced</option></select></label>
+      </div>
+      <div class="stack" style="gap:8px" id="tailor" aria-live="polite">${tailorText()}</div></div>`}
+    <div class="stack" id="ex-list">${exCards(p)}</div>
+    <div class="row"><button class="btn" type="button" id="finish">Finish and save session</button><span class="small muted" id="finish-msg" role="status">Tick a set to start its rest timer. Your log is saved on this device only.</span></div>
+    <div class="two">
+      <div class="card stack"><h3>Double progression</h3><p id="progress-text">${progressText(p)}</p></div>
+      ${p.food?`<div class="card stack"><h3>Food for building</h3><p>${p.food}</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>`:`<div class="card stack"><h3>Fat loss</h3><p>Fat loss requires burning more energy than you consume. Aim for a modest 20–25% calorie deficit alongside high daily protein intake to preserve muscle while leaning out.</p><a class="btn ghost small" href="#fuel" style="align-self:flex-start">Work out my numbers</a></div>`}
+    </div>
+    ${p.check?`<div class="note"><b>${p.check[0]}.</b> ${p.check[1]}</div><p class="small muted">${p.other}</p>`:''}
+    ${state.plan==='upper'?`<div class="note"><b>Medical check.</b> Normal fat pockets in the underarm are soft and symmetrical. If you ever notice a hard, painful or rapidly growing lump, have a doctor evaluate it rather than trying to exercise it away.</div>`:''}
+  </div></section>`;
+},
+breathe(){
+  const b=BREATHS.find(x=>x.id===state.breath)||BREATHS[0];
+  return band('img/sunrise-man.jpg','Breathe','Slow the breath, steady the mind','Pick a pattern, press start and follow the circle. Breathe through your nose where you can.')+`
+  <section class="block"><div class="wrap stack">
+    <div class="two">
+      <div class="card stack">
+        <div class="pacer"><div class="ring"><div class="orb" id="orb"><span id="count">${b.ph[0][1]}</span></div></div>
+          <div class="phase" id="phase" aria-live="polite">Ready</div>
+          <p class="muted small" id="breath-msg" role="status">${b.name}: ${b.count}</p>
+          <div class="row" style="justify-content:center">
+            <div class="seg" role="group" aria-label="Length">${[1,3,5].map(m=>`<button type="button" data-mins="${m}" aria-pressed="${m===state.mins}">${m} min</button>`).join('')}</div>
+            <button class="btn" type="button" id="breath-go">Start</button>
+          </div></div>
+      </div>
+      <div class="stack">
+        <div class="choice" role="group" aria-label="Breathing pattern">${BREATHS.map(x=>`<button type="button" data-breath="${x.id}" aria-pressed="${x.id===b.id}"><b>${x.name}</b><span>${x.count}</span><span class="small muted">${x.when}</span></button>`).join('')}</div>
+      </div>
+    </div>
+    <div class="two">
+      <div class="card stack"><h3>Under the weight</h3><p>Breathe in as you lower the weight. Breathe out through the hardest part of the lift. On heavy sets, take a breath into your stomach and brace before each rep. Never hold your breath for a whole set.</p></div>
+      <div class="note"><b>Go gently.</b> Stop and breathe normally if you feel dizzy or tingly. Skip the breath holds if you are pregnant or have a heart or blood-pressure condition, and never practise them in water or while driving.</div>
+    </div>
+  </div></section>`;
+},
+still(){
+  return band('img/sunrise.jpg','Be still','Rest is part of the work','Short guided practices for recovery, gratitude and time in the Word. Pick one and follow the steps.')+`
+  <section class="block"><div class="wrap stack">
+    <div class="card stack" id="runner">
+      <span class="eyebrow">Ready when you are</span>
+      ${verseCard(state.verse)}
+      <div class="row"><button class="btn ghost small" type="button" id="verse-next">Another verse</button></div>
+    </div>
+    <div class="choice">${STILL.map(s=>`<button type="button" data-still="${s.id}"><b>${s.name}</b><span>${s.mins} minutes · ${s.steps.length} step${s.steps.length>1?'s':''}</span><span class="small muted">${s.blurb}</span></button>`).join('')}</div>
+  </div></section>`;
+},
+fuel(){
+  const f=state.fuel;
+  return band('img/food.jpg','Fuel','Eat for the body you are building','Fat loss needs a calorie deficit. Muscle needs protein. This works out both from your own numbers.')+`
+  <section class="block"><div class="wrap stack">
+    <div class="two">
+      <form class="card stack" id="fuel-form" autocomplete="off">
+        <div class="row" style="justify-content:space-between"><h3>Your numbers</h3><span class="pill draft" id="fuel-flag">${f.own?'Your figures':'Example figures, replace with your own'}</span></div>
+        <div class="fields">
+          <label class="field" for="f-sex">Sex<select id="f-sex" data-fuel="sex"><option value="m"${f.sex==='m'?' selected':''}>Male</option><option value="f"${f.sex==='f'?' selected':''}>Female</option></select></label>
+          <label class="field" for="f-age">Age<input type="number" id="f-age" data-fuel="age" min="18" max="90" value="${esc(f.age)}"></label>
+          <label class="field" for="f-height">Height (cm)<input type="number" id="f-height" data-fuel="height" min="120" max="230" value="${esc(f.height)}"></label>
+          <label class="field" for="f-weight">Weight (kg)<input type="number" id="f-weight" data-fuel="weight" min="35" max="250" step="0.5" value="${esc(f.weight)}"></label>
+          <label class="field" for="f-activity">Typical week<select id="f-activity" data-fuel="activity">
+            <option value="1.2"${f.activity==='1.2'?' selected':''}>Desk job, little exercise</option>
+            <option value="1.375"${f.activity==='1.375'?' selected':''}>Light: 1–3 sessions</option>
+            <option value="1.55"${f.activity==='1.55'?' selected':''}>Moderate: 3–5 sessions</option>
+            <option value="1.725"${f.activity==='1.725'?' selected':''}>Hard: physical job or 6+ sessions</option></select></label>
+        </div>
+      </form>
+      <div class="card stack" id="fuel-out" aria-live="polite"></div>
+    </div>
+    <div class="two">
+      <div class="card stack"><h3>Plate basics</h3><ul class="clean">
+        <li>Put a palm-sized serving of protein on every plate.</li>
+        <li>Fill half the plate with vegetables or fruit.</li>
+        <li>Drink water with each meal and through training.</li>
+        <li>Sleep 7 to 9 hours. Short sleep makes a deficit much harder to hold.</li>
+        <li>Weigh in under the same conditions and judge the trend over two weeks, not one morning.</li></ul></div>
+      <div class="note"><b>These are estimates.</b> They use the Mifflin-St Jeor equation and suit most healthy adults. Talk to a doctor or dietitian before dieting if you are under 18, pregnant or breastfeeding, managing a medical condition, or have ever struggled with disordered eating.</div>
+    </div>
+  </div></section>`;
+},
+stack(){
+  return band('img/powder.jpg','Stack','Supplements come last','Training, food and sleep do nearly all of the work. A supplement can only add a little on top, so the list below is sorted by how strong the evidence is.')+`
+  <section class="block"><div class="wrap stack">
+    <div class="two">
+      <div class="photo"><img src="img/capsules.jpg" alt="Amber capsules spilling from a glass jar" loading="lazy"></div>
+      <div class="card stack"><h3>How to read this page</h3><p>Brands are named because people ask about them. Naming a brand here is not an endorsement, and no brand has paid to appear. Nothing on this page treats, cures or prevents any condition.</p><p class="muted small">Check with your doctor or pharmacist before starting anything new, especially alongside medication.</p></div>
+    </div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Well supported</h3><span class="pill good">Strong evidence</span></div>
+      <div class="tbl"><table><thead><tr><th>What</th><th>Why people use it</th><th>Typical use</th></tr></thead><tbody>
+        <tr><td><b>Protein powder</b><br><span class="small muted">Whey or a plant blend. MuscleTech is one of many makers.</span></td><td>A convenient way to reach your daily protein target when food falls short.</td><td>One serving (20–30 g protein) as needed</td></tr>
+        <tr><td><b>Creatine monohydrate</b><br><span class="small muted">Sold by MuscleTech and most sports brands.</span></td><td>The most-studied supplement for strength and lean mass.</td><td>3–5 g daily, any time. Drink plenty of water.</td></tr>
+        <tr><td><b>Caffeine</b><br><span class="small muted">Coffee counts.</span></td><td>Can lift training performance and alertness.</td><td>Before training, not late in the day</td></tr>
+      </tbody></table></div></div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Personal choice</h3><span class="pill">Limited independent evidence</span></div>
+      <div class="tbl"><table><thead><tr><th>What</th><th>What it is</th><th>What to know</th></tr></thead><tbody>
+        <tr><td><b>Ambrotose</b><br><span class="small muted">Mannatech</span></td><td>A blend of plant-sourced sugars (glyconutrients) sold for general wellness.</td><td>Independent clinical evidence is limited. Treat it as an optional extra, never as a replacement for food, sleep or medical care.</td></tr>
+        <tr><td><b>ASEA Redox</b><br><span class="small muted">ASEA</span></td><td>A salt-water-based drink sold as a redox signalling supplement.</td><td>Independent evidence for health or performance benefits is limited. Same rule: optional, and never instead of the basics.</td></tr>
+      </tbody></table></div></div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>Not a supplement</h3><span class="pill draft">Doctor first</span></div>
+      <p><b>Peptides</b>, such as those sold by Direct Peptides, are supplied for laboratory research. They are not approved medicines for human use in most countries, some are prescription-only, and several are banned in tested sport. This programme does not recommend using them. If peptides interest you, raise it with a doctor who can prescribe and monitor an approved treatment.</p></div>
+    <div class="slot"><span class="pill draft">Slot held</span><h3>One more brand to confirm</h3><p class="muted small">A further product is still to be named and reviewed before it is listed here.</p></div>
+  </div></section>`;
+},
+week(){
+  const days=weekDays(), t=today(), names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const rows=HABITS.map(([k,label])=>`<tr><td><b>${label}</b></td>${days.map((d,i)=>{const id=iso(d), on=!!(state.habits[id]&&state.habits[id][k]);return `<td><button class="dot" type="button" data-habit="${k}" data-date="${id}" aria-pressed="${on}" aria-label="${label}, ${names[i]}"></button></td>`;}).join('')}</tr>`).join('');
+  const hist=state.sessions.slice(-6).reverse().map(s=>`<tr><td>${esc(s.d)}</td><td>${esc((PLANS[s.plan]||{}).name||OLD_PLAN_NAMES[s.plan]||s.plan)}</td></tr>`).join('');
+  const y=new Date(); y.setDate(y.getDate()-1); const y2=new Date(); y2.setDate(y2.getDate()-2);
+  const any=d=>{const h=state.habits[iso(d)];return h&&Object.values(h).some(Boolean);};
+  const nudge=(state.sessions.length&&!any(y)&&!any(y2)&&!any(new Date()))?'Two quiet days in a row. Do the smallest version today: one set, or one minute of breathing.':'One day off is rest. Two in a row is a slide. Keep the bar low enough that you always clear it.';
+  return band('img/rack.jpg','Week','Four habits, seven days','Tap a circle when a habit is done. Training, breathing and stillness tick themselves when you finish them here.')+`
+  <section class="block"><div class="wrap stack">
+    <div class="card stack"><div class="tbl"><table class="week"><thead><tr><th>Habit</th>${days.map((d,i)=>`<th class="${iso(d)===t?'today':''}">${names[i]}<br>${d.getDate()}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="hint">${nudge}</p></div>
+    <div class="two">
+      <div class="card stack"><h3>A week that works</h3><ul class="clean">
+        <li><b>Monday</b>: upper body</li><li><b>Wednesday</b>: legs and glutes, or upper body</li><li><b>Friday</b>: upper body</li>
+        <li><b>Other days</b>: walk, breathe, be still</li><li><b>One full day</b>: rest</li></ul>
+        <p class="small muted">Two to three sessions on non-consecutive days is enough to grow.</p></div>
+      <div class="card stack"><h3>Recent sessions</h3>${hist?`<div class="tbl"><table><thead><tr><th>Date</th><th>Plan</th></tr></thead><tbody>${hist}</tbody></table></div>`:'<p class="muted">Nothing logged on this device yet. Finish a session under Train and it will appear here.</p>'}</div>
+    </div>
+  </div></section>`;
+}};
+
+/* ---------- rest timer ---------- */
+let restT=null, restLeft=0;
+function startRest(sec){ stopRest(); restLeft=sec; $('#rest').hidden=false; paintRest(); restT=setInterval(()=>{ restLeft--; if(restLeft<=0){ stopRest(); } else paintRest(); },1000); }
+function paintRest(){ $('#rest-time').textContent=Math.floor(restLeft/60)+':'+String(restLeft%60).padStart(2,'0'); }
+function stopRest(){ clearInterval(restT); restT=null; $('#rest').hidden=true; }
+$('#rest-stop').addEventListener('click',stopRest);
+
+/* ---------- breathing engine ---------- */
+let br={on:false,t:null,tick:null};
+function stopBreath(msg){
+  clearTimeout(br.t); clearInterval(br.tick); br.on=false;
+  const orb=$('#orb'); if(orb){ orb.style.transitionDuration='.6s'; orb.style.transform='scale(.55)'; }
+  const go=$('#breath-go'); if(go) go.textContent='Start';
+  const ph=$('#phase'); if(ph) ph.textContent=msg?'Done':'Ready';
+  const m=$('#breath-msg'); if(m&&msg) m.textContent=msg;
+}
+function startBreath(){
+  const b=BREATHS.find(x=>x.id===state.breath)||BREATHS[0], end=Date.now()+state.mins*60000; let i=0, rounds=0;
+  br.on=true; $('#breath-go').textContent='Stop';
+  const run=()=>{
+    if(!br.on||!$('#orb')) return;
+    if(i===0 && Date.now()>=end){ setHabit('breathe',true); stopBreath(`${rounds} rounds of ${b.name.toLowerCase()}. Ticked off for today.`); return; }
+    const [label,sec,scale]=b.ph[i]; let left=sec;
+    $('#phase').textContent=label; $('#count').textContent=left;
+    const orb=$('#orb'); orb.style.transitionDuration=sec+'s'; orb.style.transform=`scale(${scale})`;
+    clearInterval(br.tick); br.tick=setInterval(()=>{ left--; const c=$('#count'); if(c&&left>0) c.textContent=left; },1000);
+    br.t=setTimeout(()=>{ i=(i+1)%b.ph.length; if(i===0) rounds++; run(); },sec*1000);
+  };
+  run();
+}
+
+/* ---------- stillness runner ---------- */
+let st={t:null,p:null,i:0,left:0,paused:false};
+function stopStill(){ clearInterval(st.t); st.t=null; st.p=null; }
+function paintStill(){
+  const p=st.p, box=$('#runner'); if(!p||!box) return;
+  const s=p.steps[st.i], total=p.steps.reduce((a,x)=>a+x[2],0), done=p.steps.slice(0,st.i).reduce((a,x)=>a+x[2],0)+(s[2]-st.left);
+  box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="eyebrow">${p.name} · step ${st.i+1} of ${p.steps.length}</span><span class="pill" id="still-left">${Math.floor(st.left/60)}:${String(st.left%60).padStart(2,'0')}</span></div>
+    <h3>${s[0]}</h3><p class="step">${s[1]}</p>
+    ${p.verse&&st.i>0&&st.i<4?verseCard(state.verse):''}
+    <div class="bar" aria-hidden="true"><i id="still-bar" style="width:${Math.round(done/total*100)}%"></i></div>
+    <div class="row"><button class="btn ghost small" type="button" data-sa="back">Back</button><button class="btn small" type="button" data-sa="pause">${st.paused?'Resume':'Pause'}</button><button class="btn ghost small" type="button" data-sa="next">Next</button><button class="btn ghost small" type="button" data-sa="end">End</button></div>`;
+}
+function startStill(id){
+  stopStill(); st.p=STILL.find(x=>x.id===id); if(!st.p) return; st.i=0; st.left=st.p.steps[0][2]; st.paused=false; paintStill();
+  $('#runner').scrollIntoView({behavior:'smooth',block:'start'});
+  st.t=setInterval(()=>{
+    if(st.paused||!st.p) return; st.left--;
+    if(st.left<=0){ if(st.i<st.p.steps.length-1){ st.i++; st.left=st.p.steps[st.i][2]; paintStill(); } else { finishStill(); } return; }
+    const l=$('#still-left'); if(l) l.textContent=Math.floor(st.left/60)+':'+String(st.left%60).padStart(2,'0');
+    const b=$('#still-bar'), p=st.p; if(b){ const total=p.steps.reduce((a,x)=>a+x[2],0), done=p.steps.slice(0,st.i).reduce((a,x)=>a+x[2],0)+(p.steps[st.i][2]-st.left); b.style.width=(done/total*100)+'%'; }
+  },1000);
+}
+function finishStill(done=true){
+  const name=st.p?st.p.name:''; stopStill(); if(done) setHabit('still',true);
+  const box=$('#runner'); if(box) box.innerHTML=`<span class="eyebrow">${done?'Finished':'Stopped'}</span><h3>${done?esc(name)+' complete':'Pick up again whenever you like'}</h3>${done?'<p class="muted">Ticked off for today.</p>':''}${verseCard(state.verse)}<div class="row"><button class="btn ghost small" type="button" id="verse-next">Another verse</button></div>`;
+}
+
+/* ---------- fuel ---------- */
+function paintFuel(){
+  const out=$('#fuel-out'); if(!out) return; const f=state.fuel;
+  const a=+f.age,h=+f.height,w=+f.weight,act=+f.activity;
+  if(!(a>=18&&a<=90&&h>=120&&h<=230&&w>=35&&w<=250)){ out.innerHTML='<h3>Your targets</h3><p class="muted">Enter an age from 18 to 90, a height from 120 to 230 cm and a weight from 35 to 250 kg to see your numbers.</p>'; return; }
+  const bmr=10*w+6.25*h-5*a+(f.sex==='m'?5:-161), tdee=bmr*act, r=x=>Math.round(x/10)*10;
+  const floor=f.sex==='m'?1500:1200, lo=r(tdee*.75), hi=r(tdee*.8), p1=Math.round(w*1.6), p2=Math.round(w*2.2);
+  out.innerHTML=`<h3>Your targets</h3>
+    <div class="row" style="gap:28px;align-items:flex-start">
+      <div class="stat"><span class="big">${r(tdee).toLocaleString()}</span><span class="small muted">kcal to hold your weight</span></div>
+      <div class="stat"><span class="big" style="color:var(--ember)">${lo.toLocaleString()}–${hi.toLocaleString()}</span><span class="small muted">kcal for fat loss (20–25% deficit)</span></div>
+      <div class="stat"><span class="big">${p1}–${p2} g</span><span class="small muted">protein a day (1.6–2.2 g per kg)</span></div>
+    </div>
+    <p>That is roughly ${Math.round(p1/4)}–${Math.round(p2/4)} g of protein at each of four meals.</p>
+    ${lo<floor?`<p class="hint">A 25% deficit takes you under ${floor.toLocaleString()} kcal. Use the smaller deficit, or get a dietitian's help before going lower.</p>`:''}`;
+}
+
+/* ---------- router and events ---------- */
+const view=$('#view');
+function route(){
+  const name=(location.hash||'#home').slice(1); const v=VIEWS[name]?name:'home';
+  stopBreath(); stopStill(); stopRest();
+  view.innerHTML=VIEWS[v]()+`<footer><div class="wrap stack" style="gap:8px"><p class="small muted">General fitness information, not medical advice. Check with your doctor before starting a new exercise or eating plan, and see one at once for pain, chest pain, dizziness, a hard or growing lump or anything that worries you. Stop any exercise that causes sharp pain.</p><p class="small muted">Scripture quotations are from the J. N. Darby translation. Photos are free-licence stock from Unsplash and Pexels.</p></div></footer>`;
+  document.querySelectorAll('.tabs a').forEach(a=>{ if(a.dataset.tab===v) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  if(v==='fuel') paintFuel();
+  window.scrollTo(0,0);
+}
+view.addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.plan){ state.plan=b.dataset.plan; save(); route(); return; }
+  if(b.dataset.tick!==undefined){ const card=b.closest('[data-ex]'), ex=exOf(PLANS[state.plan]).find(x=>x.id===card.dataset.ex), s=setsOf(ex)[+b.dataset.tick];
+    s.d=!s.d; b.setAttribute('aria-pressed',s.d); save(); if(s.d) startRest(mid(ex.rest)); return; }
+  if(b.id==='finish'){ const p=PLANS[state.plan]; let any=false;
+    exOf(p).forEach(ex=>{ const s=setsOf(ex); if(s.some(x=>x.w||x.r||x.d)){ any=true; state.last[ex.id]=s.map(x=>({w:x.w,r:x.r})); } delete state.sets[ex.id]; });
+    if(!any){ $('#finish-msg').textContent='Nothing to save yet. Enter a weight or reps, or tick a set first.'; return; }
+    state.sessions.push({d:today(),plan:state.plan}); setHabit('train',true); save(); route();
+    $('#finish-msg').textContent='Session saved and ticked off for today. Your numbers now show as “Last time”.'; return; }
+  if(b.dataset.mins){ state.mins=+b.dataset.mins; save(); stopBreath(); b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); return; }
+  if(b.dataset.breath){ state.breath=b.dataset.breath; save(); route(); return; }
+  if(b.id==='breath-go'){ br.on?stopBreath():startBreath(); return; }
+  if(b.dataset.still){ startStill(b.dataset.still); return; }
+  if(b.id==='verse-next'){ state.verse=(state.verse+1)%VERSES.length; save(); const q=b.closest('#runner').querySelector('.verse'); if(q) q.outerHTML=verseCard(state.verse); return; }
+  if(b.dataset.sa){ const a=b.dataset.sa, p=st.p; if(!p) return;
+    if(a==='pause'){ st.paused=!st.paused; paintStill(); }
+    else if(a==='end'){ finishStill(false); }
+    else if(a==='next'){ if(st.i<p.steps.length-1){ st.i++; st.left=p.steps[st.i][2]; paintStill(); } else finishStill(); }
+    else if(a==='back'){ st.i=Math.max(0,st.i-1); st.left=p.steps[st.i][2]; paintStill(); }
+    return; }
+  if(b.dataset.habit){ const on=b.getAttribute('aria-pressed')!=='true'; setHabit(b.dataset.habit,on,b.dataset.date); b.setAttribute('aria-pressed',on); return; }
+});
+view.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.f){ const card=t.closest('[data-ex]'), ex=exOf(PLANS[state.plan]).find(x=>x.id===card.dataset.ex); setsOf(ex)[+t.dataset.k][t.dataset.f]=t.value.slice(0,8); save(); card.querySelector('[data-hint]').textContent=hintFor(ex); return; }
+  if(t.dataset.fuel){ state.fuel[t.dataset.fuel]=t.value; state.fuel.own=true; save(); const fl=$('#fuel-flag'); if(fl) fl.textContent='Your figures'; paintFuel(); return; }
+});
+view.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='equip'||t.id==='level'){ state[t.id]=t.value; save(); $('#tailor').innerHTML=tailorText(); if(t.id==='equip'){ $('#ex-list').innerHTML=exCards(PLANS[state.plan]); $('#progress-text').textContent=progressText(PLANS[state.plan]); } }
+});
+view.addEventListener('submit',e=>e.preventDefault());
+addEventListener('hashchange',route);
+function start(d){ load(d); route(); }
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot) hot.snapshot(()=>state);
+if(hot&&hot.ready) hot.ready(start); else start(hot&&hot.data||{});
+</script>
+</body>
+</html>
